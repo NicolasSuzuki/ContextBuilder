@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "GES-01",
+    "title": "Planejar um projeto do zero",
+    "category": "GES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "planejar",
+      "projeto",
+      "zero"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe vai iniciar uma biblioteca comunitária",
+    "before": "Planeje o projeto",
+    "enhanced": "Uma equipe vai iniciar uma biblioteca comunitária. Estruture o piloto com perspectivas de coordenação e operação. Considere seis voluntários e um salão disponível aos sábados. Entregue: Escopo, entregas, dependências e responsáveis ainda a confirmar. Considere as perspectivas de Coordenação, Operações.",
+    "fields": {
+      "M01": "Planejar um projeto do zero",
+      "M02": {
+        "scenario": "Uma equipe vai iniciar uma biblioteca comunitária"
+      },
+      "M03": "Estruture o piloto com perspectivas de coordenação e operação",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Coordenação"
+        },
+        {
+          "role": "Operações"
+        }
+      ],
+      "M06": [
+        "Considere seis voluntários e um salão disponível aos sábados"
+      ],
+      "M07": "Escopo, entregas, dependências e responsáveis ainda a confirmar",
+      "M08": [
+        "Conferir a entrega esperada: Escopo, entregas, dependências e responsáveis ainda a confirmar."
+      ]
+    },
+    "lesson": "Recursos conhecidos orientam a divisão em etapas",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Planejar um projeto do zero",
+          "M02": {
+            "scenario": "Uma equipe vai iniciar uma biblioteca comunitária"
+          },
+          "M03": "Estruture o piloto com perspectivas de coordenação e operação",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Coordenação"
+            },
+            {
+              "role": "Operações"
+            }
+          ],
+          "M06": [
+            "Considere seis voluntários e um salão disponível aos sábados"
+          ],
+          "M07": "Escopo, entregas, dependências e responsáveis ainda a confirmar",
+          "M08": [
+            "Conferir a entrega esperada: Escopo, entregas, dependências e responsáveis ainda a confirmar."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Estruture o piloto com perspectivas de coordenação e operação",
+          "Escopo, entregas, dependências e responsáveis ainda a confirmar",
+          "Considere seis voluntários e um salão disponível aos sábados"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use uma feira de troca"
+    ]
+  },
+  {
+    "id": "GES-02",
+    "title": "Organizar e priorizar tarefas",
+    "category": "GES",
+    "strategy": "Estruturada",
+    "tags": [
+      "organizar",
+      "priorizar",
+      "tarefas"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um coordenador tem doze tarefas e dois prazos próximos",
+    "before": "Organize minhas tarefas",
+    "enhanced": "Um coordenador tem doze tarefas e dois prazos próximos. Ordene a lista fornecida por prazo, dependência e esforço. Mantenha três tarefas no primeiro bloco e peça confirmação de prazos ausentes. Entregue: Fila priorizada com justificativas e impedimentos.",
+    "fields": {
+      "M01": "Organizar e priorizar tarefas",
+      "M02": {
+        "scenario": "Um coordenador tem doze tarefas e dois prazos próximos"
+      },
+      "M03": "Ordene a lista fornecida por prazo, dependência e esforço",
+      "M04": "consultiva",
+      "M06": [
+        "Mantenha três tarefas no primeiro bloco e peça confirmação de prazos ausentes"
+      ],
+      "M07": "Fila priorizada com justificativas e impedimentos",
+      "M08": [
+        "Conferir a entrega esperada: Fila priorizada com justificativas e impedimentos."
+      ]
+    },
+    "lesson": "Regras explícitas permitem revisar prioridades",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Organizar e priorizar tarefas",
+          "M02": {
+            "scenario": "Um coordenador tem doze tarefas e dois prazos próximos"
+          },
+          "M03": "Ordene a lista fornecida por prazo, dependência e esforço",
+          "M04": "consultiva",
+          "M06": [
+            "Mantenha três tarefas no primeiro bloco e peça confirmação de prazos ausentes"
+          ],
+          "M07": "Fila priorizada com justificativas e impedimentos",
+          "M08": [
+            "Conferir a entrega esperada: Fila priorizada com justificativas e impedimentos."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Ordene a lista fornecida por prazo, dependência e esforço",
+          "Fila priorizada com justificativas e impedimentos",
+          "Mantenha três tarefas no primeiro bloco e peça confirmação de prazos ausentes"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adicione um critério de impacto"
+    ]
+  },
+  {
+    "id": "GES-03",
+    "title": "Criar um backlog de produto",
+    "category": "GES",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "backlog",
+      "produto"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um time recebe pedidos soltos para um portal de eventos",
+    "before": "Monte o backlog",
+    "enhanced": "Um time recebe pedidos soltos para um portal de eventos. Transforme as notas fornecidas em histórias e critérios observáveis. Agrupe duplicatas e marque dependências desconhecidas. Entregue: Backlog priorizado com referência à nota de origem.",
+    "fields": {
+      "M01": "Criar um backlog de produto",
+      "M02": {
+        "scenario": "Um time recebe pedidos soltos para um portal de eventos"
+      },
+      "M03": "Transforme as notas fornecidas em histórias e critérios observáveis",
+      "M04": "consultiva",
+      "M06": [
+        "Agrupe duplicatas e marque dependências desconhecidas"
+      ],
+      "M07": "Backlog priorizado com referência à nota de origem",
+      "M08": [
+        "Conferir a entrega esperada: Backlog priorizado com referência à nota de origem."
+      ]
+    },
+    "lesson": "Rastreabilidade ajuda a conferir se a demanda foi representada",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar um backlog de produto",
+          "M02": {
+            "scenario": "Um time recebe pedidos soltos para um portal de eventos"
+          },
+          "M03": "Transforme as notas fornecidas em histórias e critérios observáveis",
+          "M04": "consultiva",
+          "M06": [
+            "Agrupe duplicatas e marque dependências desconhecidas"
+          ],
+          "M07": "Backlog priorizado com referência à nota de origem",
+          "M08": [
+            "Conferir a entrega esperada: Backlog priorizado com referência à nota de origem."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Transforme as notas fornecidas em histórias e critérios observáveis",
+          "Backlog priorizado com referência à nota de origem",
+          "Agrupe duplicatas e marque dependências desconhecidas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use chamados de suporte como entrada"
+    ]
+  },
+  {
+    "id": "GES-04",
+    "title": "Preparar a pauta de uma reunião",
+    "category": "GES",
+    "strategy": "Direta",
+    "tags": [
+      "preparar",
+      "pauta",
+      "reunião"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma reunião de 25 minutos decide o horário de atendimento",
+    "before": "Faça uma pauta",
+    "enhanced": "Monte uma pauta de 25 minutos que leve a uma decisão sobre horário. Entregue: Pauta com minutos por tópico e decisão esperada.",
+    "fields": {
+      "M01": "Preparar a pauta de uma reunião",
+      "M03": "Monte uma pauta de 25 minutos que leve a uma decisão sobre horário",
+      "M07": "Pauta com minutos por tópico e decisão esperada"
+    },
+    "lesson": "Informar o resultado esperado evita pautas genéricas",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Preparar a pauta de uma reunião",
+          "M03": "Monte uma pauta de 25 minutos que leve a uma decisão sobre horário",
+          "M07": "Pauta com minutos por tópico e decisão esperada"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Monte uma pauta de 25 minutos que leve a uma decisão sobre horário",
+          "Pauta com minutos por tópico e decisão esperada"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use uma reunião de retrospectiva"
+    ]
+  },
+  {
+    "id": "GES-05",
+    "title": "Transformar anotações em ata de reunião",
+    "category": "GES",
+    "strategy": "Direta",
+    "tags": [
+      "transformar",
+      "anotações",
+      "reunião"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Há notas de uma reunião com ações e ideias misturadas",
+    "before": "Faça a ata",
+    "enhanced": "Transforme as notas fornecidas em decisões, ações e questões abertas. Entregue: Ata com responsáveis e prazos ausentes marcados como pendentes.",
+    "fields": {
+      "M01": "Transformar anotações em ata de reunião",
+      "M03": "Transforme as notas fornecidas em decisões, ações e questões abertas",
+      "M07": "Ata com responsáveis e prazos ausentes marcados como pendentes"
+    },
+    "lesson": "Distinguir ideia de decisão evita compromissos inventados",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Transformar anotações em ata de reunião",
+          "M03": "Transforme as notas fornecidas em decisões, ações e questões abertas",
+          "M07": "Ata com responsáveis e prazos ausentes marcados como pendentes"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Transforme as notas fornecidas em decisões, ações e questões abertas",
+          "Ata com responsáveis e prazos ausentes marcados como pendentes"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use notas de uma reunião com fornecedores"
+    ]
+  },
+  {
+    "id": "GES-06",
+    "title": "Elaborar um relatório de progresso",
+    "category": "GES",
+    "strategy": "Estruturada",
+    "tags": [
+      "elaborar",
+      "relatório",
+      "progresso"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um comitê acompanha a reforma de uma sala",
+    "before": "Faça um status",
+    "enhanced": "Um comitê acompanha a reforma de uma sala. Resuma o andamento a partir dos marcos e registros entregues. Fundamente o estado de cada marco e sinalize datas incertas. Entregue: Relatório de uma página com avanços, riscos e decisões esperadas.",
+    "fields": {
+      "M01": "Elaborar um relatório de progresso",
+      "M02": {
+        "scenario": "Um comitê acompanha a reforma de uma sala"
+      },
+      "M03": "Resuma o andamento a partir dos marcos e registros entregues",
+      "M04": "consultiva",
+      "M06": [
+        "Fundamente o estado de cada marco e sinalize datas incertas"
+      ],
+      "M07": "Relatório de uma página com avanços, riscos e decisões esperadas",
+      "M08": [
+        "Conferir a entrega esperada: Relatório de uma página com avanços, riscos e decisões esperadas."
+      ]
+    },
+    "lesson": "A evidência torna o estado do projeto revisável",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Elaborar um relatório de progresso",
+          "M02": {
+            "scenario": "Um comitê acompanha a reforma de uma sala"
+          },
+          "M03": "Resuma o andamento a partir dos marcos e registros entregues",
+          "M04": "consultiva",
+          "M06": [
+            "Fundamente o estado de cada marco e sinalize datas incertas"
+          ],
+          "M07": "Relatório de uma página com avanços, riscos e decisões esperadas",
+          "M08": [
+            "Conferir a entrega esperada: Relatório de uma página com avanços, riscos e decisões esperadas."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Resuma o andamento a partir dos marcos e registros entregues",
+          "Relatório de uma página com avanços, riscos e decisões esperadas",
+          "Fundamente o estado de cada marco e sinalize datas incertas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use um relatório semanal de software"
+    ]
+  },
+  {
+    "id": "GES-07",
+    "title": "Definir objetivos e indicadores de sucesso",
+    "category": "GES",
+    "strategy": "Estruturada",
+    "tags": [
+      "definir",
+      "objetivos",
+      "indicadores",
+      "sucesso"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um suporte quer reduzir esperas de atendimento",
+    "before": "Crie KPIs",
+    "enhanced": "Um suporte quer reduzir esperas de atendimento. Defina indicadores de tempo de espera, abandono e satisfação. Use o canal de atendimento informado e deixe metas sem linha de base como propostas. Entregue: Ficha por indicador com fórmula, fonte e frequência.",
+    "fields": {
+      "M01": "Definir objetivos e indicadores de sucesso",
+      "M02": {
+        "scenario": "Um suporte quer reduzir esperas de atendimento"
+      },
+      "M03": "Defina indicadores de tempo de espera, abandono e satisfação",
+      "M04": "consultiva",
+      "M06": [
+        "Use o canal de atendimento informado e deixe metas sem linha de base como propostas"
+      ],
+      "M07": "Ficha por indicador com fórmula, fonte e frequência",
+      "M08": [
+        "Conferir a entrega esperada: Ficha por indicador com fórmula, fonte e frequência."
+      ]
+    },
+    "lesson": "Indicador completo inclui a forma de medir",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Definir objetivos e indicadores de sucesso",
+          "M02": {
+            "scenario": "Um suporte quer reduzir esperas de atendimento"
+          },
+          "M03": "Defina indicadores de tempo de espera, abandono e satisfação",
+          "M04": "consultiva",
+          "M06": [
+            "Use o canal de atendimento informado e deixe metas sem linha de base como propostas"
+          ],
+          "M07": "Ficha por indicador com fórmula, fonte e frequência",
+          "M08": [
+            "Conferir a entrega esperada: Ficha por indicador com fórmula, fonte e frequência."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Defina indicadores de tempo de espera, abandono e satisfação",
+          "Ficha por indicador com fórmula, fonte e frequência",
+          "Use o canal de atendimento informado e deixe metas sem linha de base como propostas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Inclua uma métrica de equilíbrio para qualidade"
+    ]
+  },
+  {
+    "id": "GES-08",
+    "title": "Mapear riscos de um projeto",
+    "category": "GES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "mapear",
+      "riscos",
+      "projeto"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe planeja migrar um acervo de documentos",
+    "before": "Liste os riscos",
+    "enhanced": "Uma equipe planeja migrar um acervo de documentos. Produza um registro com perspectivas de operação e qualidade. Use impacto e probabilidade em escala de 1 a 3 e explicite incertezas. Entregue: Tabela com risco, gatilho, mitigação e responsável proposto. Considere as perspectivas de Operações, QA.",
+    "fields": {
+      "M01": "Mapear riscos de um projeto",
+      "M02": {
+        "scenario": "Uma equipe planeja migrar um acervo de documentos"
+      },
+      "M03": "Produza um registro com perspectivas de operação e qualidade",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Operações"
+        },
+        {
+          "role": "QA"
+        }
+      ],
+      "M06": [
+        "Use impacto e probabilidade em escala de 1 a 3 e explicite incertezas"
+      ],
+      "M07": "Tabela com risco, gatilho, mitigação e responsável proposto",
+      "M08": [
+        "Conferir a entrega esperada: Tabela com risco, gatilho, mitigação e responsável proposto."
+      ]
+    },
+    "lesson": "Gatilhos tornam o registro acionável",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Mapear riscos de um projeto",
+          "M02": {
+            "scenario": "Uma equipe planeja migrar um acervo de documentos"
+          },
+          "M03": "Produza um registro com perspectivas de operação e qualidade",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Operações"
+            },
+            {
+              "role": "QA"
+            }
+          ],
+          "M06": [
+            "Use impacto e probabilidade em escala de 1 a 3 e explicite incertezas"
+          ],
+          "M07": "Tabela com risco, gatilho, mitigação e responsável proposto",
+          "M08": [
+            "Conferir a entrega esperada: Tabela com risco, gatilho, mitigação e responsável proposto."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Produza um registro com perspectivas de operação e qualidade",
+          "Tabela com risco, gatilho, mitigação e responsável proposto",
+          "Use impacto e probabilidade em escala de 1 a 3 e explicite incertezas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para migração de agenda"
+    ]
+  },
+  {
+    "id": "GES-09",
+    "title": "Documentar um processo operacional",
+    "category": "GES",
+    "strategy": "Estruturada",
+    "tags": [
+      "documentar",
+      "processo",
+      "operacional"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma associação recebe solicitações de empréstimo de equipamentos",
+    "before": "Documente o processo",
+    "enhanced": "Uma associação recebe solicitações de empréstimo de equipamentos. Converta o procedimento fornecido em passos e decisões para novos voluntários. Marque exceções que exigem orientação do responsável. Entregue: Procedimento com entradas, saídas e caso excepcional.",
+    "fields": {
+      "M01": "Documentar um processo operacional",
+      "M02": {
+        "scenario": "Uma associação recebe solicitações de empréstimo de equipamentos"
+      },
+      "M03": "Converta o procedimento fornecido em passos e decisões para novos voluntários",
+      "M04": "consultiva",
+      "M06": [
+        "Marque exceções que exigem orientação do responsável"
+      ],
+      "M07": "Procedimento com entradas, saídas e caso excepcional",
+      "M08": [
+        "Conferir a entrega esperada: Procedimento com entradas, saídas e caso excepcional."
+      ]
+    },
+    "lesson": "Nomear exceções reduz dúvidas operacionais",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Documentar um processo operacional",
+          "M02": {
+            "scenario": "Uma associação recebe solicitações de empréstimo de equipamentos"
+          },
+          "M03": "Converta o procedimento fornecido em passos e decisões para novos voluntários",
+          "M04": "consultiva",
+          "M06": [
+            "Marque exceções que exigem orientação do responsável"
+          ],
+          "M07": "Procedimento com entradas, saídas e caso excepcional",
+          "M08": [
+            "Conferir a entrega esperada: Procedimento com entradas, saídas e caso excepcional."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Converta o procedimento fornecido em passos e decisões para novos voluntários",
+          "Procedimento com entradas, saídas e caso excepcional",
+          "Marque exceções que exigem orientação do responsável"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para devoluções"
+    ]
+  },
+  {
+    "id": "GES-10",
+    "title": "Planejar a distribuição de responsabilidades",
+    "category": "GES",
+    "strategy": "Estruturada",
+    "tags": [
+      "planejar",
+      "distribuição",
+      "responsabilidades"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe de quatro pessoas vai organizar um workshop",
+    "before": "Distribua as tarefas",
+    "enhanced": "Uma equipe de quatro pessoas vai organizar um workshop. Desenhe responsabilidades para conteúdo, inscrições, suporte e ensaio. Considere a disponibilidade informada e cobre cada entrega com um responsável final. Entregue: Matriz de responsabilidades e conflitos a resolver.",
+    "fields": {
+      "M01": "Planejar a distribuição de responsabilidades",
+      "M02": {
+        "scenario": "Uma equipe de quatro pessoas vai organizar um workshop"
+      },
+      "M03": "Desenhe responsabilidades para conteúdo, inscrições, suporte e ensaio",
+      "M04": "consultiva",
+      "M06": [
+        "Considere a disponibilidade informada e cobre cada entrega com um responsável final"
+      ],
+      "M07": "Matriz de responsabilidades e conflitos a resolver",
+      "M08": [
+        "Conferir a entrega esperada: Matriz de responsabilidades e conflitos a resolver."
+      ]
+    },
+    "lesson": "Responsável final claro facilita coordenação",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Planejar a distribuição de responsabilidades",
+          "M02": {
+            "scenario": "Uma equipe de quatro pessoas vai organizar um workshop"
+          },
+          "M03": "Desenhe responsabilidades para conteúdo, inscrições, suporte e ensaio",
+          "M04": "consultiva",
+          "M06": [
+            "Considere a disponibilidade informada e cobre cada entrega com um responsável final"
+          ],
+          "M07": "Matriz de responsabilidades e conflitos a resolver",
+          "M08": [
+            "Conferir a entrega esperada: Matriz de responsabilidades e conflitos a resolver."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Desenhe responsabilidades para conteúdo, inscrições, suporte e ensaio",
+          "Matriz de responsabilidades e conflitos a resolver",
+          "Considere a disponibilidade informada e cobre cada entrega com um responsável final"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adicione um fornecedor externo"
+    ]
+  },
+  {
+    "id": "GES-11",
+    "title": "Criar um cronograma de entregas",
+    "category": "GES",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "cronograma",
+      "entregas"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe quer lançar seu boletim em quatro semanas",
+    "before": "Faça um cronograma",
+    "enhanced": "Uma equipe quer lançar seu boletim em quatro semanas. Sequencie preparação, revisão e envio com dependências explícitas. Reserve dois dias úteis para revisão e use a data informada. Entregue: Cronograma com caminho dependente e folga.",
+    "fields": {
+      "M01": "Criar um cronograma de entregas",
+      "M02": {
+        "scenario": "Uma equipe quer lançar seu boletim em quatro semanas"
+      },
+      "M03": "Sequencie preparação, revisão e envio com dependências explícitas",
+      "M04": "consultiva",
+      "M06": [
+        "Reserve dois dias úteis para revisão e use a data informada"
+      ],
+      "M07": "Cronograma com caminho dependente e folga",
+      "M08": [
+        "Conferir a entrega esperada: Cronograma com caminho dependente e folga."
+      ]
+    },
+    "lesson": "Datas dependem de ordem e capacidade de revisão",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar um cronograma de entregas",
+          "M02": {
+            "scenario": "Uma equipe quer lançar seu boletim em quatro semanas"
+          },
+          "M03": "Sequencie preparação, revisão e envio com dependências explícitas",
+          "M04": "consultiva",
+          "M06": [
+            "Reserve dois dias úteis para revisão e use a data informada"
+          ],
+          "M07": "Cronograma com caminho dependente e folga",
+          "M08": [
+            "Conferir a entrega esperada: Cronograma com caminho dependente e folga."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Sequencie preparação, revisão e envio com dependências explícitas",
+          "Cronograma com caminho dependente e folga",
+          "Reserve dois dias úteis para revisão e use a data informada"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Planeje a partir de um prazo de impressão"
+    ]
+  },
+  {
+    "id": "GES-12",
+    "title": "Preparar uma apresentação executiva",
+    "category": "GES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "preparar",
+      "apresentação",
+      "executiva"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma diretoria precisa decidir sobre um piloto de atendimento",
+    "before": "Crie uma apresentação",
+    "enhanced": "Uma diretoria precisa decidir sobre um piloto de atendimento. Estruture a recomendação com perspectivas de operação e comunicação, usando os dados de capacidade fornecidos. Use os números fornecidos e marque estimativas. Entregue: Roteiro de cinco slides com pedido de decisão e opções. Considere as perspectivas de Operações, Comunicação.",
+    "fields": {
+      "M01": "Preparar uma apresentação executiva",
+      "M02": {
+        "scenario": "Uma diretoria precisa decidir sobre um piloto de atendimento"
+      },
+      "M03": "Estruture a recomendação com perspectivas de operação e comunicação, usando os dados de capacidade fornecidos",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Operações"
+        },
+        {
+          "role": "Comunicação"
+        }
+      ],
+      "M06": [
+        "Use os números fornecidos e marque estimativas"
+      ],
+      "M07": "Roteiro de cinco slides com pedido de decisão e opções",
+      "M08": [
+        "Conferir a entrega esperada: Roteiro de cinco slides com pedido de decisão e opções."
+      ]
+    },
+    "lesson": "Uma apresentação executiva deve apoiar uma decisão definida",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Preparar uma apresentação executiva",
+          "M02": {
+            "scenario": "Uma diretoria precisa decidir sobre um piloto de atendimento"
+          },
+          "M03": "Estruture a recomendação com perspectivas de operação e comunicação, usando os dados de capacidade fornecidos",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Operações"
+            },
+            {
+              "role": "Comunicação"
+            }
+          ],
+          "M06": [
+            "Use os números fornecidos e marque estimativas"
+          ],
+          "M07": "Roteiro de cinco slides com pedido de decisão e opções",
+          "M08": [
+            "Conferir a entrega esperada: Roteiro de cinco slides com pedido de decisão e opções."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Estruture a recomendação com perspectivas de operação e comunicação, usando os dados de capacidade fornecidos",
+          "Roteiro de cinco slides com pedido de decisão e opções",
+          "Use os números fornecidos e marque estimativas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use prazo ou orçamento como decisão principal"
+    ]
+  },
+  {
+    "id": "GES-13",
+    "title": "Organizar o planejamento semanal",
+    "category": "GES",
+    "strategy": "Direta",
+    "tags": [
+      "organizar",
+      "planejamento",
+      "semanal"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma profissional quer organizar uma semana com seis compromissos",
+    "before": "Organize minha semana",
+    "enhanced": "Agrupe os compromissos fornecidos em blocos de foco e reserve tempo de transição. Entregue: Agenda curta com três prioridades e espaços livres.",
+    "fields": {
+      "M01": "Organizar o planejamento semanal",
+      "M03": "Agrupe os compromissos fornecidos em blocos de foco e reserve tempo de transição",
+      "M07": "Agenda curta com três prioridades e espaços livres"
+    },
+    "lesson": "Margem explícita acomoda imprevistos",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Organizar o planejamento semanal",
+          "M03": "Agrupe os compromissos fornecidos em blocos de foco e reserve tempo de transição",
+          "M07": "Agenda curta com três prioridades e espaços livres"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Agrupe os compromissos fornecidos em blocos de foco e reserve tempo de transição",
+          "Agenda curta com três prioridades e espaços livres"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use uma semana com dois dias de viagem"
+    ]
+  },
+  {
+    "id": "GES-14",
+    "title": "Conduzir uma retrospectiva de projeto",
+    "category": "GES",
+    "strategy": "Estruturada",
+    "tags": [
+      "conduzir",
+      "retrospectiva",
+      "projeto"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "A equipe encerrou um piloto e tem comentários anônimos",
+    "before": "Faça uma retrospectiva",
+    "enhanced": "A equipe encerrou um piloto e tem comentários anônimos. Agrupe os comentários em padrões e proponha uma dinâmica de discussão. Preserve o anonimato e registre as ações como propostas. Entregue: Pauta, temas sustentados e duas experiências para o próximo ciclo.",
+    "fields": {
+      "M01": "Conduzir uma retrospectiva de projeto",
+      "M02": {
+        "scenario": "A equipe encerrou um piloto e tem comentários anônimos"
+      },
+      "M03": "Agrupe os comentários em padrões e proponha uma dinâmica de discussão",
+      "M04": "consultiva",
+      "M06": [
+        "Preserve o anonimato e registre as ações como propostas"
+      ],
+      "M07": "Pauta, temas sustentados e duas experiências para o próximo ciclo",
+      "M08": [
+        "Conferir a entrega esperada: Pauta, temas sustentados e duas experiências para o próximo ciclo."
+      ]
+    },
+    "lesson": "Separar observações de ações ajuda a evitar conclusões apressadas",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R06"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Conduzir uma retrospectiva de projeto",
+          "M02": {
+            "scenario": "A equipe encerrou um piloto e tem comentários anônimos"
+          },
+          "M03": "Agrupe os comentários em padrões e proponha uma dinâmica de discussão",
+          "M04": "consultiva",
+          "M06": [
+            "Preserve o anonimato e registre as ações como propostas"
+          ],
+          "M07": "Pauta, temas sustentados e duas experiências para o próximo ciclo",
+          "M08": [
+            "Conferir a entrega esperada: Pauta, temas sustentados e duas experiências para o próximo ciclo."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Agrupe os comentários em padrões e proponha uma dinâmica de discussão",
+          "Pauta, temas sustentados e duas experiências para o próximo ciclo",
+          "Preserve o anonimato e registre as ações como propostas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use comentários de uma turma"
+    ]
+  },
+  {
+    "id": "GES-15",
+    "title": "Planejar a adoção de IA em uma equipe",
+    "category": "GES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "planejar",
+      "adoção",
+      "equipe"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe administrativa quer experimentar IA",
+    "before": "Faça um plano de adoção",
+    "enhanced": "Uma equipe administrativa quer experimentar IA. Desenhe piloto com perspectivas de operação, treinamento e privacidade. Use apenas dados fictícios no piloto e inclua revisão humana. Entregue: Mapa de tarefas, protocolo de piloto e critérios de encerramento. Considere as perspectivas de Operações, Tutoria, Privacidade.",
+    "fields": {
+      "M01": "Planejar a adoção de IA em uma equipe",
+      "M02": {
+        "scenario": "Uma equipe administrativa quer experimentar IA"
+      },
+      "M03": "Desenhe piloto com perspectivas de operação, treinamento e privacidade",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Operações"
+        },
+        {
+          "role": "Tutoria"
+        },
+        {
+          "role": "Privacidade"
+        }
+      ],
+      "M06": [
+        "Use apenas dados fictícios no piloto e inclua revisão humana"
+      ],
+      "M07": "Mapa de tarefas, protocolo de piloto e critérios de encerramento",
+      "M08": [
+        "Conferir a entrega esperada: Mapa de tarefas, protocolo de piloto e critérios de encerramento."
+      ]
+    },
+    "lesson": "Escopo pequeno permite observar qualidade e riscos",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08",
+      "R06"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Planejar a adoção de IA em uma equipe",
+          "M02": {
+            "scenario": "Uma equipe administrativa quer experimentar IA"
+          },
+          "M03": "Desenhe piloto com perspectivas de operação, treinamento e privacidade",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Operações"
+            },
+            {
+              "role": "Tutoria"
+            },
+            {
+              "role": "Privacidade"
+            }
+          ],
+          "M06": [
+            "Use apenas dados fictícios no piloto e inclua revisão humana"
+          ],
+          "M07": "Mapa de tarefas, protocolo de piloto e critérios de encerramento",
+          "M08": [
+            "Conferir a entrega esperada: Mapa de tarefas, protocolo de piloto e critérios de encerramento."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Desenhe piloto com perspectivas de operação, treinamento e privacidade",
+          "Mapa de tarefas, protocolo de piloto e critérios de encerramento",
+          "Use apenas dados fictícios no piloto e inclua revisão humana"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Pilote apenas redação de respostas internas"
+    ]
+  }
+]

@@ -1,0 +1,988 @@
+[
+  {
+    "id": "EDU-01",
+    "title": "Aprender um conceito desconhecido",
+    "category": "EDU",
+    "strategy": "Direta",
+    "tags": [
+      "aprender",
+      "conceito",
+      "desconhecido"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "contexto_recuperado_campos_complementados",
+    "scenario": "Um estudante quer entender fotossíntese",
+    "before": "Explique o que é fotossíntese.",
+    "enhanced": "Explique como funciona a fotossíntese utilizando linguagem acessível e uma analogia cotidiana. Ao final, faça três perguntas para verificar minha compreensão.",
+    "fields": {
+      "M01": "Aprender um conceito desconhecido",
+      "M03": "Explique como funciona a fotossíntese utilizando linguagem acessível e uma analogia cotidiana. Ao final, faça três perguntas para verificar minha compreensão.",
+      "M07": "Explicação acessível, analogia cotidiana e três perguntas"
+    },
+    "lesson": "Uma tarefa simples funciona com poucos campos bem escolhidos",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Aprender um conceito desconhecido",
+          "M03": "Explique como funciona a fotossíntese utilizando linguagem acessível e uma analogia cotidiana. Ao final, faça três perguntas para verificar minha compreensão.",
+          "M07": "Explicação acessível, analogia cotidiana e três perguntas"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Explique como funciona a fotossíntese utilizando linguagem acessível e uma analogia cotidiana. Ao final, faça três perguntas para verificar minha compreensão.",
+          "Explicação acessível, analogia cotidiana e três perguntas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Troque fotossíntese por evaporação"
+    ]
+  },
+  {
+    "id": "EDU-02",
+    "title": "Criar um plano de estudos personalizado",
+    "category": "EDU",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "plano",
+      "estudos",
+      "personalizado"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma pessoa tem 30 minutos em dias úteis para estudar estatística",
+    "before": "Faça um plano de estudos",
+    "enhanced": "Uma pessoa tem 30 minutos em dias úteis para estudar estatística. Distribua probabilidade e amostragem em duas semanas e inclua recuperação ativa. Reserve fins de semana e use material gratuito já fornecido. Entregue: Calendário diário com duração e revisão no fim de cada semana.",
+    "fields": {
+      "M01": "Criar um plano de estudos personalizado",
+      "M02": {
+        "scenario": "Uma pessoa tem 30 minutos em dias úteis para estudar estatística"
+      },
+      "M03": "Distribua probabilidade e amostragem em duas semanas e inclua recuperação ativa",
+      "M04": "consultiva",
+      "M06": [
+        "Reserve fins de semana e use material gratuito já fornecido"
+      ],
+      "M07": "Calendário diário com duração e revisão no fim de cada semana",
+      "M08": [
+        "Conferir a entrega esperada: Calendário diário com duração e revisão no fim de cada semana."
+      ]
+    },
+    "lesson": "Tempo disponível é uma restrição concreta de aprendizagem",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar um plano de estudos personalizado",
+          "M02": {
+            "scenario": "Uma pessoa tem 30 minutos em dias úteis para estudar estatística"
+          },
+          "M03": "Distribua probabilidade e amostragem em duas semanas e inclua recuperação ativa",
+          "M04": "consultiva",
+          "M06": [
+            "Reserve fins de semana e use material gratuito já fornecido"
+          ],
+          "M07": "Calendário diário com duração e revisão no fim de cada semana",
+          "M08": [
+            "Conferir a entrega esperada: Calendário diário com duração e revisão no fim de cada semana."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Distribua probabilidade e amostragem em duas semanas e inclua recuperação ativa",
+          "Calendário diário com duração e revisão no fim de cada semana",
+          "Reserve fins de semana e use material gratuito já fornecido"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Reduza a sessão para 15 minutos"
+    ]
+  },
+  {
+    "id": "EDU-03",
+    "title": "Gerar exercícios para praticar um assunto",
+    "category": "EDU",
+    "strategy": "Direta",
+    "tags": [
+      "gerar",
+      "exercícios",
+      "para",
+      "praticar",
+      "assunto"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma estudante quer praticar frações equivalentes",
+    "before": "Faça exercícios de fração",
+    "enhanced": "Crie seis exercícios de frações equivalentes em dificuldade crescente. Entregue: Lista de seis itens com gabarito em seção separada.",
+    "fields": {
+      "M01": "Gerar exercícios para praticar um assunto",
+      "M03": "Crie seis exercícios de frações equivalentes em dificuldade crescente",
+      "M07": "Lista de seis itens com gabarito em seção separada"
+    },
+    "lesson": "Separar gabarito preserva a tentativa independente",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Gerar exercícios para praticar um assunto",
+          "M03": "Crie seis exercícios de frações equivalentes em dificuldade crescente",
+          "M07": "Lista de seis itens com gabarito em seção separada"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Crie seis exercícios de frações equivalentes em dificuldade crescente",
+          "Lista de seis itens com gabarito em seção separada"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Peça duas questões com desenho"
+    ]
+  },
+  {
+    "id": "EDU-04",
+    "title": "Preparar-se para uma prova",
+    "category": "EDU",
+    "strategy": "Estruturada",
+    "tags": [
+      "preparar",
+      "para",
+      "prova"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma turma se prepara para uma prova de geografia",
+    "before": "Me prepare para a prova",
+    "enhanced": "Uma turma se prepara para uma prova de geografia. Monte um simulado com base no programa fornecido e agrupe feedback por tema. Preserve o gabarito até que eu responda. Entregue: Dez questões e mapa de revisão após as respostas.",
+    "fields": {
+      "M01": "Preparar-se para uma prova",
+      "M02": {
+        "scenario": "Uma turma se prepara para uma prova de geografia"
+      },
+      "M03": "Monte um simulado com base no programa fornecido e agrupe feedback por tema",
+      "M04": "consultiva",
+      "M06": [
+        "Preserve o gabarito até que eu responda"
+      ],
+      "M07": "Dez questões e mapa de revisão após as respostas",
+      "M08": [
+        "Conferir a entrega esperada: Dez questões e mapa de revisão após as respostas."
+      ]
+    },
+    "lesson": "O programa da prova delimita a cobertura",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Preparar-se para uma prova",
+          "M02": {
+            "scenario": "Uma turma se prepara para uma prova de geografia"
+          },
+          "M03": "Monte um simulado com base no programa fornecido e agrupe feedback por tema",
+          "M04": "consultiva",
+          "M06": [
+            "Preserve o gabarito até que eu responda"
+          ],
+          "M07": "Dez questões e mapa de revisão após as respostas",
+          "M08": [
+            "Conferir a entrega esperada: Dez questões e mapa de revisão após as respostas."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Monte um simulado com base no programa fornecido e agrupe feedback por tema",
+          "Dez questões e mapa de revisão após as respostas",
+          "Preserve o gabarito até que eu responda"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Reduza o simulado para cinco questões"
+    ]
+  },
+  {
+    "id": "EDU-05",
+    "title": "Aprender um novo idioma",
+    "category": "EDU",
+    "strategy": "Estruturada",
+    "tags": [
+      "aprender",
+      "novo",
+      "idioma"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma pessoa pratica inglês para pedir comida",
+    "before": "Converse comigo em inglês",
+    "enhanced": "Uma pessoa pratica inglês para pedir comida. Simule um pedido em cafeteria no nível A2 com uma fala por vez. Corrija apenas erros que afetam compreensão ao fim de três falas. Entregue: Diálogo interativo e feedback com reescrita de duas frases.",
+    "fields": {
+      "M01": "Aprender um novo idioma",
+      "M02": {
+        "scenario": "Uma pessoa pratica inglês para pedir comida"
+      },
+      "M03": "Simule um pedido em cafeteria no nível A2 com uma fala por vez",
+      "M04": "consultiva",
+      "M06": [
+        "Corrija apenas erros que afetam compreensão ao fim de três falas"
+      ],
+      "M07": "Diálogo interativo e feedback com reescrita de duas frases",
+      "M08": [
+        "Conferir a entrega esperada: Diálogo interativo e feedback com reescrita de duas frases."
+      ]
+    },
+    "lesson": "Definir momento da correção mantém a fluidez",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Aprender um novo idioma",
+          "M02": {
+            "scenario": "Uma pessoa pratica inglês para pedir comida"
+          },
+          "M03": "Simule um pedido em cafeteria no nível A2 com uma fala por vez",
+          "M04": "consultiva",
+          "M06": [
+            "Corrija apenas erros que afetam compreensão ao fim de três falas"
+          ],
+          "M07": "Diálogo interativo e feedback com reescrita de duas frases",
+          "M08": [
+            "Conferir a entrega esperada: Diálogo interativo e feedback com reescrita de duas frases."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Simule um pedido em cafeteria no nível A2 com uma fala por vez",
+          "Diálogo interativo e feedback com reescrita de duas frases",
+          "Corrija apenas erros que afetam compreensão ao fim de três falas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Troque cafeteria por estação de trem"
+    ]
+  },
+  {
+    "id": "EDU-06",
+    "title": "Resumir um material de estudo",
+    "category": "EDU",
+    "strategy": "Direta",
+    "tags": [
+      "resumir",
+      "material",
+      "estudo"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma aluna disponibilizou suas notas de história",
+    "before": "Resuma a matéria",
+    "enhanced": "Resuma as notas fornecidas destacando causas, eventos e consequências. Entregue: Resumo com cinco tópicos e duas dúvidas a revisar.",
+    "fields": {
+      "M01": "Resumir um material de estudo",
+      "M03": "Resuma as notas fornecidas destacando causas, eventos e consequências",
+      "M07": "Resumo com cinco tópicos e duas dúvidas a revisar"
+    },
+    "lesson": "Dizer quais relações destacar torna o resumo mais útil para estudo",
+    "rules": [
+      "R02"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Resumir um material de estudo",
+          "M03": "Resuma as notas fornecidas destacando causas, eventos e consequências",
+          "M07": "Resumo com cinco tópicos e duas dúvidas a revisar"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Resuma as notas fornecidas destacando causas, eventos e consequências",
+          "Resumo com cinco tópicos e duas dúvidas a revisar"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use a transcrição de uma aula"
+    ]
+  },
+  {
+    "id": "EDU-07",
+    "title": "Receber feedback sobre uma resposta",
+    "category": "EDU",
+    "strategy": "Direta",
+    "tags": [
+      "receber",
+      "feedback",
+      "sobre",
+      "resposta"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um estudante escreveu uma explicação sobre densidade",
+    "before": "Minha resposta está boa?",
+    "enhanced": "Avalie meu texto pela rubrica fornecida e indique uma melhoria acionável. Entregue: Feedback com citação de um trecho e pergunta para orientar a revisão.",
+    "fields": {
+      "M01": "Receber feedback sobre uma resposta",
+      "M03": "Avalie meu texto pela rubrica fornecida e indique uma melhoria acionável",
+      "M07": "Feedback com citação de um trecho e pergunta para orientar a revisão"
+    },
+    "lesson": "Pedir evidência ajuda a revisar a própria resposta",
+    "rules": [
+      "R02"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Receber feedback sobre uma resposta",
+          "M03": "Avalie meu texto pela rubrica fornecida e indique uma melhoria acionável",
+          "M07": "Feedback com citação de um trecho e pergunta para orientar a revisão"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Avalie meu texto pela rubrica fornecida e indique uma melhoria acionável",
+          "Feedback com citação de um trecho e pergunta para orientar a revisão"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use uma resposta de interpretação literária"
+    ]
+  },
+  {
+    "id": "EDU-08",
+    "title": "Simular uma entrevista técnica",
+    "category": "EDU",
+    "strategy": "Estruturada",
+    "tags": [
+      "simular",
+      "entrevista",
+      "técnica"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma candidata pratica entrevista de fundamentos de SQL",
+    "before": "Faça uma entrevista técnica",
+    "enhanced": "Uma candidata pratica entrevista de fundamentos de SQL. Conduza entrevista de SQL com uma pergunta por vez e avalie o raciocínio após a resposta. Restrinja-se a joins e agregações e reserve as soluções para o feedback. Entregue: Quatro perguntas com rubrica de clareza e correção.",
+    "fields": {
+      "M01": "Simular uma entrevista técnica",
+      "M02": {
+        "scenario": "Uma candidata pratica entrevista de fundamentos de SQL"
+      },
+      "M03": "Conduza entrevista de SQL com uma pergunta por vez e avalie o raciocínio após a resposta",
+      "M04": "consultiva",
+      "M06": [
+        "Restrinja-se a joins e agregações e reserve as soluções para o feedback"
+      ],
+      "M07": "Quatro perguntas com rubrica de clareza e correção",
+      "M08": [
+        "Conferir a entrega esperada: Quatro perguntas com rubrica de clareza e correção."
+      ]
+    },
+    "lesson": "Declarar temas e fluxo torna a simulação previsível",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Simular uma entrevista técnica",
+          "M02": {
+            "scenario": "Uma candidata pratica entrevista de fundamentos de SQL"
+          },
+          "M03": "Conduza entrevista de SQL com uma pergunta por vez e avalie o raciocínio após a resposta",
+          "M04": "consultiva",
+          "M06": [
+            "Restrinja-se a joins e agregações e reserve as soluções para o feedback"
+          ],
+          "M07": "Quatro perguntas com rubrica de clareza e correção",
+          "M08": [
+            "Conferir a entrega esperada: Quatro perguntas com rubrica de clareza e correção."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Conduza entrevista de SQL com uma pergunta por vez e avalie o raciocínio após a resposta",
+          "Quatro perguntas com rubrica de clareza e correção",
+          "Restrinja-se a joins e agregações e reserve as soluções para o feedback"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Troque SQL por modelagem de dados"
+    ]
+  },
+  {
+    "id": "EDU-09",
+    "title": "Desenvolver um projeto prático para aprender",
+    "category": "EDU",
+    "strategy": "Colaborativa",
+    "tags": [
+      "desenvolver",
+      "projeto",
+      "prático",
+      "para",
+      "aprender"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um iniciante aprende planilhas organizando um orçamento fictício",
+    "before": "Me ensine planilhas",
+    "enhanced": "Um iniciante aprende planilhas organizando um orçamento fictício. Planeje um projeto de orçamento com perspectivas de tutoria e revisão. Use valores fictícios e deixe as fórmulas como passos para eu experimentar. Entregue: Três marcos, exercícios e critérios de conferência. Considere as perspectivas de Tutoria, QA.",
+    "fields": {
+      "M01": "Desenvolver um projeto prático para aprender",
+      "M02": {
+        "scenario": "Um iniciante aprende planilhas organizando um orçamento fictício"
+      },
+      "M03": "Planeje um projeto de orçamento com perspectivas de tutoria e revisão",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Tutoria"
+        },
+        {
+          "role": "QA"
+        }
+      ],
+      "M06": [
+        "Use valores fictícios e deixe as fórmulas como passos para eu experimentar"
+      ],
+      "M07": "Três marcos, exercícios e critérios de conferência",
+      "M08": [
+        "Conferir a entrega esperada: Três marcos, exercícios e critérios de conferência."
+      ]
+    },
+    "lesson": "Projetos pequenos favorecem praticar e verificar a própria solução",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Desenvolver um projeto prático para aprender",
+          "M02": {
+            "scenario": "Um iniciante aprende planilhas organizando um orçamento fictício"
+          },
+          "M03": "Planeje um projeto de orçamento com perspectivas de tutoria e revisão",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Tutoria"
+            },
+            {
+              "role": "QA"
+            }
+          ],
+          "M06": [
+            "Use valores fictícios e deixe as fórmulas como passos para eu experimentar"
+          ],
+          "M07": "Três marcos, exercícios e critérios de conferência",
+          "M08": [
+            "Conferir a entrega esperada: Três marcos, exercícios e critérios de conferência."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Planeje um projeto de orçamento com perspectivas de tutoria e revisão",
+          "Três marcos, exercícios e critérios de conferência",
+          "Use valores fictícios e deixe as fórmulas como passos para eu experimentar"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use um controle de estoque fictício"
+    ]
+  },
+  {
+    "id": "EDU-10",
+    "title": "Criar flashcards para revisão",
+    "category": "EDU",
+    "strategy": "Direta",
+    "tags": [
+      "criar",
+      "flashcards",
+      "para",
+      "revisão"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma estudante revisa vocabulário de botânica a partir das notas",
+    "before": "Crie flashcards",
+    "enhanced": "Crie dez cartões com uma ideia por cartão usando as notas fornecidas. Entregue: Dez pares frente e verso, sem duplicação de conceitos.",
+    "fields": {
+      "M01": "Criar flashcards para revisão",
+      "M03": "Crie dez cartões com uma ideia por cartão usando as notas fornecidas",
+      "M07": "Dez pares frente e verso, sem duplicação de conceitos"
+    },
+    "lesson": "Uma ideia por cartão facilita identificar lacunas",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar flashcards para revisão",
+          "M03": "Crie dez cartões com uma ideia por cartão usando as notas fornecidas",
+          "M07": "Dez pares frente e verso, sem duplicação de conceitos"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Crie dez cartões com uma ideia por cartão usando as notas fornecidas",
+          "Dez pares frente e verso, sem duplicação de conceitos"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Inclua cartões invertidos para definições-chave"
+    ]
+  },
+  {
+    "id": "EDU-11",
+    "title": "Identificar lacunas no próprio conhecimento",
+    "category": "EDU",
+    "strategy": "Estruturada",
+    "tags": [
+      "identificar",
+      "lacunas",
+      "próprio",
+      "conhecimento"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma pessoa estudou porcentagem e quer localizar dúvidas",
+    "before": "Descubra o que eu não sei",
+    "enhanced": "Uma pessoa estudou porcentagem e quer localizar dúvidas. Aplique um diagnóstico curto cobrindo cálculo, interpretação e variação percentual. Espere minhas respostas antes de inferir lacunas. Entregue: Três tarefas diagnósticas e plano de revisão por erro observado.",
+    "fields": {
+      "M01": "Identificar lacunas no próprio conhecimento",
+      "M02": {
+        "scenario": "Uma pessoa estudou porcentagem e quer localizar dúvidas"
+      },
+      "M03": "Aplique um diagnóstico curto cobrindo cálculo, interpretação e variação percentual",
+      "M04": "consultiva",
+      "M06": [
+        "Espere minhas respostas antes de inferir lacunas"
+      ],
+      "M07": "Três tarefas diagnósticas e plano de revisão por erro observado",
+      "M08": [
+        "Conferir a entrega esperada: Três tarefas diagnósticas e plano de revisão por erro observado."
+      ]
+    },
+    "lesson": "Diagnóstico requer evidências da tentativa do aluno",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Identificar lacunas no próprio conhecimento",
+          "M02": {
+            "scenario": "Uma pessoa estudou porcentagem e quer localizar dúvidas"
+          },
+          "M03": "Aplique um diagnóstico curto cobrindo cálculo, interpretação e variação percentual",
+          "M04": "consultiva",
+          "M06": [
+            "Espere minhas respostas antes de inferir lacunas"
+          ],
+          "M07": "Três tarefas diagnósticas e plano de revisão por erro observado",
+          "M08": [
+            "Conferir a entrega esperada: Três tarefas diagnósticas e plano de revisão por erro observado."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Aplique um diagnóstico curto cobrindo cálculo, interpretação e variação percentual",
+          "Três tarefas diagnósticas e plano de revisão por erro observado",
+          "Espere minhas respostas antes de inferir lacunas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use leitura de gráficos como tema"
+    ]
+  },
+  {
+    "id": "EDU-12",
+    "title": "Aprender por meio de perguntas socráticas",
+    "category": "EDU",
+    "strategy": "Direta",
+    "tags": [
+      "aprender",
+      "meio",
+      "perguntas",
+      "socráticas"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um aluno confunde área com perímetro",
+    "before": "Me explique a diferença",
+    "enhanced": "Faça uma pergunta por vez sobre um retângulo e use minha resposta para escolher a próxima. Entregue: Sequência socrática com pistas graduais e síntese ao final.",
+    "fields": {
+      "M01": "Aprender por meio de perguntas socráticas",
+      "M03": "Faça uma pergunta por vez sobre um retângulo e use minha resposta para escolher a próxima",
+      "M07": "Sequência socrática com pistas graduais e síntese ao final"
+    },
+    "lesson": "Controlar a ordem das pistas preserva o raciocínio",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Aprender por meio de perguntas socráticas",
+          "M03": "Faça uma pergunta por vez sobre um retângulo e use minha resposta para escolher a próxima",
+          "M07": "Sequência socrática com pistas graduais e síntese ao final"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Faça uma pergunta por vez sobre um retângulo e use minha resposta para escolher a próxima",
+          "Sequência socrática com pistas graduais e síntese ao final"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use volume e capacidade"
+    ]
+  },
+  {
+    "id": "EDU-13",
+    "title": "Preparar uma aula ou palestra",
+    "category": "EDU",
+    "strategy": "Colaborativa",
+    "tags": [
+      "preparar",
+      "aula",
+      "palestra"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma professora prepara 40 minutos de aula sobre consumo de água",
+    "before": "Prepare minha aula",
+    "enhanced": "Uma professora prepara 40 minutos de aula sobre consumo de água. Combine perspectivas pedagógica e de revisão para planejar uma aula com atividade em grupo. Considere 30 estudantes e materiais em papel. Entregue: Sequência cronometrada, atividade e verificação de aprendizagem. Considere as perspectivas de Tutoria, Design instrucional.",
+    "fields": {
+      "M01": "Preparar uma aula ou palestra",
+      "M02": {
+        "scenario": "Uma professora prepara 40 minutos de aula sobre consumo de água"
+      },
+      "M03": "Combine perspectivas pedagógica e de revisão para planejar uma aula com atividade em grupo",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Tutoria"
+        },
+        {
+          "role": "Design instrucional"
+        }
+      ],
+      "M06": [
+        "Considere 30 estudantes e materiais em papel"
+      ],
+      "M07": "Sequência cronometrada, atividade e verificação de aprendizagem",
+      "M08": [
+        "Conferir a entrega esperada: Sequência cronometrada, atividade e verificação de aprendizagem."
+      ]
+    },
+    "lesson": "Restrições da turma mudam a viabilidade das atividades",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Preparar uma aula ou palestra",
+          "M02": {
+            "scenario": "Uma professora prepara 40 minutos de aula sobre consumo de água"
+          },
+          "M03": "Combine perspectivas pedagógica e de revisão para planejar uma aula com atividade em grupo",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Tutoria"
+            },
+            {
+              "role": "Design instrucional"
+            }
+          ],
+          "M06": [
+            "Considere 30 estudantes e materiais em papel"
+          ],
+          "M07": "Sequência cronometrada, atividade e verificação de aprendizagem",
+          "M08": [
+            "Conferir a entrega esperada: Sequência cronometrada, atividade e verificação de aprendizagem."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Combine perspectivas pedagógica e de revisão para planejar uma aula com atividade em grupo",
+          "Sequência cronometrada, atividade e verificação de aprendizagem",
+          "Considere 30 estudantes e materiais em papel"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte a uma palestra de 15 minutos"
+    ]
+  },
+  {
+    "id": "EDU-14",
+    "title": "Planejar um trabalho acadêmico",
+    "category": "EDU",
+    "strategy": "Colaborativa",
+    "tags": [
+      "planejar",
+      "trabalho",
+      "acadêmico"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma estudante precisa delimitar um trabalho sobre hortas escolares",
+    "before": "Faça meu trabalho",
+    "enhanced": "Uma estudante precisa delimitar um trabalho sobre hortas escolares. Ajude a formular uma pergunta de pesquisa e apresente perspectivas metodológica e de revisão. Use a rubrica fornecida e deixe a redação final com a estudante. Entregue: Pergunta delimitada, estrutura e plano de coleta de referências. Considere as perspectivas de Metodologia, Revisão editorial.",
+    "fields": {
+      "M01": "Planejar um trabalho acadêmico",
+      "M02": {
+        "scenario": "Uma estudante precisa delimitar um trabalho sobre hortas escolares"
+      },
+      "M03": "Ajude a formular uma pergunta de pesquisa e apresente perspectivas metodológica e de revisão",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Metodologia"
+        },
+        {
+          "role": "Revisão editorial"
+        }
+      ],
+      "M06": [
+        "Use a rubrica fornecida e deixe a redação final com a estudante"
+      ],
+      "M07": "Pergunta delimitada, estrutura e plano de coleta de referências",
+      "M08": [
+        "Conferir a entrega esperada: Pergunta delimitada, estrutura e plano de coleta de referências."
+      ]
+    },
+    "lesson": "Planejar etapas apoia autoria e reduz escopo vago",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Planejar um trabalho acadêmico",
+          "M02": {
+            "scenario": "Uma estudante precisa delimitar um trabalho sobre hortas escolares"
+          },
+          "M03": "Ajude a formular uma pergunta de pesquisa e apresente perspectivas metodológica e de revisão",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Metodologia"
+            },
+            {
+              "role": "Revisão editorial"
+            }
+          ],
+          "M06": [
+            "Use a rubrica fornecida e deixe a redação final com a estudante"
+          ],
+          "M07": "Pergunta delimitada, estrutura e plano de coleta de referências",
+          "M08": [
+            "Conferir a entrega esperada: Pergunta delimitada, estrutura e plano de coleta de referências."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Ajude a formular uma pergunta de pesquisa e apresente perspectivas metodológica e de revisão",
+          "Pergunta delimitada, estrutura e plano de coleta de referências",
+          "Use a rubrica fornecida e deixe a redação final com a estudante"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Restrinja a uma escola e um semestre"
+    ]
+  },
+  {
+    "id": "EDU-15",
+    "title": "Criar uma trilha de desenvolvimento profissional",
+    "category": "EDU",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "trilha",
+      "desenvolvimento",
+      "profissional"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma analista quer aprender visualização de dados em oito semanas",
+    "before": "Crie uma trilha para minha carreira",
+    "enhanced": "Uma analista quer aprender visualização de dados em oito semanas. Parta das competências informadas e organize prática progressiva de visualização. Considere duas horas semanais e dados públicos ou fictícios. Entregue: Trilha com entregável quinzenal e critérios de domínio.",
+    "fields": {
+      "M01": "Criar uma trilha de desenvolvimento profissional",
+      "M02": {
+        "scenario": "Uma analista quer aprender visualização de dados em oito semanas"
+      },
+      "M03": "Parta das competências informadas e organize prática progressiva de visualização",
+      "M04": "consultiva",
+      "M06": [
+        "Considere duas horas semanais e dados públicos ou fictícios"
+      ],
+      "M07": "Trilha com entregável quinzenal e critérios de domínio",
+      "M08": [
+        "Conferir a entrega esperada: Trilha com entregável quinzenal e critérios de domínio."
+      ]
+    },
+    "lesson": "Entregáveis tornam progresso observável",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar uma trilha de desenvolvimento profissional",
+          "M02": {
+            "scenario": "Uma analista quer aprender visualização de dados em oito semanas"
+          },
+          "M03": "Parta das competências informadas e organize prática progressiva de visualização",
+          "M04": "consultiva",
+          "M06": [
+            "Considere duas horas semanais e dados públicos ou fictícios"
+          ],
+          "M07": "Trilha com entregável quinzenal e critérios de domínio",
+          "M08": [
+            "Conferir a entrega esperada: Trilha com entregável quinzenal e critérios de domínio."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Parta das competências informadas e organize prática progressiva de visualização",
+          "Trilha com entregável quinzenal e critérios de domínio",
+          "Considere duas horas semanais e dados públicos ou fictícios"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Troque por comunicação técnica"
+    ]
+  }
+]

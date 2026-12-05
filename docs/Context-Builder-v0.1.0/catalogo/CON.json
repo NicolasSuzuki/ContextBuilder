@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "CON-01",
+    "title": "Criar uma publicação para redes sociais",
+    "category": "CON",
+    "strategy": "Direta",
+    "tags": [
+      "criar",
+      "publicação",
+      "para",
+      "redes",
+      "sociais"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma biblioteca promove uma feira de troca de livros",
+    "before": "Faça um post",
+    "enhanced": "Escreva uma publicação convidando moradores para a feira com base no briefing. Entregue: Legenda curta, chamada para participar e texto alternativo sugerido.",
+    "fields": {
+      "M01": "Criar uma publicação para redes sociais",
+      "M03": "Escreva uma publicação convidando moradores para a feira com base no briefing",
+      "M07": "Legenda curta, chamada para participar e texto alternativo sugerido"
+    },
+    "lesson": "Informar público e ação dá direção ao texto",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar uma publicação para redes sociais",
+          "M03": "Escreva uma publicação convidando moradores para a feira com base no briefing",
+          "M07": "Legenda curta, chamada para participar e texto alternativo sugerido"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Escreva uma publicação convidando moradores para a feira com base no briefing",
+          "Legenda curta, chamada para participar e texto alternativo sugerido"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte a um cartaz"
+    ]
+  },
+  {
+    "id": "CON-02",
+    "title": "Escrever um artigo para blog",
+    "category": "CON",
+    "strategy": "Estruturada",
+    "tags": [
+      "escrever",
+      "artigo",
+      "para",
+      "blog"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um blog comunitário quer abordar hortas em apartamentos",
+    "before": "Escreva um artigo",
+    "enhanced": "Um blog comunitário quer abordar hortas em apartamentos. Estruture um artigo para iniciantes sobre preparar uma horta em varanda. Use o briefing factual fornecido e marque dados que precisem de fonte. Entregue: Título, introdução, subtítulos e ação prática.",
+    "fields": {
+      "M01": "Escrever um artigo para blog",
+      "M02": {
+        "scenario": "Um blog comunitário quer abordar hortas em apartamentos"
+      },
+      "M03": "Estruture um artigo para iniciantes sobre preparar uma horta em varanda",
+      "M04": "consultiva",
+      "M06": [
+        "Use o briefing factual fornecido e marque dados que precisem de fonte"
+      ],
+      "M07": "Título, introdução, subtítulos e ação prática",
+      "M08": [
+        "Conferir a entrega esperada: Título, introdução, subtítulos e ação prática."
+      ]
+    },
+    "lesson": "Um briefing delimita público e profundidade",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Escrever um artigo para blog",
+          "M02": {
+            "scenario": "Um blog comunitário quer abordar hortas em apartamentos"
+          },
+          "M03": "Estruture um artigo para iniciantes sobre preparar uma horta em varanda",
+          "M04": "consultiva",
+          "M06": [
+            "Use o briefing factual fornecido e marque dados que precisem de fonte"
+          ],
+          "M07": "Título, introdução, subtítulos e ação prática",
+          "M08": [
+            "Conferir a entrega esperada: Título, introdução, subtítulos e ação prática."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Estruture um artigo para iniciantes sobre preparar uma horta em varanda",
+          "Título, introdução, subtítulos e ação prática",
+          "Use o briefing factual fornecido e marque dados que precisem de fonte"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para horta em janela"
+    ]
+  },
+  {
+    "id": "CON-03",
+    "title": "Criar um roteiro para vídeo",
+    "category": "CON",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "roteiro",
+      "para",
+      "vídeo"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um museu quer explicar como acondiciona fotografias",
+    "before": "Faça um roteiro",
+    "enhanced": "Um museu quer explicar como acondiciona fotografias. Escreva um roteiro de 60 segundos dividido em cenas com narração. Use o equipamento e as práticas fornecidos no briefing. Entregue: Tabela com tempo, imagem, fala e indicação de acessibilidade.",
+    "fields": {
+      "M01": "Criar um roteiro para vídeo",
+      "M02": {
+        "scenario": "Um museu quer explicar como acondiciona fotografias"
+      },
+      "M03": "Escreva um roteiro de 60 segundos dividido em cenas com narração",
+      "M04": "consultiva",
+      "M06": [
+        "Use o equipamento e as práticas fornecidos no briefing"
+      ],
+      "M07": "Tabela com tempo, imagem, fala e indicação de acessibilidade",
+      "M08": [
+        "Conferir a entrega esperada: Tabela com tempo, imagem, fala e indicação de acessibilidade."
+      ]
+    },
+    "lesson": "Duração e recursos afetam o texto falado",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar um roteiro para vídeo",
+          "M02": {
+            "scenario": "Um museu quer explicar como acondiciona fotografias"
+          },
+          "M03": "Escreva um roteiro de 60 segundos dividido em cenas com narração",
+          "M04": "consultiva",
+          "M06": [
+            "Use o equipamento e as práticas fornecidos no briefing"
+          ],
+          "M07": "Tabela com tempo, imagem, fala e indicação de acessibilidade",
+          "M08": [
+            "Conferir a entrega esperada: Tabela com tempo, imagem, fala e indicação de acessibilidade."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Escreva um roteiro de 60 segundos dividido em cenas com narração",
+          "Tabela com tempo, imagem, fala e indicação de acessibilidade",
+          "Use o equipamento e as práticas fornecidos no briefing"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para um vídeo vertical"
+    ]
+  },
+  {
+    "id": "CON-04",
+    "title": "Escrever um e-mail profissional",
+    "category": "CON",
+    "strategy": "Direta",
+    "tags": [
+      "escrever",
+      "mail",
+      "profissional"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um fornecedor precisa confirmar a nova data de entrega",
+    "before": "Escreva um e-mail",
+    "enhanced": "Redija um e-mail cordial pedindo confirmação da data informada e do horário estimado. Entregue: Assunto, mensagem curta e pedido de confirmação.",
+    "fields": {
+      "M01": "Escrever um e-mail profissional",
+      "M03": "Redija um e-mail cordial pedindo confirmação da data informada e do horário estimado",
+      "M07": "Assunto, mensagem curta e pedido de confirmação"
+    },
+    "lesson": "Uma chamada clara facilita a resposta",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Escrever um e-mail profissional",
+          "M03": "Redija um e-mail cordial pedindo confirmação da data informada e do horário estimado",
+          "M07": "Assunto, mensagem curta e pedido de confirmação"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Redija um e-mail cordial pedindo confirmação da data informada e do horário estimado",
+          "Assunto, mensagem curta e pedido de confirmação"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para uma cobrança após atraso"
+    ]
+  },
+  {
+    "id": "CON-05",
+    "title": "Criar uma descrição de produto",
+    "category": "CON",
+    "strategy": "Direta",
+    "tags": [
+      "criar",
+      "descrição",
+      "produto"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma pequena loja vende uma luminária de mesa",
+    "before": "Descreva o produto",
+    "enhanced": "Escreva a descrição usando as dimensões e materiais fornecidos. Entregue: Descrição breve e três características conferíveis.",
+    "fields": {
+      "M01": "Criar uma descrição de produto",
+      "M03": "Escreva a descrição usando as dimensões e materiais fornecidos",
+      "M07": "Descrição breve e três características conferíveis"
+    },
+    "lesson": "Dados concretos permitem explicar o produto com precisão",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar uma descrição de produto",
+          "M03": "Escreva a descrição usando as dimensões e materiais fornecidos",
+          "M07": "Descrição breve e três características conferíveis"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Escreva a descrição usando as dimensões e materiais fornecidos",
+          "Descrição breve e três características conferíveis"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para uma etiqueta curta"
+    ]
+  },
+  {
+    "id": "CON-06",
+    "title": "Desenvolver um calendário editorial",
+    "category": "CON",
+    "strategy": "Estruturada",
+    "tags": [
+      "desenvolver",
+      "calendário",
+      "editorial"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma associação quer publicar semanalmente sobre suas atividades",
+    "before": "Monte meu calendário",
+    "enhanced": "Uma associação quer publicar semanalmente sobre suas atividades. Distribua quatro temas com objetivo, público e formato. Considere uma publicação por semana e revisão em dois dias úteis. Entregue: Calendário com pauta, formato e responsável a confirmar.",
+    "fields": {
+      "M01": "Desenvolver um calendário editorial",
+      "M02": {
+        "scenario": "Uma associação quer publicar semanalmente sobre suas atividades"
+      },
+      "M03": "Distribua quatro temas com objetivo, público e formato",
+      "M04": "consultiva",
+      "M06": [
+        "Considere uma publicação por semana e revisão em dois dias úteis"
+      ],
+      "M07": "Calendário com pauta, formato e responsável a confirmar",
+      "M08": [
+        "Conferir a entrega esperada: Calendário com pauta, formato e responsável a confirmar."
+      ]
+    },
+    "lesson": "Capacidade editorial influencia cadência",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Desenvolver um calendário editorial",
+          "M02": {
+            "scenario": "Uma associação quer publicar semanalmente sobre suas atividades"
+          },
+          "M03": "Distribua quatro temas com objetivo, público e formato",
+          "M04": "consultiva",
+          "M06": [
+            "Considere uma publicação por semana e revisão em dois dias úteis"
+          ],
+          "M07": "Calendário com pauta, formato e responsável a confirmar",
+          "M08": [
+            "Conferir a entrega esperada: Calendário com pauta, formato e responsável a confirmar."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Distribua quatro temas com objetivo, público e formato",
+          "Calendário com pauta, formato e responsável a confirmar",
+          "Considere uma publicação por semana e revisão em dois dias úteis"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Inclua dois canais com reaproveitamento"
+    ]
+  },
+  {
+    "id": "CON-07",
+    "title": "Revisar e aprimorar um texto existente",
+    "category": "CON",
+    "strategy": "Direta",
+    "tags": [
+      "revisar",
+      "aprimorar",
+      "texto",
+      "existente"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma autora quer melhorar a clareza de um aviso aos moradores",
+    "before": "Melhore o texto",
+    "enhanced": "Revise o aviso fornecido preservando fatos e tom cordial. Entregue: Versão revisada e duas notas sobre mudanças relevantes.",
+    "fields": {
+      "M01": "Revisar e aprimorar um texto existente",
+      "M03": "Revise o aviso fornecido preservando fatos e tom cordial",
+      "M07": "Versão revisada e duas notas sobre mudanças relevantes"
+    },
+    "lesson": "Definir o que preservar mantém a voz do autor",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Revisar e aprimorar um texto existente",
+          "M03": "Revise o aviso fornecido preservando fatos e tom cordial",
+          "M07": "Versão revisada e duas notas sobre mudanças relevantes"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Revise o aviso fornecido preservando fatos e tom cordial",
+          "Versão revisada e duas notas sobre mudanças relevantes"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Peça uma revisão só de estrutura"
+    ]
+  },
+  {
+    "id": "CON-08",
+    "title": "Adaptar um conteúdo para diferentes plataformas",
+    "category": "CON",
+    "strategy": "Estruturada",
+    "tags": [
+      "adaptar",
+      "conteúdo",
+      "para",
+      "diferentes",
+      "plataformas"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Há um artigo sobre conservação de acervos para divulgar",
+    "before": "Adapte para as redes",
+    "enhanced": "Há um artigo sobre conservação de acervos para divulgar. Adapte o artigo fornecido a um post curto e a um boletim. Preserve afirmações e atribuições do artigo. Entregue: Duas peças com chamadas adequadas ao canal.",
+    "fields": {
+      "M01": "Adaptar um conteúdo para diferentes plataformas",
+      "M02": {
+        "scenario": "Há um artigo sobre conservação de acervos para divulgar"
+      },
+      "M03": "Adapte o artigo fornecido a um post curto e a um boletim",
+      "M04": "consultiva",
+      "M06": [
+        "Preserve afirmações e atribuições do artigo"
+      ],
+      "M07": "Duas peças com chamadas adequadas ao canal",
+      "M08": [
+        "Conferir a entrega esperada: Duas peças com chamadas adequadas ao canal."
+      ]
+    },
+    "lesson": "Formato pode mudar enquanto os fatos permanecem consistentes",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Adaptar um conteúdo para diferentes plataformas",
+          "M02": {
+            "scenario": "Há um artigo sobre conservação de acervos para divulgar"
+          },
+          "M03": "Adapte o artigo fornecido a um post curto e a um boletim",
+          "M04": "consultiva",
+          "M06": [
+            "Preserve afirmações e atribuições do artigo"
+          ],
+          "M07": "Duas peças com chamadas adequadas ao canal",
+          "M08": [
+            "Conferir a entrega esperada: Duas peças com chamadas adequadas ao canal."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Adapte o artigo fornecido a um post curto e a um boletim",
+          "Duas peças com chamadas adequadas ao canal",
+          "Preserve afirmações e atribuições do artigo"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para leitura em voz alta"
+    ]
+  },
+  {
+    "id": "CON-09",
+    "title": "Criar textos para uma landing page",
+    "category": "CON",
+    "strategy": "Colaborativa",
+    "tags": [
+      "criar",
+      "textos",
+      "para",
+      "landing",
+      "page"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma oficina comunitária precisa de uma página de inscrições",
+    "before": "Escreva a landing page",
+    "enhanced": "Uma oficina comunitária precisa de uma página de inscrições. Planeje textos com perspectivas de conteúdo e usabilidade para orientar inscrição. Use apenas vagas, horários e preços fornecidos. Entregue: Texto por seção, ação principal e dúvidas frequentes. Considere as perspectivas de Redação, UI/UX.",
+    "fields": {
+      "M01": "Criar textos para uma landing page",
+      "M02": {
+        "scenario": "Uma oficina comunitária precisa de uma página de inscrições"
+      },
+      "M03": "Planeje textos com perspectivas de conteúdo e usabilidade para orientar inscrição",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Redação"
+        },
+        {
+          "role": "UI/UX"
+        }
+      ],
+      "M06": [
+        "Use apenas vagas, horários e preços fornecidos"
+      ],
+      "M07": "Texto por seção, ação principal e dúvidas frequentes",
+      "M08": [
+        "Conferir a entrega esperada: Texto por seção, ação principal e dúvidas frequentes."
+      ]
+    },
+    "lesson": "Hierarquia de informação ajuda o visitante a decidir",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar textos para uma landing page",
+          "M02": {
+            "scenario": "Uma oficina comunitária precisa de uma página de inscrições"
+          },
+          "M03": "Planeje textos com perspectivas de conteúdo e usabilidade para orientar inscrição",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Redação"
+            },
+            {
+              "role": "UI/UX"
+            }
+          ],
+          "M06": [
+            "Use apenas vagas, horários e preços fornecidos"
+          ],
+          "M07": "Texto por seção, ação principal e dúvidas frequentes",
+          "M08": [
+            "Conferir a entrega esperada: Texto por seção, ação principal e dúvidas frequentes."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Planeje textos com perspectivas de conteúdo e usabilidade para orientar inscrição",
+          "Texto por seção, ação principal e dúvidas frequentes",
+          "Use apenas vagas, horários e preços fornecidos"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para lista de espera"
+    ]
+  },
+  {
+    "id": "CON-10",
+    "title": "Definir o tom de voz de uma marca",
+    "category": "CON",
+    "strategy": "Colaborativa",
+    "tags": [
+      "definir",
+      "marca"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma marca de papelaria precisa de orientações de voz",
+    "before": "Crie o tom da marca",
+    "enhanced": "Uma marca de papelaria precisa de orientações de voz. Derive orientações do briefing por perspectivas de marca e atendimento. Considere o público informado e exemplos existentes. Entregue: Três princípios com exemplos em embalagem, site e atendimento. Considere as perspectivas de Marca, Atendimento.",
+    "fields": {
+      "M01": "Definir o tom de voz de uma marca",
+      "M02": {
+        "scenario": "Uma marca de papelaria precisa de orientações de voz"
+      },
+      "M03": "Derive orientações do briefing por perspectivas de marca e atendimento",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Marca"
+        },
+        {
+          "role": "Atendimento"
+        }
+      ],
+      "M06": [
+        "Considere o público informado e exemplos existentes"
+      ],
+      "M07": "Três princípios com exemplos em embalagem, site e atendimento",
+      "M08": [
+        "Conferir a entrega esperada: Três princípios com exemplos em embalagem, site e atendimento."
+      ]
+    },
+    "lesson": "Exemplos tornam orientações abstratas aplicáveis",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Definir o tom de voz de uma marca",
+          "M02": {
+            "scenario": "Uma marca de papelaria precisa de orientações de voz"
+          },
+          "M03": "Derive orientações do briefing por perspectivas de marca e atendimento",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Marca"
+            },
+            {
+              "role": "Atendimento"
+            }
+          ],
+          "M06": [
+            "Considere o público informado e exemplos existentes"
+          ],
+          "M07": "Três princípios com exemplos em embalagem, site e atendimento",
+          "M08": [
+            "Conferir a entrega esperada: Três princípios com exemplos em embalagem, site e atendimento."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Derive orientações do briefing por perspectivas de marca e atendimento",
+          "Três princípios com exemplos em embalagem, site e atendimento",
+          "Considere o público informado e exemplos existentes"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Inclua uma resposta a reclamação"
+    ]
+  },
+  {
+    "id": "CON-11",
+    "title": "Criar uma newsletter",
+    "category": "CON",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "newsletter"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um clube quer enviar um boletim mensal aos membros",
+    "before": "Faça uma newsletter",
+    "enhanced": "Um clube quer enviar um boletim mensal aos membros. Organize eventos e notícias fornecidos em uma edição com assunto e prévia. Use apenas datas confirmadas e uma chamada principal. Entregue: Edição com resumo, agenda e chamada principal.",
+    "fields": {
+      "M01": "Criar uma newsletter",
+      "M02": {
+        "scenario": "Um clube quer enviar um boletim mensal aos membros"
+      },
+      "M03": "Organize eventos e notícias fornecidos em uma edição com assunto e prévia",
+      "M04": "consultiva",
+      "M06": [
+        "Use apenas datas confirmadas e uma chamada principal"
+      ],
+      "M07": "Edição com resumo, agenda e chamada principal",
+      "M08": [
+        "Conferir a entrega esperada: Edição com resumo, agenda e chamada principal."
+      ]
+    },
+    "lesson": "Escolher uma ação prioritária reduz dispersão",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar uma newsletter",
+          "M02": {
+            "scenario": "Um clube quer enviar um boletim mensal aos membros"
+          },
+          "M03": "Organize eventos e notícias fornecidos em uma edição com assunto e prévia",
+          "M04": "consultiva",
+          "M06": [
+            "Use apenas datas confirmadas e uma chamada principal"
+          ],
+          "M07": "Edição com resumo, agenda e chamada principal",
+          "M08": [
+            "Conferir a entrega esperada: Edição com resumo, agenda e chamada principal."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Organize eventos e notícias fornecidos em uma edição com assunto e prévia",
+          "Edição com resumo, agenda e chamada principal",
+          "Use apenas datas confirmadas e uma chamada principal"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para novos membros"
+    ]
+  },
+  {
+    "id": "CON-12",
+    "title": "Documentar um projeto como estudo de caso",
+    "category": "CON",
+    "strategy": "Estruturada",
+    "tags": [
+      "documentar",
+      "projeto",
+      "como",
+      "estudo",
+      "caso"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe quer compartilhar o aprendizado de um piloto",
+    "before": "Escreva um case",
+    "enhanced": "Uma equipe quer compartilhar o aprendizado de um piloto. Estruture problema, decisões, resultado observado e limitações a partir das notas fornecidas. Anonimize participantes e associe números às evidências. Entregue: Estudo de caso com papéis, cronologia e limites.",
+    "fields": {
+      "M01": "Documentar um projeto como estudo de caso",
+      "M02": {
+        "scenario": "Uma equipe quer compartilhar o aprendizado de um piloto"
+      },
+      "M03": "Estruture problema, decisões, resultado observado e limitações a partir das notas fornecidas",
+      "M04": "consultiva",
+      "M06": [
+        "Anonimize participantes e associe números às evidências"
+      ],
+      "M07": "Estudo de caso com papéis, cronologia e limites",
+      "M08": [
+        "Conferir a entrega esperada: Estudo de caso com papéis, cronologia e limites."
+      ]
+    },
+    "lesson": "Separar observações de interpretação sustenta credibilidade",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Documentar um projeto como estudo de caso",
+          "M02": {
+            "scenario": "Uma equipe quer compartilhar o aprendizado de um piloto"
+          },
+          "M03": "Estruture problema, decisões, resultado observado e limitações a partir das notas fornecidas",
+          "M04": "consultiva",
+          "M06": [
+            "Anonimize participantes e associe números às evidências"
+          ],
+          "M07": "Estudo de caso com papéis, cronologia e limites",
+          "M08": [
+            "Conferir a entrega esperada: Estudo de caso com papéis, cronologia e limites."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Estruture problema, decisões, resultado observado e limitações a partir das notas fornecidas",
+          "Estudo de caso com papéis, cronologia e limites",
+          "Anonimize participantes e associe números às evidências"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use um projeto sem indicadores quantitativos"
+    ]
+  },
+  {
+    "id": "CON-13",
+    "title": "Criar conteúdo educacional",
+    "category": "CON",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "conteúdo",
+      "educacional"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma ONG vai explicar compostagem doméstica a iniciantes",
+    "before": "Faça material educativo",
+    "enhanced": "Uma ONG vai explicar compostagem doméstica a iniciantes. Crie uma sequência com objetivo, demonstração e checagem de compreensão. Use os materiais disponíveis no briefing e adapte para leitura simples. Entregue: Folha de atividade e três perguntas de revisão.",
+    "fields": {
+      "M01": "Criar conteúdo educacional",
+      "M02": {
+        "scenario": "Uma ONG vai explicar compostagem doméstica a iniciantes"
+      },
+      "M03": "Crie uma sequência com objetivo, demonstração e checagem de compreensão",
+      "M04": "consultiva",
+      "M06": [
+        "Use os materiais disponíveis no briefing e adapte para leitura simples"
+      ],
+      "M07": "Folha de atividade e três perguntas de revisão",
+      "M08": [
+        "Conferir a entrega esperada: Folha de atividade e três perguntas de revisão."
+      ]
+    },
+    "lesson": "A atividade deve verificar o objetivo declarado",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar conteúdo educacional",
+          "M02": {
+            "scenario": "Uma ONG vai explicar compostagem doméstica a iniciantes"
+          },
+          "M03": "Crie uma sequência com objetivo, demonstração e checagem de compreensão",
+          "M04": "consultiva",
+          "M06": [
+            "Use os materiais disponíveis no briefing e adapte para leitura simples"
+          ],
+          "M07": "Folha de atividade e três perguntas de revisão",
+          "M08": [
+            "Conferir a entrega esperada: Folha de atividade e três perguntas de revisão."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Crie uma sequência com objetivo, demonstração e checagem de compreensão",
+          "Folha de atividade e três perguntas de revisão",
+          "Use os materiais disponíveis no briefing e adapte para leitura simples"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte a um roteiro de áudio"
+    ]
+  },
+  {
+    "id": "CON-14",
+    "title": "Planejar uma campanha de lançamento",
+    "category": "CON",
+    "strategy": "Colaborativa",
+    "tags": [
+      "planejar",
+      "campanha",
+      "lançamento"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe vai lançar um curso de desenho",
+    "before": "Faça uma campanha",
+    "enhanced": "Uma equipe vai lançar um curso de desenho. Planeje a campanha com perspectivas de conteúdo, design e revisão. Considere dois canais e um orçamento informado; trate peças como rascunhos. Entregue: Plano com sequência, mensagem por canal e aprovações. Considere as perspectivas de Redação, UI/UX, Revisão editorial.",
+    "fields": {
+      "M01": "Planejar uma campanha de lançamento",
+      "M02": {
+        "scenario": "Uma equipe vai lançar um curso de desenho"
+      },
+      "M03": "Planeje a campanha com perspectivas de conteúdo, design e revisão",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Redação"
+        },
+        {
+          "role": "UI/UX"
+        },
+        {
+          "role": "Revisão editorial"
+        }
+      ],
+      "M06": [
+        "Considere dois canais e um orçamento informado; trate peças como rascunhos"
+      ],
+      "M07": "Plano com sequência, mensagem por canal e aprovações",
+      "M08": [
+        "Conferir a entrega esperada: Plano com sequência, mensagem por canal e aprovações."
+      ]
+    },
+    "lesson": "Dependências entre peças e revisão devem aparecer no plano",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Planejar uma campanha de lançamento",
+          "M02": {
+            "scenario": "Uma equipe vai lançar um curso de desenho"
+          },
+          "M03": "Planeje a campanha com perspectivas de conteúdo, design e revisão",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Redação"
+            },
+            {
+              "role": "UI/UX"
+            },
+            {
+              "role": "Revisão editorial"
+            }
+          ],
+          "M06": [
+            "Considere dois canais e um orçamento informado; trate peças como rascunhos"
+          ],
+          "M07": "Plano com sequência, mensagem por canal e aprovações",
+          "M08": [
+            "Conferir a entrega esperada: Plano com sequência, mensagem por canal e aprovações."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Planeje a campanha com perspectivas de conteúdo, design e revisão",
+          "Plano com sequência, mensagem por canal e aprovações",
+          "Considere dois canais e um orçamento informado; trate peças como rascunhos"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use um lançamento para público interno"
+    ]
+  },
+  {
+    "id": "CON-15",
+    "title": "Construir posicionamento profissional e portfólio",
+    "category": "CON",
+    "strategy": "Colaborativa",
+    "tags": [
+      "construir",
+      "posicionamento",
+      "profissional",
+      "portfólio"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma designer quer organizar o portfólio para vagas de serviço digital",
+    "before": "Faça meu portfólio",
+    "enhanced": "Uma designer quer organizar o portfólio para vagas de serviço digital. Use perspectivas de recrutamento e edição para selecionar projetos a partir do material fornecido. Preserve autoria, permissões e participação real de cada pessoa. Entregue: Proposta de posicionamento e estrutura de três projetos. Considere as perspectivas de Recrutamento, Revisão editorial.",
+    "fields": {
+      "M01": "Construir posicionamento profissional e portfólio",
+      "M02": {
+        "scenario": "Uma designer quer organizar o portfólio para vagas de serviço digital"
+      },
+      "M03": "Use perspectivas de recrutamento e edição para selecionar projetos a partir do material fornecido",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Recrutamento"
+        },
+        {
+          "role": "Revisão editorial"
+        }
+      ],
+      "M06": [
+        "Preserve autoria, permissões e participação real de cada pessoa"
+      ],
+      "M07": "Proposta de posicionamento e estrutura de três projetos",
+      "M08": [
+        "Conferir a entrega esperada: Proposta de posicionamento e estrutura de três projetos."
+      ]
+    },
+    "lesson": "Evidência de contribuição sustenta o posicionamento",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Construir posicionamento profissional e portfólio",
+          "M02": {
+            "scenario": "Uma designer quer organizar o portfólio para vagas de serviço digital"
+          },
+          "M03": "Use perspectivas de recrutamento e edição para selecionar projetos a partir do material fornecido",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Recrutamento"
+            },
+            {
+              "role": "Revisão editorial"
+            }
+          ],
+          "M06": [
+            "Preserve autoria, permissões e participação real de cada pessoa"
+          ],
+          "M07": "Proposta de posicionamento e estrutura de três projetos",
+          "M08": [
+            "Conferir a entrega esperada: Proposta de posicionamento e estrutura de três projetos."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Use perspectivas de recrutamento e edição para selecionar projetos a partir do material fornecido",
+          "Proposta de posicionamento e estrutura de três projetos",
+          "Preserve autoria, permissões e participação real de cada pessoa"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para trabalho independente"
+    ]
+  }
+]

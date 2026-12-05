@@ -1,0 +1,1153 @@
+[
+  {
+    "id": "TEC-01",
+    "title": "Investigar e corrigir um bug",
+    "category": "TEC",
+    "strategy": "Estruturada",
+    "tags": [
+      "investigar",
+      "corrigir"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "contexto_recuperado_campos_complementados",
+    "scenario": "O login retorna erro após o envio de credenciais válidas",
+    "before": "Meu login não funciona. Corrija.",
+    "enhanced": "Investigue por que o login retorna erro após o envio de credenciais válidas. Identifique a causa, proponha uma correção e aguarde aprovação antes de alterar o código. Preserve as regras de autenticação existentes e execute os testes disponíveis após a implementação autorizada.",
+    "fields": {
+      "M01": "Investigar e corrigir um bug",
+      "M02": {
+        "scenario": "O login retorna erro após o envio de credenciais válidas"
+      },
+      "M03": "Investigue o fluxo de autenticação e proponha uma correção",
+      "M04": "consultiva",
+      "M06": [
+        "Preserve as regras de autenticação e aguarde aprovação antes de editar"
+      ],
+      "M07": "Causa sustentada por evidência, proposta e testes disponíveis após autorização",
+      "M08": [
+        "Conferir a entrega esperada: Causa sustentada por evidência, proposta e testes disponíveis após autorização."
+      ]
+    },
+    "lesson": "Separar diagnóstico, autorização e validação evita ampliar o escopo",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Investigar e corrigir um bug",
+          "M02": {
+            "scenario": "O login retorna erro após o envio de credenciais válidas"
+          },
+          "M03": "Investigue o fluxo de autenticação e proponha uma correção",
+          "M04": "consultiva",
+          "M06": [
+            "Preserve as regras de autenticação e aguarde aprovação antes de editar"
+          ],
+          "M07": "Causa sustentada por evidência, proposta e testes disponíveis após autorização",
+          "M08": [
+            "Conferir a entrega esperada: Causa sustentada por evidência, proposta e testes disponíveis após autorização."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Investigue o fluxo de autenticação e proponha uma correção",
+          "Causa sustentada por evidência, proposta e testes disponíveis após autorização",
+          "Preserve as regras de autenticação e aguarde aprovação antes de editar"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use um erro de recuperação de senha"
+    ]
+  },
+  {
+    "id": "TEC-02",
+    "title": "Compreender um código desconhecido",
+    "category": "TEC",
+    "strategy": "Direta",
+    "tags": [
+      "compreender",
+      "código",
+      "desconhecido"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Uma função de cobrança foi herdada sem documentação",
+    "before": "O que essa função faz?",
+    "enhanced": "Explique entradas, saídas e efeitos colaterais usando o trecho fornecido. Entregue: Explicação em linguagem simples com um exemplo de entrada e saída.",
+    "fields": {
+      "M01": "Compreender um código desconhecido",
+      "M03": "Explique entradas, saídas e efeitos colaterais usando o trecho fornecido",
+      "M07": "Explicação em linguagem simples com um exemplo de entrada e saída"
+    },
+    "lesson": "Pedir um exemplo concreto facilita conferir a leitura do código",
+    "rules": [
+      "R02"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Compreender um código desconhecido",
+          "M03": "Explique entradas, saídas e efeitos colaterais usando o trecho fornecido",
+          "M07": "Explicação em linguagem simples com um exemplo de entrada e saída"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Explique entradas, saídas e efeitos colaterais usando o trecho fornecido",
+          "Explicação em linguagem simples com um exemplo de entrada e saída"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Substitua a função por uma consulta SQL"
+    ]
+  },
+  {
+    "id": "TEC-03",
+    "title": "Desenvolver uma nova funcionalidade",
+    "category": "TEC",
+    "strategy": "Estruturada",
+    "tags": [
+      "desenvolver",
+      "nova",
+      "funcionalidade"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Uma equipe quer filtros novos na lista de pedidos",
+    "before": "Adicione filtros",
+    "enhanced": "Uma equipe quer filtros novos na lista de pedidos. Planeje filtros por status e data e detalhe o comportamento com busca ativa. Preserve os links existentes e peça aprovação para alterações de contrato. Entregue: Plano com URL, estados vazios e critérios de aceite.",
+    "fields": {
+      "M01": "Desenvolver uma nova funcionalidade",
+      "M02": {
+        "scenario": "Uma equipe quer filtros novos na lista de pedidos"
+      },
+      "M03": "Planeje filtros por status e data e detalhe o comportamento com busca ativa",
+      "M04": "consultiva",
+      "M06": [
+        "Preserve os links existentes e peça aprovação para alterações de contrato"
+      ],
+      "M07": "Plano com URL, estados vazios e critérios de aceite",
+      "M08": [
+        "Conferir a entrega esperada: Plano com URL, estados vazios e critérios de aceite."
+      ]
+    },
+    "lesson": "Especificar integração com recursos existentes reduz retrabalho",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Desenvolver uma nova funcionalidade",
+          "M02": {
+            "scenario": "Uma equipe quer filtros novos na lista de pedidos"
+          },
+          "M03": "Planeje filtros por status e data e detalhe o comportamento com busca ativa",
+          "M04": "consultiva",
+          "M06": [
+            "Preserve os links existentes e peça aprovação para alterações de contrato"
+          ],
+          "M07": "Plano com URL, estados vazios e critérios de aceite",
+          "M08": [
+            "Conferir a entrega esperada: Plano com URL, estados vazios e critérios de aceite."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Planeje filtros por status e data e detalhe o comportamento com busca ativa",
+          "Plano com URL, estados vazios e critérios de aceite",
+          "Preserve os links existentes e peça aprovação para alterações de contrato"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Troque pedidos por chamados"
+    ]
+  },
+  {
+    "id": "TEC-04",
+    "title": "Revisar código ou Pull Request",
+    "category": "TEC",
+    "strategy": "Estruturada",
+    "tags": [
+      "revisar",
+      "código",
+      "pull",
+      "request"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Um PR modifica a paginação de uma API",
+    "before": "Revise esse PR",
+    "enhanced": "Um PR modifica a paginação de uma API. Revise o diff fornecido e priorize regressões que o próprio diff introduz. Informe arquivos indisponíveis e preserve o código. Entregue: Achados com arquivo, linha, impacto e verificação sugerida.",
+    "fields": {
+      "M01": "Revisar código ou Pull Request",
+      "M02": {
+        "scenario": "Um PR modifica a paginação de uma API"
+      },
+      "M03": "Revise o diff fornecido e priorize regressões que o próprio diff introduz",
+      "M04": "consultiva",
+      "M06": [
+        "Informe arquivos indisponíveis e preserve o código"
+      ],
+      "M07": "Achados com arquivo, linha, impacto e verificação sugerida",
+      "M08": [
+        "Conferir a entrega esperada: Achados com arquivo, linha, impacto e verificação sugerida."
+      ]
+    },
+    "lesson": "Uma revisão auditável liga cada achado a evidência",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R02"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Revisar código ou Pull Request",
+          "M02": {
+            "scenario": "Um PR modifica a paginação de uma API"
+          },
+          "M03": "Revise o diff fornecido e priorize regressões que o próprio diff introduz",
+          "M04": "consultiva",
+          "M06": [
+            "Informe arquivos indisponíveis e preserve o código"
+          ],
+          "M07": "Achados com arquivo, linha, impacto e verificação sugerida",
+          "M08": [
+            "Conferir a entrega esperada: Achados com arquivo, linha, impacto e verificação sugerida."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Revise o diff fornecido e priorize regressões que o próprio diff introduz",
+          "Achados com arquivo, linha, impacto e verificação sugerida",
+          "Informe arquivos indisponíveis e preserve o código"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use um patch de acessibilidade"
+    ]
+  },
+  {
+    "id": "TEC-05",
+    "title": "Refatorar código legado",
+    "category": "TEC",
+    "strategy": "Estruturada",
+    "tags": [
+      "refatorar",
+      "código",
+      "legado"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Um módulo legado gera relatórios mensais",
+    "before": "Refatore isso",
+    "enhanced": "Um módulo legado gera relatórios mensais. Proponha extrações pequenas e identifique comportamentos a caracterizar antes de editar. Mantenha assinatura pública e formato dos relatórios. Entregue: Plano incremental com testes de caracterização e rollback.",
+    "fields": {
+      "M01": "Refatorar código legado",
+      "M02": {
+        "scenario": "Um módulo legado gera relatórios mensais"
+      },
+      "M03": "Proponha extrações pequenas e identifique comportamentos a caracterizar antes de editar",
+      "M04": "consultiva",
+      "M06": [
+        "Mantenha assinatura pública e formato dos relatórios"
+      ],
+      "M07": "Plano incremental com testes de caracterização e rollback",
+      "M08": [
+        "Conferir a entrega esperada: Plano incremental com testes de caracterização e rollback."
+      ]
+    },
+    "lesson": "Preservar saídas observáveis define o limite da refatoração",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Refatorar código legado",
+          "M02": {
+            "scenario": "Um módulo legado gera relatórios mensais"
+          },
+          "M03": "Proponha extrações pequenas e identifique comportamentos a caracterizar antes de editar",
+          "M04": "consultiva",
+          "M06": [
+            "Mantenha assinatura pública e formato dos relatórios"
+          ],
+          "M07": "Plano incremental com testes de caracterização e rollback",
+          "M08": [
+            "Conferir a entrega esperada: Plano incremental com testes de caracterização e rollback."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Proponha extrações pequenas e identifique comportamentos a caracterizar antes de editar",
+          "Plano incremental com testes de caracterização e rollback",
+          "Mantenha assinatura pública e formato dos relatórios"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use um importador CSV"
+    ]
+  },
+  {
+    "id": "TEC-06",
+    "title": "Criar testes unitários e de integração",
+    "category": "TEC",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "testes",
+      "unitários",
+      "integração"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Um serviço calcula descontos e salva o total",
+    "before": "Faça testes",
+    "enhanced": "Um serviço calcula descontos e salva o total. Desenhe testes para limites de desconto e integração da gravação. Use dados sintéticos e a estratégia de testes do projeto. Entregue: Matriz de casos com entrada, saída, nível e dependência.",
+    "fields": {
+      "M01": "Criar testes unitários e de integração",
+      "M02": {
+        "scenario": "Um serviço calcula descontos e salva o total"
+      },
+      "M03": "Desenhe testes para limites de desconto e integração da gravação",
+      "M04": "consultiva",
+      "M06": [
+        "Use dados sintéticos e a estratégia de testes do projeto"
+      ],
+      "M07": "Matriz de casos com entrada, saída, nível e dependência",
+      "M08": [
+        "Conferir a entrega esperada: Matriz de casos com entrada, saída, nível e dependência."
+      ]
+    },
+    "lesson": "Diferenciar cálculo e gravação define a fronteira dos testes",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar testes unitários e de integração",
+          "M02": {
+            "scenario": "Um serviço calcula descontos e salva o total"
+          },
+          "M03": "Desenhe testes para limites de desconto e integração da gravação",
+          "M04": "consultiva",
+          "M06": [
+            "Use dados sintéticos e a estratégia de testes do projeto"
+          ],
+          "M07": "Matriz de casos com entrada, saída, nível e dependência",
+          "M08": [
+            "Conferir a entrega esperada: Matriz de casos com entrada, saída, nível e dependência."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Desenhe testes para limites de desconto e integração da gravação",
+          "Matriz de casos com entrada, saída, nível e dependência",
+          "Use dados sintéticos e a estratégia de testes do projeto"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Troque descontos por frete"
+    ]
+  },
+  {
+    "id": "TEC-07",
+    "title": "Gerar documentação técnica",
+    "category": "TEC",
+    "strategy": "Direta",
+    "tags": [
+      "gerar",
+      "documentação",
+      "técnica"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Um script de importação precisa ser usado por outra equipe",
+    "before": "Documente o script",
+    "enhanced": "Explique como executar o script a partir dos arquivos fornecidos. Entregue: Guia rápido com parâmetros, exemplo e erros comuns.",
+    "fields": {
+      "M01": "Gerar documentação técnica",
+      "M03": "Explique como executar o script a partir dos arquivos fornecidos",
+      "M07": "Guia rápido com parâmetros, exemplo e erros comuns"
+    },
+    "lesson": "Documentação operacional começa pelo que o leitor precisa fazer",
+    "rules": [
+      "R02"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Gerar documentação técnica",
+          "M03": "Explique como executar o script a partir dos arquivos fornecidos",
+          "M07": "Guia rápido com parâmetros, exemplo e erros comuns"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Explique como executar o script a partir dos arquivos fornecidos",
+          "Guia rápido com parâmetros, exemplo e erros comuns"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Documente uma tarefa agendada"
+    ]
+  },
+  {
+    "id": "TEC-08",
+    "title": "Planejar a arquitetura de uma aplicação",
+    "category": "TEC",
+    "strategy": "Colaborativa",
+    "tags": [
+      "planejar",
+      "arquitetura",
+      "aplicação"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Uma equipe pequena avalia arquitetura para um catálogo interno",
+    "before": "Desenhe a arquitetura",
+    "enhanced": "Uma equipe pequena avalia arquitetura para um catálogo interno. Compare duas topologias sob as perspectivas de arquitetura e operação. Considere manutenção por duas pessoas e carga ainda incerta. Entregue: Diagrama, decisão recomendada, premissas e gatilhos de revisão. Considere as perspectivas de Produto, Arquitetura.",
+    "fields": {
+      "M01": "Planejar a arquitetura de uma aplicação",
+      "M02": {
+        "scenario": "Uma equipe pequena avalia arquitetura para um catálogo interno"
+      },
+      "M03": "Compare duas topologias sob as perspectivas de arquitetura e operação",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Produto"
+        },
+        {
+          "role": "Arquitetura"
+        }
+      ],
+      "M06": [
+        "Considere manutenção por duas pessoas e carga ainda incerta"
+      ],
+      "M07": "Diagrama, decisão recomendada, premissas e gatilhos de revisão",
+      "M08": [
+        "Conferir a entrega esperada: Diagrama, decisão recomendada, premissas e gatilhos de revisão."
+      ]
+    },
+    "lesson": "Decisões arquiteturais dependem de restrições operacionais",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Planejar a arquitetura de uma aplicação",
+          "M02": {
+            "scenario": "Uma equipe pequena avalia arquitetura para um catálogo interno"
+          },
+          "M03": "Compare duas topologias sob as perspectivas de arquitetura e operação",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Produto"
+            },
+            {
+              "role": "Arquitetura"
+            }
+          ],
+          "M06": [
+            "Considere manutenção por duas pessoas e carga ainda incerta"
+          ],
+          "M07": "Diagrama, decisão recomendada, premissas e gatilhos de revisão",
+          "M08": [
+            "Conferir a entrega esperada: Diagrama, decisão recomendada, premissas e gatilhos de revisão."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Compare duas topologias sob as perspectivas de arquitetura e operação",
+          "Diagrama, decisão recomendada, premissas e gatilhos de revisão",
+          "Considere manutenção por duas pessoas e carga ainda incerta"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adicione uma exigência de operação offline"
+    ]
+  },
+  {
+    "id": "TEC-09",
+    "title": "Modernizar a interface de um produto existente",
+    "category": "TEC",
+    "strategy": "Colaborativa",
+    "tags": [
+      "modernizar",
+      "interface",
+      "produto",
+      "existente"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "contexto_recuperado_campos_complementados",
+    "scenario": "O JamHub precisa modernizar sua interface existente",
+    "before": "Deixe meu aplicativo mais profissional.",
+    "enhanced": "Analise a interface existente do JamHub e proponha uma modernização visual. Caso o ambiente permita, distribua responsabilidades entre especialistas em UI/UX, frontend e QA. Utilize o Spotify como referência de organização, sem copiar sua identidade visual. Preserve as funcionalidades existentes, apresente o planejamento para aprovação e valide as alterações após a implementação autorizada.",
+    "fields": {
+      "M01": "Modernizar a interface de um produto existente",
+      "M02": {
+        "scenario": "O JamHub precisa modernizar sua interface existente",
+        "references": [
+          {
+            "id": "visual-organizacao",
+            "label": "Spotify — referência de organização",
+            "kind": "visual",
+            "access": "desconhecida",
+            "required": false
+          }
+        ]
+      },
+      "M03": "Analise a interface existente do JamHub e proponha uma modernização visual sob as perspectivas de UI/UX, frontend e QA",
+      "M04": "colaborativa",
+      "M05": [
+        {
+          "role": "UI/UX",
+          "responsibility": "Propor hierarquia e fluxos"
+        },
+        {
+          "role": "Frontend",
+          "responsibility": "Analisar viabilidade e planejar alterações"
+        },
+        {
+          "role": "QA",
+          "responsibility": "Definir verificação funcional e visual"
+        }
+      ],
+      "M06": [
+        "Use o Spotify como referência de organização, preserve a identidade e as funções existentes e peça aprovação do plano antes da implementação"
+      ],
+      "M07": "Plano de modernização e validação das mudanças autorizadas",
+      "M08": [
+        "Conferir a entrega esperada: Plano de modernização e validação das mudanças autorizadas."
+      ]
+    },
+    "lesson": "Coordenação multidisciplinar exige responsabilidades e integração",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Modernizar a interface de um produto existente",
+          "M02": {
+            "scenario": "O JamHub precisa modernizar sua interface existente",
+            "references": [
+              {
+                "id": "visual-organizacao",
+                "label": "Spotify — referência de organização",
+                "kind": "visual",
+                "access": "desconhecida",
+                "required": false
+              }
+            ]
+          },
+          "M03": "Analise a interface existente do JamHub e proponha uma modernização visual sob as perspectivas de UI/UX, frontend e QA",
+          "M04": "colaborativa",
+          "M05": [
+            {
+              "role": "UI/UX",
+              "responsibility": "Propor hierarquia e fluxos"
+            },
+            {
+              "role": "Frontend",
+              "responsibility": "Analisar viabilidade e planejar alterações"
+            },
+            {
+              "role": "QA",
+              "responsibility": "Definir verificação funcional e visual"
+            }
+          ],
+          "M06": [
+            "Use o Spotify como referência de organização, preserve a identidade e as funções existentes e peça aprovação do plano antes da implementação"
+          ],
+          "M07": "Plano de modernização e validação das mudanças autorizadas",
+          "M08": [
+            "Conferir a entrega esperada: Plano de modernização e validação das mudanças autorizadas."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Analise a interface existente do JamHub e proponha uma modernização visual sob as perspectivas de UI/UX, frontend e QA",
+          "Plano de modernização e validação das mudanças autorizadas",
+          "Use o Spotify como referência de organização, preserve a identidade e as funções existentes e peça aprovação do plano antes da implementação"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use uma referência visual fornecida pelo usuário"
+    ]
+  },
+  {
+    "id": "TEC-10",
+    "title": "Transformar uma ideia em um MVP",
+    "category": "TEC",
+    "strategy": "Colaborativa",
+    "tags": [
+      "transformar",
+      "ideia"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Uma ideia de app para clubes de leitura ainda não tem escopo",
+    "before": "Crie meu MVP",
+    "enhanced": "Uma ideia de app para clubes de leitura ainda não tem escopo. Defina o menor fluxo que valida se membros conseguem agendar encontros, com perspectivas de produto e engenharia. Trate pagamentos como fora do escopo inicial. Entregue: Fluxo principal, backlog priorizado e hipótese mensurável. Considere as perspectivas de Produto, Backend.",
+    "fields": {
+      "M01": "Transformar uma ideia em um MVP",
+      "M02": {
+        "scenario": "Uma ideia de app para clubes de leitura ainda não tem escopo"
+      },
+      "M03": "Defina o menor fluxo que valida se membros conseguem agendar encontros, com perspectivas de produto e engenharia",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Produto"
+        },
+        {
+          "role": "Backend"
+        }
+      ],
+      "M06": [
+        "Trate pagamentos como fora do escopo inicial"
+      ],
+      "M07": "Fluxo principal, backlog priorizado e hipótese mensurável",
+      "M08": [
+        "Conferir a entrega esperada: Fluxo principal, backlog priorizado e hipótese mensurável."
+      ]
+    },
+    "lesson": "Um MVP deve testar uma hipótese explicitada",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Transformar uma ideia em um MVP",
+          "M02": {
+            "scenario": "Uma ideia de app para clubes de leitura ainda não tem escopo"
+          },
+          "M03": "Defina o menor fluxo que valida se membros conseguem agendar encontros, com perspectivas de produto e engenharia",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Produto"
+            },
+            {
+              "role": "Backend"
+            }
+          ],
+          "M06": [
+            "Trate pagamentos como fora do escopo inicial"
+          ],
+          "M07": "Fluxo principal, backlog priorizado e hipótese mensurável",
+          "M08": [
+            "Conferir a entrega esperada: Fluxo principal, backlog priorizado e hipótese mensurável."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Defina o menor fluxo que valida se membros conseguem agendar encontros, com perspectivas de produto e engenharia",
+          "Fluxo principal, backlog priorizado e hipótese mensurável",
+          "Trate pagamentos como fora do escopo inicial"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Escolha um clube de caminhada"
+    ]
+  },
+  {
+    "id": "TEC-11",
+    "title": "Investigar problemas de performance",
+    "category": "TEC",
+    "strategy": "Estruturada",
+    "tags": [
+      "investigar",
+      "problemas",
+      "performance"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Uma página demora quando há muitos pedidos",
+    "before": "Deixe o site rápido",
+    "enhanced": "Uma página demora quando há muitos pedidos. Planeje a investigação com medidas reproduzíveis e hipóteses sobre o caminho crítico. Use ambiente de teste e registre o tamanho da amostra. Entregue: Linha de base, hipóteses ordenadas e experimento por hipótese.",
+    "fields": {
+      "M01": "Investigar problemas de performance",
+      "M02": {
+        "scenario": "Uma página demora quando há muitos pedidos"
+      },
+      "M03": "Planeje a investigação com medidas reproduzíveis e hipóteses sobre o caminho crítico",
+      "M04": "consultiva",
+      "M06": [
+        "Use ambiente de teste e registre o tamanho da amostra"
+      ],
+      "M07": "Linha de base, hipóteses ordenadas e experimento por hipótese",
+      "M08": [
+        "Conferir a entrega esperada: Linha de base, hipóteses ordenadas e experimento por hipótese."
+      ]
+    },
+    "lesson": "Medir antes de mudar permite associar causas e efeitos",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Investigar problemas de performance",
+          "M02": {
+            "scenario": "Uma página demora quando há muitos pedidos"
+          },
+          "M03": "Planeje a investigação com medidas reproduzíveis e hipóteses sobre o caminho crítico",
+          "M04": "consultiva",
+          "M06": [
+            "Use ambiente de teste e registre o tamanho da amostra"
+          ],
+          "M07": "Linha de base, hipóteses ordenadas e experimento por hipótese",
+          "M08": [
+            "Conferir a entrega esperada: Linha de base, hipóteses ordenadas e experimento por hipótese."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Planeje a investigação com medidas reproduzíveis e hipóteses sobre o caminho crítico",
+          "Linha de base, hipóteses ordenadas e experimento por hipótese",
+          "Use ambiente de teste e registre o tamanho da amostra"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use uma rotina de exportação lenta"
+    ]
+  },
+  {
+    "id": "TEC-12",
+    "title": "Revisar segurança e privacidade de uma aplicação",
+    "category": "TEC",
+    "strategy": "Colaborativa",
+    "tags": [
+      "revisar",
+      "segurança",
+      "privacidade",
+      "aplicação"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Um formulário interno guarda dados de contato",
+    "before": "Veja se o app é seguro",
+    "enhanced": "Um formulário interno guarda dados de contato. Faça revisão defensiva do código fornecido com perspectivas de segurança e privacidade. Use dados sintéticos e descreva mitigação sem reproduzir exploração. Entregue: Inventário de dados e achados com risco, evidência e correção. Considere as perspectivas de Segurança, Privacidade.",
+    "fields": {
+      "M01": "Revisar segurança e privacidade de uma aplicação",
+      "M02": {
+        "scenario": "Um formulário interno guarda dados de contato"
+      },
+      "M03": "Faça revisão defensiva do código fornecido com perspectivas de segurança e privacidade",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Segurança"
+        },
+        {
+          "role": "Privacidade"
+        }
+      ],
+      "M06": [
+        "Use dados sintéticos e descreva mitigação sem reproduzir exploração"
+      ],
+      "M07": "Inventário de dados e achados com risco, evidência e correção",
+      "M08": [
+        "Conferir a entrega esperada: Inventário de dados e achados com risco, evidência e correção."
+      ]
+    },
+    "lesson": "Separar inventário e achados facilita priorizar proteção",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08",
+      "R06"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Revisar segurança e privacidade de uma aplicação",
+          "M02": {
+            "scenario": "Um formulário interno guarda dados de contato"
+          },
+          "M03": "Faça revisão defensiva do código fornecido com perspectivas de segurança e privacidade",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Segurança"
+            },
+            {
+              "role": "Privacidade"
+            }
+          ],
+          "M06": [
+            "Use dados sintéticos e descreva mitigação sem reproduzir exploração"
+          ],
+          "M07": "Inventário de dados e achados com risco, evidência e correção",
+          "M08": [
+            "Conferir a entrega esperada: Inventário de dados e achados com risco, evidência e correção."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Faça revisão defensiva do código fornecido com perspectivas de segurança e privacidade",
+          "Inventário de dados e achados com risco, evidência e correção",
+          "Use dados sintéticos e descreva mitigação sem reproduzir exploração"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Revise um formulário de inscrição"
+    ]
+  },
+  {
+    "id": "TEC-13",
+    "title": "Comparar tecnologias, frameworks e bibliotecas",
+    "category": "TEC",
+    "strategy": "Estruturada",
+    "tags": [
+      "comparar",
+      "tecnologias",
+      "frameworks",
+      "bibliotecas"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Uma equipe precisa escolher biblioteca de tabelas",
+    "before": "Qual biblioteca é melhor?",
+    "enhanced": "Uma equipe precisa escolher biblioteca de tabelas. Compare as candidatas por acessibilidade, tamanho e manutenção. Apoie afirmações atuais em documentação oficial datada. Entregue: Matriz com evidência, lacunas e recomendação condicional.",
+    "fields": {
+      "M01": "Comparar tecnologias, frameworks e bibliotecas",
+      "M02": {
+        "scenario": "Uma equipe precisa escolher biblioteca de tabelas"
+      },
+      "M03": "Compare as candidatas por acessibilidade, tamanho e manutenção",
+      "M04": "consultiva",
+      "M06": [
+        "Apoie afirmações atuais em documentação oficial datada"
+      ],
+      "M07": "Matriz com evidência, lacunas e recomendação condicional",
+      "M08": [
+        "Conferir a entrega esperada: Matriz com evidência, lacunas e recomendação condicional."
+      ]
+    },
+    "lesson": "Critérios definidos antes da comparação reduzem viés",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R05"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Comparar tecnologias, frameworks e bibliotecas",
+          "M02": {
+            "scenario": "Uma equipe precisa escolher biblioteca de tabelas"
+          },
+          "M03": "Compare as candidatas por acessibilidade, tamanho e manutenção",
+          "M04": "consultiva",
+          "M06": [
+            "Apoie afirmações atuais em documentação oficial datada"
+          ],
+          "M07": "Matriz com evidência, lacunas e recomendação condicional",
+          "M08": [
+            "Conferir a entrega esperada: Matriz com evidência, lacunas e recomendação condicional."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Compare as candidatas por acessibilidade, tamanho e manutenção",
+          "Matriz com evidência, lacunas e recomendação condicional",
+          "Apoie afirmações atuais em documentação oficial datada"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Compare bibliotecas de formulários"
+    ]
+  },
+  {
+    "id": "TEC-14",
+    "title": "Realizar onboarding em um projeto existente",
+    "category": "TEC",
+    "strategy": "Estruturada",
+    "tags": [
+      "realizar",
+      "onboarding",
+      "projeto",
+      "existente"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Uma pessoa entrou em um projeto de catálogo",
+    "before": "Me explique o projeto",
+    "enhanced": "Uma pessoa entrou em um projeto de catálogo. Monte um roteiro de onboarding usando apenas o material fornecido. Marque comandos e dependências que precisam de confirmação. Entregue: Mapa de pastas, primeiro fluxo para traçar e perguntas abertas.",
+    "fields": {
+      "M01": "Realizar onboarding em um projeto existente",
+      "M02": {
+        "scenario": "Uma pessoa entrou em um projeto de catálogo"
+      },
+      "M03": "Monte um roteiro de onboarding usando apenas o material fornecido",
+      "M04": "consultiva",
+      "M06": [
+        "Marque comandos e dependências que precisam de confirmação"
+      ],
+      "M07": "Mapa de pastas, primeiro fluxo para traçar e perguntas abertas",
+      "M08": [
+        "Conferir a entrega esperada: Mapa de pastas, primeiro fluxo para traçar e perguntas abertas."
+      ]
+    },
+    "lesson": "Traçar um fluxo concreto ajuda a conectar arquitetura e código",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R02"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Realizar onboarding em um projeto existente",
+          "M02": {
+            "scenario": "Uma pessoa entrou em um projeto de catálogo"
+          },
+          "M03": "Monte um roteiro de onboarding usando apenas o material fornecido",
+          "M04": "consultiva",
+          "M06": [
+            "Marque comandos e dependências que precisam de confirmação"
+          ],
+          "M07": "Mapa de pastas, primeiro fluxo para traçar e perguntas abertas",
+          "M08": [
+            "Conferir a entrega esperada: Mapa de pastas, primeiro fluxo para traçar e perguntas abertas."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Monte um roteiro de onboarding usando apenas o material fornecido",
+          "Mapa de pastas, primeiro fluxo para traçar e perguntas abertas",
+          "Marque comandos e dependências que precisam de confirmação"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte a um repositório de documentação"
+    ]
+  },
+  {
+    "id": "TEC-15",
+    "title": "Coordenar agentes especializados no desenvolvimento",
+    "category": "TEC",
+    "strategy": "Colaborativa",
+    "tags": [
+      "coordenar",
+      "agentes",
+      "especializados",
+      "desenvolvimento"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "reconstrucao_provisoria",
+    "scenario": "Uma modernização inspirada no JamHub combina design, frontend e QA",
+    "before": "Coloque agentes para fazer tudo",
+    "enhanced": "Uma modernização inspirada no JamHub combina design, frontend e QA. Defina papéis, dependências e integração para a modernização; só delegue se houver suporte confirmado e autorização. Reserve a aprovação do plano e evite edições concorrentes nos mesmos arquivos. Entregue: Plano de trabalho com responsáveis, sequência e critérios de integração. Use agentes independentes somente com suporte e autorização confirmados. Com suporte desconhecido ou indisponível, use as perspectivas em sequência.",
+    "fields": {
+      "M01": "Coordenar agentes especializados no desenvolvimento",
+      "M02": {
+        "scenario": "Uma modernização inspirada no JamHub combina design, frontend e QA"
+      },
+      "M03": "Defina papéis, dependências e integração para a modernização; só delegue se houver suporte confirmado e autorização",
+      "M04": "colaborativa",
+      "M05": [
+        {
+          "role": "Coordenação",
+          "responsibility": "Integrar entregas e resolver dependências"
+        },
+        {
+          "role": "UI/UX",
+          "responsibility": "Definir direção visual"
+        },
+        {
+          "role": "Frontend",
+          "responsibility": "Executar mudanças autorizadas no escopo"
+        },
+        {
+          "role": "QA",
+          "responsibility": "Verificar regressões"
+        }
+      ],
+      "M06": [
+        "Reserve a aprovação do plano e evite edições concorrentes nos mesmos arquivos"
+      ],
+      "M07": "Plano de trabalho com responsáveis, sequência e critérios de integração",
+      "M08": [
+        "Conferir a entrega esperada: Plano de trabalho com responsáveis, sequência e critérios de integração."
+      ]
+    },
+    "lesson": "Distinguir responsabilidades de execução evita prometer recursos ausentes",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Coordenar agentes especializados no desenvolvimento",
+          "M02": {
+            "scenario": "Uma modernização inspirada no JamHub combina design, frontend e QA"
+          },
+          "M03": "Defina papéis, dependências e integração para a modernização; só delegue se houver suporte confirmado e autorização",
+          "M04": "colaborativa",
+          "M05": [
+            {
+              "role": "Coordenação",
+              "responsibility": "Integrar entregas e resolver dependências"
+            },
+            {
+              "role": "UI/UX",
+              "responsibility": "Definir direção visual"
+            },
+            {
+              "role": "Frontend",
+              "responsibility": "Executar mudanças autorizadas no escopo"
+            },
+            {
+              "role": "QA",
+              "responsibility": "Verificar regressões"
+            }
+          ],
+          "M06": [
+            "Reserve a aprovação do plano e evite edições concorrentes nos mesmos arquivos"
+          ],
+          "M07": "Plano de trabalho com responsáveis, sequência e critérios de integração",
+          "M08": [
+            "Conferir a entrega esperada: Plano de trabalho com responsáveis, sequência e critérios de integração."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Defina papéis, dependências e integração para a modernização; só delegue se houver suporte confirmado e autorização",
+          "Plano de trabalho com responsáveis, sequência e critérios de integração",
+          "Reserve a aprovação do plano e evite edições concorrentes nos mesmos arquivos"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Simule as três perspectivas em uma sessão"
+    ]
+  }
+]

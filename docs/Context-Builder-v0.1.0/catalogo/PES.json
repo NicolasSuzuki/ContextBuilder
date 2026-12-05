@@ -1,0 +1,1144 @@
+[
+  {
+    "id": "PES-01",
+    "title": "Pesquisar um tema desconhecido",
+    "category": "PES",
+    "strategy": "Estruturada",
+    "tags": [
+      "pesquisar",
+      "tema",
+      "desconhecido"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma pesquisadora quer uma visão inicial de jardins de chuva",
+    "before": "Pesquise o assunto",
+    "enhanced": "Uma pesquisadora quer uma visão inicial de jardins de chuva. Planeje e sintetize uma investigação sobre jardins de chuva em escolas. Priorize fontes primárias e registre data de consulta ou indisponibilidade. Entregue: Mapa de conceitos, fontes e perguntas abertas.",
+    "fields": {
+      "M01": "Pesquisar um tema desconhecido",
+      "M02": {
+        "scenario": "Uma pesquisadora quer uma visão inicial de jardins de chuva"
+      },
+      "M03": "Planeje e sintetize uma investigação sobre jardins de chuva em escolas",
+      "M04": "consultiva",
+      "M06": [
+        "Priorize fontes primárias e registre data de consulta ou indisponibilidade"
+      ],
+      "M07": "Mapa de conceitos, fontes e perguntas abertas",
+      "M08": [
+        "Conferir a entrega esperada: Mapa de conceitos, fontes e perguntas abertas."
+      ]
+    },
+    "lesson": "Uma pesquisa inicial precisa explicitar o que falta verificar",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R05"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Pesquisar um tema desconhecido",
+          "M02": {
+            "scenario": "Uma pesquisadora quer uma visão inicial de jardins de chuva"
+          },
+          "M03": "Planeje e sintetize uma investigação sobre jardins de chuva em escolas",
+          "M04": "consultiva",
+          "M06": [
+            "Priorize fontes primárias e registre data de consulta ou indisponibilidade"
+          ],
+          "M07": "Mapa de conceitos, fontes e perguntas abertas",
+          "M08": [
+            "Conferir a entrega esperada: Mapa de conceitos, fontes e perguntas abertas."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Planeje e sintetize uma investigação sobre jardins de chuva em escolas",
+          "Mapa de conceitos, fontes e perguntas abertas",
+          "Priorize fontes primárias e registre data de consulta ou indisponibilidade"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Restrinja aos climas tropicais"
+    ]
+  },
+  {
+    "id": "PES-02",
+    "title": "Comparar produtos ou serviços",
+    "category": "PES",
+    "strategy": "Estruturada",
+    "tags": [
+      "comparar",
+      "produtos",
+      "serviços"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma associação compara três ferramentas de inscrição",
+    "before": "Qual ferramenta é melhor?",
+    "enhanced": "Uma associação compara três ferramentas de inscrição. Compare as três ferramentas fornecidas por capacidade, acessibilidade e exportação. Separe condições verificadas de informações pendentes e date preços. Entregue: Matriz com fontes por atributo e recomendação condicional.",
+    "fields": {
+      "M01": "Comparar produtos ou serviços",
+      "M02": {
+        "scenario": "Uma associação compara três ferramentas de inscrição"
+      },
+      "M03": "Compare as três ferramentas fornecidas por capacidade, acessibilidade e exportação",
+      "M04": "consultiva",
+      "M06": [
+        "Separe condições verificadas de informações pendentes e date preços"
+      ],
+      "M07": "Matriz com fontes por atributo e recomendação condicional",
+      "M08": [
+        "Conferir a entrega esperada: Matriz com fontes por atributo e recomendação condicional."
+      ]
+    },
+    "lesson": "Critérios e datas tornam comparações replicáveis",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R05"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Comparar produtos ou serviços",
+          "M02": {
+            "scenario": "Uma associação compara três ferramentas de inscrição"
+          },
+          "M03": "Compare as três ferramentas fornecidas por capacidade, acessibilidade e exportação",
+          "M04": "consultiva",
+          "M06": [
+            "Separe condições verificadas de informações pendentes e date preços"
+          ],
+          "M07": "Matriz com fontes por atributo e recomendação condicional",
+          "M08": [
+            "Conferir a entrega esperada: Matriz com fontes por atributo e recomendação condicional."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Compare as três ferramentas fornecidas por capacidade, acessibilidade e exportação",
+          "Matriz com fontes por atributo e recomendação condicional",
+          "Separe condições verificadas de informações pendentes e date preços"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adicione funcionamento offline"
+    ]
+  },
+  {
+    "id": "PES-03",
+    "title": "Realizar uma pesquisa de mercado",
+    "category": "PES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "realizar",
+      "pesquisa",
+      "mercado"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um coletivo considera oferecer oficinas para adultos",
+    "before": "Faça pesquisa de mercado",
+    "enhanced": "Um coletivo considera oferecer oficinas para adultos. Defina investigação de demanda e oferta com perspectivas de pesquisa e operação. Delimite à região informada e trate hipóteses de demanda como abertas. Entregue: Plano de amostra, roteiro e mapa de evidências. Considere as perspectivas de Pesquisa, Operações.",
+    "fields": {
+      "M01": "Realizar uma pesquisa de mercado",
+      "M02": {
+        "scenario": "Um coletivo considera oferecer oficinas para adultos"
+      },
+      "M03": "Defina investigação de demanda e oferta com perspectivas de pesquisa e operação",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Pesquisa"
+        },
+        {
+          "role": "Operações"
+        }
+      ],
+      "M06": [
+        "Delimite à região informada e trate hipóteses de demanda como abertas"
+      ],
+      "M07": "Plano de amostra, roteiro e mapa de evidências",
+      "M08": [
+        "Conferir a entrega esperada: Plano de amostra, roteiro e mapa de evidências."
+      ]
+    },
+    "lesson": "Delimitação evita extrapolar conclusões locais",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08",
+      "R05"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Realizar uma pesquisa de mercado",
+          "M02": {
+            "scenario": "Um coletivo considera oferecer oficinas para adultos"
+          },
+          "M03": "Defina investigação de demanda e oferta com perspectivas de pesquisa e operação",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Pesquisa"
+            },
+            {
+              "role": "Operações"
+            }
+          ],
+          "M06": [
+            "Delimite à região informada e trate hipóteses de demanda como abertas"
+          ],
+          "M07": "Plano de amostra, roteiro e mapa de evidências",
+          "M08": [
+            "Conferir a entrega esperada: Plano de amostra, roteiro e mapa de evidências."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Defina investigação de demanda e oferta com perspectivas de pesquisa e operação",
+          "Plano de amostra, roteiro e mapa de evidências",
+          "Delimite à região informada e trate hipóteses de demanda como abertas"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Compare dois bairros"
+    ]
+  },
+  {
+    "id": "PES-04",
+    "title": "Analisar concorrentes de um produto",
+    "category": "PES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "analisar",
+      "concorrentes",
+      "produto"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe compara portais públicos de cursos",
+    "before": "Analise os concorrentes",
+    "enhanced": "Uma equipe compara portais públicos de cursos. Mapeie fluxos públicos de descoberta e inscrição com perspectivas de produto e pesquisa. Use apenas conteúdo público e registre a data de observação. Entregue: Tabela de fluxos, critérios comuns e lacunas. Considere as perspectivas de Produto, Pesquisa.",
+    "fields": {
+      "M01": "Analisar concorrentes de um produto",
+      "M02": {
+        "scenario": "Uma equipe compara portais públicos de cursos"
+      },
+      "M03": "Mapeie fluxos públicos de descoberta e inscrição com perspectivas de produto e pesquisa",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Produto"
+        },
+        {
+          "role": "Pesquisa"
+        }
+      ],
+      "M06": [
+        "Use apenas conteúdo público e registre a data de observação"
+      ],
+      "M07": "Tabela de fluxos, critérios comuns e lacunas",
+      "M08": [
+        "Conferir a entrega esperada: Tabela de fluxos, critérios comuns e lacunas."
+      ]
+    },
+    "lesson": "Comparar critérios iguais permite interpretação consistente",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08",
+      "R05"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Analisar concorrentes de um produto",
+          "M02": {
+            "scenario": "Uma equipe compara portais públicos de cursos"
+          },
+          "M03": "Mapeie fluxos públicos de descoberta e inscrição com perspectivas de produto e pesquisa",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Produto"
+            },
+            {
+              "role": "Pesquisa"
+            }
+          ],
+          "M06": [
+            "Use apenas conteúdo público e registre a data de observação"
+          ],
+          "M07": "Tabela de fluxos, critérios comuns e lacunas",
+          "M08": [
+            "Conferir a entrega esperada: Tabela de fluxos, critérios comuns e lacunas."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Mapeie fluxos públicos de descoberta e inscrição com perspectivas de produto e pesquisa",
+          "Tabela de fluxos, critérios comuns e lacunas",
+          "Use apenas conteúdo público e registre a data de observação"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Observe somente navegação em celular"
+    ]
+  },
+  {
+    "id": "PES-05",
+    "title": "Interpretar dados de uma planilha",
+    "category": "PES",
+    "strategy": "Estruturada",
+    "tags": [
+      "interpretar",
+      "dados",
+      "planilha"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma associação possui uma planilha de frequência de oficinas",
+    "before": "Analise a planilha",
+    "enhanced": "Uma associação possui uma planilha de frequência de oficinas. Calcule frequências por atividade com base na planilha fornecida. Verifique nulos e duplicatas e explicite denominadores. Entregue: Tabela de contagens, taxa por atividade e limites.",
+    "fields": {
+      "M01": "Interpretar dados de uma planilha",
+      "M02": {
+        "scenario": "Uma associação possui uma planilha de frequência de oficinas"
+      },
+      "M03": "Calcule frequências por atividade com base na planilha fornecida",
+      "M04": "consultiva",
+      "M06": [
+        "Verifique nulos e duplicatas e explicite denominadores"
+      ],
+      "M07": "Tabela de contagens, taxa por atividade e limites",
+      "M08": [
+        "Conferir a entrega esperada: Tabela de contagens, taxa por atividade e limites."
+      ]
+    },
+    "lesson": "Denominadores e limpeza determinam a leitura das taxas",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Interpretar dados de uma planilha",
+          "M02": {
+            "scenario": "Uma associação possui uma planilha de frequência de oficinas"
+          },
+          "M03": "Calcule frequências por atividade com base na planilha fornecida",
+          "M04": "consultiva",
+          "M06": [
+            "Verifique nulos e duplicatas e explicite denominadores"
+          ],
+          "M07": "Tabela de contagens, taxa por atividade e limites",
+          "M08": [
+            "Conferir a entrega esperada: Tabela de contagens, taxa por atividade e limites."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Calcule frequências por atividade com base na planilha fornecida",
+          "Tabela de contagens, taxa por atividade e limites",
+          "Verifique nulos e duplicatas e explicite denominadores"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Agrupe por período do dia"
+    ]
+  },
+  {
+    "id": "PES-06",
+    "title": "Identificar tendências e padrões em dados",
+    "category": "PES",
+    "strategy": "Estruturada",
+    "tags": [
+      "identificar",
+      "tendências",
+      "padrões",
+      "dados"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um clube coletou doze meses de visitas",
+    "before": "Encontre tendências",
+    "enhanced": "Um clube coletou doze meses de visitas. Descreva padrões mensais e possíveis sazonalidades nos dados fornecidos. Registre períodos ausentes e separe associação de causalidade. Entregue: Série anotada com hipóteses e dados adicionais necessários.",
+    "fields": {
+      "M01": "Identificar tendências e padrões em dados",
+      "M02": {
+        "scenario": "Um clube coletou doze meses de visitas"
+      },
+      "M03": "Descreva padrões mensais e possíveis sazonalidades nos dados fornecidos",
+      "M04": "consultiva",
+      "M06": [
+        "Registre períodos ausentes e separe associação de causalidade"
+      ],
+      "M07": "Série anotada com hipóteses e dados adicionais necessários",
+      "M08": [
+        "Conferir a entrega esperada: Série anotada com hipóteses e dados adicionais necessários."
+      ]
+    },
+    "lesson": "Uma série curta sustenta observações limitadas",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Identificar tendências e padrões em dados",
+          "M02": {
+            "scenario": "Um clube coletou doze meses de visitas"
+          },
+          "M03": "Descreva padrões mensais e possíveis sazonalidades nos dados fornecidos",
+          "M04": "consultiva",
+          "M06": [
+            "Registre períodos ausentes e separe associação de causalidade"
+          ],
+          "M07": "Série anotada com hipóteses e dados adicionais necessários",
+          "M08": [
+            "Conferir a entrega esperada: Série anotada com hipóteses e dados adicionais necessários."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Descreva padrões mensais e possíveis sazonalidades nos dados fornecidos",
+          "Série anotada com hipóteses e dados adicionais necessários",
+          "Registre períodos ausentes e separe associação de causalidade"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Compare dias úteis e fins de semana"
+    ]
+  },
+  {
+    "id": "PES-07",
+    "title": "Verificar afirmações e informações",
+    "category": "PES",
+    "strategy": "Estruturada",
+    "tags": [
+      "verificar",
+      "afirmações",
+      "informações"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma apresentação afirma que um programa dobrou a participação",
+    "before": "Verifique se é verdade",
+    "enhanced": "Uma apresentação afirma que um programa dobrou a participação. Desdobre a afirmação e procure os números originais e o período comparado. Quando faltar evidência, classifique a alegação como inconclusiva. Entregue: Ficha com fonte, período, cálculo e veredito.",
+    "fields": {
+      "M01": "Verificar afirmações e informações",
+      "M02": {
+        "scenario": "Uma apresentação afirma que um programa dobrou a participação"
+      },
+      "M03": "Desdobre a afirmação e procure os números originais e o período comparado",
+      "M04": "consultiva",
+      "M06": [
+        "Quando faltar evidência, classifique a alegação como inconclusiva"
+      ],
+      "M07": "Ficha com fonte, período, cálculo e veredito",
+      "M08": [
+        "Conferir a entrega esperada: Ficha com fonte, período, cálculo e veredito."
+      ]
+    },
+    "lesson": "Uma alegação precisa de definição e base comparável",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R05"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Verificar afirmações e informações",
+          "M02": {
+            "scenario": "Uma apresentação afirma que um programa dobrou a participação"
+          },
+          "M03": "Desdobre a afirmação e procure os números originais e o período comparado",
+          "M04": "consultiva",
+          "M06": [
+            "Quando faltar evidência, classifique a alegação como inconclusiva"
+          ],
+          "M07": "Ficha com fonte, período, cálculo e veredito",
+          "M08": [
+            "Conferir a entrega esperada: Ficha com fonte, período, cálculo e veredito."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Desdobre a afirmação e procure os números originais e o período comparado",
+          "Ficha com fonte, período, cálculo e veredito",
+          "Quando faltar evidência, classifique a alegação como inconclusiva"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Cheque uma afirmação sem data original"
+    ]
+  },
+  {
+    "id": "PES-08",
+    "title": "Comparar diferentes fontes de informação",
+    "category": "PES",
+    "strategy": "Estruturada",
+    "tags": [
+      "comparar",
+      "diferentes",
+      "fontes",
+      "informação"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Dois relatórios divergem sobre uso de ciclovias",
+    "before": "Qual relatório está certo?",
+    "enhanced": "Dois relatórios divergem sobre uso de ciclovias. Compare população, período, método e medidas dos relatórios fornecidos. Marque dados que não podem ser comparados diretamente. Entregue: Quadro de convergências, divergências e limitações.",
+    "fields": {
+      "M01": "Comparar diferentes fontes de informação",
+      "M02": {
+        "scenario": "Dois relatórios divergem sobre uso de ciclovias"
+      },
+      "M03": "Compare população, período, método e medidas dos relatórios fornecidos",
+      "M04": "consultiva",
+      "M06": [
+        "Marque dados que não podem ser comparados diretamente"
+      ],
+      "M07": "Quadro de convergências, divergências e limitações",
+      "M08": [
+        "Conferir a entrega esperada: Quadro de convergências, divergências e limitações."
+      ]
+    },
+    "lesson": "Definições diferentes podem explicar resultados divergentes",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R05"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Comparar diferentes fontes de informação",
+          "M02": {
+            "scenario": "Dois relatórios divergem sobre uso de ciclovias"
+          },
+          "M03": "Compare população, período, método e medidas dos relatórios fornecidos",
+          "M04": "consultiva",
+          "M06": [
+            "Marque dados que não podem ser comparados diretamente"
+          ],
+          "M07": "Quadro de convergências, divergências e limitações",
+          "M08": [
+            "Conferir a entrega esperada: Quadro de convergências, divergências e limitações."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Compare população, período, método e medidas dos relatórios fornecidos",
+          "Quadro de convergências, divergências e limitações",
+          "Marque dados que não podem ser comparados diretamente"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use pesquisas com amostras diferentes"
+    ]
+  },
+  {
+    "id": "PES-09",
+    "title": "Analisar causas de um problema",
+    "category": "PES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "analisar",
+      "causas",
+      "problema"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma biblioteca registra atrasos recorrentes nas devoluções",
+    "before": "Ache a causa",
+    "enhanced": "Uma biblioteca registra atrasos recorrentes nas devoluções. Organize hipóteses com perspectivas de operação e pesquisa. Distinga observações e hipóteses e proponha formas de coletar evidência. Entregue: Mapa de causas possíveis com perguntas e dados necessários. Considere as perspectivas de Operações, Pesquisa.",
+    "fields": {
+      "M01": "Analisar causas de um problema",
+      "M02": {
+        "scenario": "Uma biblioteca registra atrasos recorrentes nas devoluções"
+      },
+      "M03": "Organize hipóteses com perspectivas de operação e pesquisa",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Operações"
+        },
+        {
+          "role": "Pesquisa"
+        }
+      ],
+      "M06": [
+        "Distinga observações e hipóteses e proponha formas de coletar evidência"
+      ],
+      "M07": "Mapa de causas possíveis com perguntas e dados necessários",
+      "M08": [
+        "Conferir a entrega esperada: Mapa de causas possíveis com perguntas e dados necessários."
+      ]
+    },
+    "lesson": "Hipótese causal precisa enfrentar explicações alternativas",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Analisar causas de um problema",
+          "M02": {
+            "scenario": "Uma biblioteca registra atrasos recorrentes nas devoluções"
+          },
+          "M03": "Organize hipóteses com perspectivas de operação e pesquisa",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Operações"
+            },
+            {
+              "role": "Pesquisa"
+            }
+          ],
+          "M06": [
+            "Distinga observações e hipóteses e proponha formas de coletar evidência"
+          ],
+          "M07": "Mapa de causas possíveis com perguntas e dados necessários",
+          "M08": [
+            "Conferir a entrega esperada: Mapa de causas possíveis com perguntas e dados necessários."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Organize hipóteses com perspectivas de operação e pesquisa",
+          "Mapa de causas possíveis com perguntas e dados necessários",
+          "Distinga observações e hipóteses e proponha formas de coletar evidência"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte a faltas em oficinas"
+    ]
+  },
+  {
+    "id": "PES-10",
+    "title": "Avaliar a viabilidade de uma ideia de negócio",
+    "category": "PES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "avaliar",
+      "viabilidade",
+      "ideia",
+      "negócio"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um coletivo avalia um serviço de empréstimo de ferramentas",
+    "before": "Diga se vai funcionar",
+    "enhanced": "Um coletivo avalia um serviço de empréstimo de ferramentas. Estruture cenários de viabilidade com perspectivas de operação e pesquisa. Use valores declarados como premissas e varie procura e custos. Entregue: Cenários, ponto de equilíbrio estimado e próximos experimentos. Considere as perspectivas de Operações, Pesquisa.",
+    "fields": {
+      "M01": "Avaliar a viabilidade de uma ideia de negócio",
+      "M02": {
+        "scenario": "Um coletivo avalia um serviço de empréstimo de ferramentas"
+      },
+      "M03": "Estruture cenários de viabilidade com perspectivas de operação e pesquisa",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Operações"
+        },
+        {
+          "role": "Pesquisa"
+        }
+      ],
+      "M06": [
+        "Use valores declarados como premissas e varie procura e custos"
+      ],
+      "M07": "Cenários, ponto de equilíbrio estimado e próximos experimentos",
+      "M08": [
+        "Conferir a entrega esperada: Cenários, ponto de equilíbrio estimado e próximos experimentos."
+      ]
+    },
+    "lesson": "Sensibilidade mostra quais premissas merecem investigação",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Avaliar a viabilidade de uma ideia de negócio",
+          "M02": {
+            "scenario": "Um coletivo avalia um serviço de empréstimo de ferramentas"
+          },
+          "M03": "Estruture cenários de viabilidade com perspectivas de operação e pesquisa",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Operações"
+            },
+            {
+              "role": "Pesquisa"
+            }
+          ],
+          "M06": [
+            "Use valores declarados como premissas e varie procura e custos"
+          ],
+          "M07": "Cenários, ponto de equilíbrio estimado e próximos experimentos",
+          "M08": [
+            "Conferir a entrega esperada: Cenários, ponto de equilíbrio estimado e próximos experimentos."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Estruture cenários de viabilidade com perspectivas de operação e pesquisa",
+          "Cenários, ponto de equilíbrio estimado e próximos experimentos",
+          "Use valores declarados como premissas e varie procura e custos"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Analise um piloto sem cobrança"
+    ]
+  },
+  {
+    "id": "PES-11",
+    "title": "Resumir os principais pontos de um relatório",
+    "category": "PES",
+    "strategy": "Direta",
+    "tags": [
+      "resumir",
+      "principais",
+      "pontos",
+      "relatório"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um grupo recebeu um relatório longo sobre frequência escolar",
+    "before": "Resuma este relatório",
+    "enhanced": "Resuma o documento fornecido citando páginas para números e conclusões. Entregue: Cinco achados e duas limitações descritas no relatório.",
+    "fields": {
+      "M01": "Resumir os principais pontos de um relatório",
+      "M03": "Resuma o documento fornecido citando páginas para números e conclusões",
+      "M07": "Cinco achados e duas limitações descritas no relatório"
+    },
+    "lesson": "Página e fonte ajudam o leitor a conferir o resumo",
+    "rules": [
+      "R02"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Resumir os principais pontos de um relatório",
+          "M03": "Resuma o documento fornecido citando páginas para números e conclusões",
+          "M07": "Cinco achados e duas limitações descritas no relatório"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Resuma o documento fornecido citando páginas para números e conclusões",
+          "Cinco achados e duas limitações descritas no relatório"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para público gestor"
+    ]
+  },
+  {
+    "id": "PES-12",
+    "title": "Construir uma matriz de decisão",
+    "category": "PES",
+    "strategy": "Estruturada",
+    "tags": [
+      "construir",
+      "matriz",
+      "decisão"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe precisa escolher local para um encontro",
+    "before": "Monte uma matriz de decisão",
+    "enhanced": "Uma equipe precisa escolher local para um encontro. Compare locais por custo, distância e acessibilidade com os pesos informados. Teste a sensibilidade e marque critérios sem dado. Entregue: Matriz com notas, justificativa e cenários de peso.",
+    "fields": {
+      "M01": "Construir uma matriz de decisão",
+      "M02": {
+        "scenario": "Uma equipe precisa escolher local para um encontro"
+      },
+      "M03": "Compare locais por custo, distância e acessibilidade com os pesos informados",
+      "M04": "consultiva",
+      "M06": [
+        "Teste a sensibilidade e marque critérios sem dado"
+      ],
+      "M07": "Matriz com notas, justificativa e cenários de peso",
+      "M08": [
+        "Conferir a entrega esperada: Matriz com notas, justificativa e cenários de peso."
+      ]
+    },
+    "lesson": "Análise de sensibilidade revela decisões frágeis",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Construir uma matriz de decisão",
+          "M02": {
+            "scenario": "Uma equipe precisa escolher local para um encontro"
+          },
+          "M03": "Compare locais por custo, distância e acessibilidade com os pesos informados",
+          "M04": "consultiva",
+          "M06": [
+            "Teste a sensibilidade e marque critérios sem dado"
+          ],
+          "M07": "Matriz com notas, justificativa e cenários de peso",
+          "M08": [
+            "Conferir a entrega esperada: Matriz com notas, justificativa e cenários de peso."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Compare locais por custo, distância e acessibilidade com os pesos informados",
+          "Matriz com notas, justificativa e cenários de peso",
+          "Teste a sensibilidade e marque critérios sem dado"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Inclua um requisito eliminatório"
+    ]
+  },
+  {
+    "id": "PES-13",
+    "title": "Avaliar resultados de uma pesquisa com usuários",
+    "category": "PES",
+    "strategy": "Estruturada",
+    "tags": [
+      "avaliar",
+      "resultados",
+      "pesquisa",
+      "usuários"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe coletou respostas sobre um formulário de inscrição",
+    "before": "Avalie os resultados",
+    "enhanced": "Uma equipe coletou respostas sobre um formulário de inscrição. Codifique temas das respostas fornecidas e relacione-os às perguntas do estudo. Anonimize trechos e evite inferir representatividade universal. Entregue: Temas, frequência observada e exemplos desidentificados.",
+    "fields": {
+      "M01": "Avaliar resultados de uma pesquisa com usuários",
+      "M02": {
+        "scenario": "Uma equipe coletou respostas sobre um formulário de inscrição"
+      },
+      "M03": "Codifique temas das respostas fornecidas e relacione-os às perguntas do estudo",
+      "M04": "consultiva",
+      "M06": [
+        "Anonimize trechos e evite inferir representatividade universal"
+      ],
+      "M07": "Temas, frequência observada e exemplos desidentificados",
+      "M08": [
+        "Conferir a entrega esperada: Temas, frequência observada e exemplos desidentificados."
+      ]
+    },
+    "lesson": "Amostra e pergunta original limitam a conclusão",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R06"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Avaliar resultados de uma pesquisa com usuários",
+          "M02": {
+            "scenario": "Uma equipe coletou respostas sobre um formulário de inscrição"
+          },
+          "M03": "Codifique temas das respostas fornecidas e relacione-os às perguntas do estudo",
+          "M04": "consultiva",
+          "M06": [
+            "Anonimize trechos e evite inferir representatividade universal"
+          ],
+          "M07": "Temas, frequência observada e exemplos desidentificados",
+          "M08": [
+            "Conferir a entrega esperada: Temas, frequência observada e exemplos desidentificados."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Codifique temas das respostas fornecidas e relacione-os às perguntas do estudo",
+          "Temas, frequência observada e exemplos desidentificados",
+          "Anonimize trechos e evite inferir representatividade universal"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Compare respostas abertas e escala"
+    ]
+  },
+  {
+    "id": "PES-14",
+    "title": "Planejar uma revisão bibliográfica",
+    "category": "PES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "planejar",
+      "revisão",
+      "bibliográfica"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma estudante quer revisar oficinas de leitura entre pares",
+    "before": "Faça a revisão bibliográfica",
+    "enhanced": "Uma estudante quer revisar oficinas de leitura entre pares. Planeje busca e triagem com perspectivas de revisão e metodologia. Defina janela temporal, idiomas e critérios antes da busca. Entregue: Protocolo com termos, bases, triagem e formulário de extração. Considere as perspectivas de Revisão editorial, Metodologia.",
+    "fields": {
+      "M01": "Planejar uma revisão bibliográfica",
+      "M02": {
+        "scenario": "Uma estudante quer revisar oficinas de leitura entre pares"
+      },
+      "M03": "Planeje busca e triagem com perspectivas de revisão e metodologia",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Revisão editorial"
+        },
+        {
+          "role": "Metodologia"
+        }
+      ],
+      "M06": [
+        "Defina janela temporal, idiomas e critérios antes da busca"
+      ],
+      "M07": "Protocolo com termos, bases, triagem e formulário de extração",
+      "M08": [
+        "Conferir a entrega esperada: Protocolo com termos, bases, triagem e formulário de extração."
+      ]
+    },
+    "lesson": "Um protocolo torna escolhas metodológicas auditáveis",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08",
+      "R05"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Planejar uma revisão bibliográfica",
+          "M02": {
+            "scenario": "Uma estudante quer revisar oficinas de leitura entre pares"
+          },
+          "M03": "Planeje busca e triagem com perspectivas de revisão e metodologia",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Revisão editorial"
+            },
+            {
+              "role": "Metodologia"
+            }
+          ],
+          "M06": [
+            "Defina janela temporal, idiomas e critérios antes da busca"
+          ],
+          "M07": "Protocolo com termos, bases, triagem e formulário de extração",
+          "M08": [
+            "Conferir a entrega esperada: Protocolo com termos, bases, triagem e formulário de extração."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Planeje busca e triagem com perspectivas de revisão e metodologia",
+          "Protocolo com termos, bases, triagem e formulário de extração",
+          "Defina janela temporal, idiomas e critérios antes da busca"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Limite a uma faixa etária"
+    ]
+  },
+  {
+    "id": "PES-15",
+    "title": "Organizar evidências para testar uma hipótese",
+    "category": "PES",
+    "strategy": "Colaborativa",
+    "tags": [
+      "organizar",
+      "evidências",
+      "para",
+      "testar",
+      "hipótese"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe supõe que lembretes reduzem faltas a eventos",
+    "before": "Prove minha hipótese",
+    "enhanced": "Uma equipe supõe que lembretes reduzem faltas a eventos. Organize evidências e hipóteses alternativas com perspectivas de operação e pesquisa. Defina previamente o indicador e registre fatores de confusão. Entregue: Tabela de evidências, lacunas e desenho de teste. Considere as perspectivas de Operações, Pesquisa.",
+    "fields": {
+      "M01": "Organizar evidências para testar uma hipótese",
+      "M02": {
+        "scenario": "Uma equipe supõe que lembretes reduzem faltas a eventos"
+      },
+      "M03": "Organize evidências e hipóteses alternativas com perspectivas de operação e pesquisa",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Operações"
+        },
+        {
+          "role": "Pesquisa"
+        }
+      ],
+      "M06": [
+        "Defina previamente o indicador e registre fatores de confusão"
+      ],
+      "M07": "Tabela de evidências, lacunas e desenho de teste",
+      "M08": [
+        "Conferir a entrega esperada: Tabela de evidências, lacunas e desenho de teste."
+      ]
+    },
+    "lesson": "Evidência contrária também deve orientar decisão",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Organizar evidências para testar uma hipótese",
+          "M02": {
+            "scenario": "Uma equipe supõe que lembretes reduzem faltas a eventos"
+          },
+          "M03": "Organize evidências e hipóteses alternativas com perspectivas de operação e pesquisa",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Operações"
+            },
+            {
+              "role": "Pesquisa"
+            }
+          ],
+          "M06": [
+            "Defina previamente o indicador e registre fatores de confusão"
+          ],
+          "M07": "Tabela de evidências, lacunas e desenho de teste",
+          "M08": [
+            "Conferir a entrega esperada: Tabela de evidências, lacunas e desenho de teste."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Organize evidências e hipóteses alternativas com perspectivas de operação e pesquisa",
+          "Tabela de evidências, lacunas e desenho de teste",
+          "Defina previamente o indicador e registre fatores de confusão"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Compare lembretes em horários diferentes"
+    ]
+  }
+]

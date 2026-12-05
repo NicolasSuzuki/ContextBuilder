@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Context Builder</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="src/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#editor">Ir para o editor</a>
+<header><div class="brand"><span class="mark" aria-hidden="true">{ }</span> Context Builder</div><nav aria-label="Área de trabalho"><button id="drafts">Rascunhos</button><button id="examples">Exemplos</button></nav></header>
+<main>
+<div class="heading"><div><h1>Editor de contexto</h1><p id="origin">Monte e revise um contexto para usar na ferramenta de IA de sua escolha.</p></div><button id="new">Novo contexto</button></div>
+<p id="status" role="status" aria-live="polite">Abrindo armazenamento local…</p>
+<div class="mobile-nav"><a href="#editor">Editar</a><a href="#review">Revisar</a></div>
+<div class="workspace">
+<nav id="modules" class="panel modules" aria-label="Módulos"><h2>Módulos</h2></nav>
+<section id="editor" class="panel editor" tabindex="-1">
+<label for="title">Título do rascunho</label><input id="title" placeholder="Sem título">
+<div id="fields"></div>
+</section>
+<aside id="review" class="panel review" tabindex="-1" aria-labelledby="review-title">
+<h2 id="review-title">Revisão e exportação</h2><p id="readiness"></p>
+<label for="preview">Prévia em Markdown</label><textarea id="preview" rows="12" readonly></textarea>
+<div class="actions"><button class="primary" id="copy" disabled>Copiar Markdown</button><button id="markdown" disabled>Baixar .md</button><button id="plain" disabled>Baixar .txt</button></div>
+<div id="notices"></div><div id="suggestions"></div>
+</aside>
+</div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close">Fechar</button></div><div id="dialog-body"></div></dialog>
+</body></html>

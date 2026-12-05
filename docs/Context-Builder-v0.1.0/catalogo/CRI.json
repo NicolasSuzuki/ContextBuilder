@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "CRI-01",
+    "title": "Realizar um brainstorming de ideias",
+    "category": "CRI",
+    "strategy": "Direta",
+    "tags": [
+      "realizar",
+      "brainstorming",
+      "ideias"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um grupo quer tornar um intervalo de oficina mais envolvente",
+    "before": "Dê ideias",
+    "enhanced": "Sugira oito atividades curtas para um intervalo de dez minutos. Entregue: Oito ideias agrupadas por energia e materiais necessários.",
+    "fields": {
+      "M01": "Realizar um brainstorming de ideias",
+      "M03": "Sugira oito atividades curtas para um intervalo de dez minutos",
+      "M07": "Oito ideias agrupadas por energia e materiais necessários"
+    },
+    "lesson": "Limites simples deixam ideias mais fáceis de testar",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Realizar um brainstorming de ideias",
+          "M03": "Sugira oito atividades curtas para um intervalo de dez minutos",
+          "M07": "Oito ideias agrupadas por energia e materiais necessários"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Sugira oito atividades curtas para um intervalo de dez minutos",
+          "Oito ideias agrupadas por energia e materiais necessários"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Peça atividades silenciosas"
+    ]
+  },
+  {
+    "id": "CRI-02",
+    "title": "Criar uma história ou narrativa",
+    "category": "CRI",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "história",
+      "narrativa"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma autora quer uma história curta sobre um farol desativado",
+    "before": "Escreva uma história",
+    "enhanced": "Uma autora quer uma história curta sobre um farol desativado. Proponha uma história de 700 palavras com ponto de vista de uma moradora. Use o tom contemplativo e cenário costeiro informados. Entregue: Premissa, enredo em três movimentos e texto curto.",
+    "fields": {
+      "M01": "Criar uma história ou narrativa",
+      "M02": {
+        "scenario": "Uma autora quer uma história curta sobre um farol desativado"
+      },
+      "M03": "Proponha uma história de 700 palavras com ponto de vista de uma moradora",
+      "M04": "consultiva",
+      "M06": [
+        "Use o tom contemplativo e cenário costeiro informados"
+      ],
+      "M07": "Premissa, enredo em três movimentos e texto curto",
+      "M08": [
+        "Conferir a entrega esperada: Premissa, enredo em três movimentos e texto curto."
+      ]
+    },
+    "lesson": "Ponto de vista e tom orientam escolhas narrativas",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar uma história ou narrativa",
+          "M02": {
+            "scenario": "Uma autora quer uma história curta sobre um farol desativado"
+          },
+          "M03": "Proponha uma história de 700 palavras com ponto de vista de uma moradora",
+          "M04": "consultiva",
+          "M06": [
+            "Use o tom contemplativo e cenário costeiro informados"
+          ],
+          "M07": "Premissa, enredo em três movimentos e texto curto",
+          "M08": [
+            "Conferir a entrega esperada: Premissa, enredo em três movimentos e texto curto."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Proponha uma história de 700 palavras com ponto de vista de uma moradora",
+          "Premissa, enredo em três movimentos e texto curto",
+          "Use o tom contemplativo e cenário costeiro informados"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Reconte da perspectiva de um visitante"
+    ]
+  },
+  {
+    "id": "CRI-03",
+    "title": "Idealizar novos produtos digitais",
+    "category": "CRI",
+    "strategy": "Colaborativa",
+    "tags": [
+      "idealizar",
+      "novos",
+      "produtos",
+      "digitais"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe procura ideias digitais para conectar vizinhos",
+    "before": "Invente um aplicativo",
+    "enhanced": "Uma equipe procura ideias digitais para conectar vizinhos. Gere alternativas com perspectivas de produto e acessibilidade. Considere acesso intermitente à internet e valide a necessidade antes de ampliar o escopo. Entregue: Três conceitos com público, hipótese e teste simples. Considere as perspectivas de Produto, Acessibilidade.",
+    "fields": {
+      "M01": "Idealizar novos produtos digitais",
+      "M02": {
+        "scenario": "Uma equipe procura ideias digitais para conectar vizinhos"
+      },
+      "M03": "Gere alternativas com perspectivas de produto e acessibilidade",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Produto"
+        },
+        {
+          "role": "Acessibilidade"
+        }
+      ],
+      "M06": [
+        "Considere acesso intermitente à internet e valide a necessidade antes de ampliar o escopo"
+      ],
+      "M07": "Três conceitos com público, hipótese e teste simples",
+      "M08": [
+        "Conferir a entrega esperada: Três conceitos com público, hipótese e teste simples."
+      ]
+    },
+    "lesson": "Ideias viram hipóteses que podem ser verificadas",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Idealizar novos produtos digitais",
+          "M02": {
+            "scenario": "Uma equipe procura ideias digitais para conectar vizinhos"
+          },
+          "M03": "Gere alternativas com perspectivas de produto e acessibilidade",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Produto"
+            },
+            {
+              "role": "Acessibilidade"
+            }
+          ],
+          "M06": [
+            "Considere acesso intermitente à internet e valide a necessidade antes de ampliar o escopo"
+          ],
+          "M07": "Três conceitos com público, hipótese e teste simples",
+          "M08": [
+            "Conferir a entrega esperada: Três conceitos com público, hipótese e teste simples."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Gere alternativas com perspectivas de produto e acessibilidade",
+          "Três conceitos com público, hipótese e teste simples",
+          "Considere acesso intermitente à internet e valide a necessidade antes de ampliar o escopo"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Troque vizinhos por voluntários"
+    ]
+  },
+  {
+    "id": "CRI-04",
+    "title": "Desenvolver uma identidade visual",
+    "category": "CRI",
+    "strategy": "Colaborativa",
+    "tags": [
+      "desenvolver",
+      "identidade",
+      "visual"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um café quer criar identidade visual para seu clube de leitura",
+    "before": "Crie minha identidade",
+    "enhanced": "Um café quer criar identidade visual para seu clube de leitura. Elabore duas direções com perspectivas de design e acessibilidade. Use a referência de clima fornecida, com ilustrações originais. Entregue: Duas direções com paleta, tipografia e aplicações. Considere as perspectivas de UI/UX, Acessibilidade.",
+    "fields": {
+      "M01": "Desenvolver uma identidade visual",
+      "M02": {
+        "scenario": "Um café quer criar identidade visual para seu clube de leitura"
+      },
+      "M03": "Elabore duas direções com perspectivas de design e acessibilidade",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "UI/UX"
+        },
+        {
+          "role": "Acessibilidade"
+        }
+      ],
+      "M06": [
+        "Use a referência de clima fornecida, com ilustrações originais"
+      ],
+      "M07": "Duas direções com paleta, tipografia e aplicações",
+      "M08": [
+        "Conferir a entrega esperada: Duas direções com paleta, tipografia e aplicações."
+      ]
+    },
+    "lesson": "Direções comparáveis tornam a decisão criativa mais concreta",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Desenvolver uma identidade visual",
+          "M02": {
+            "scenario": "Um café quer criar identidade visual para seu clube de leitura"
+          },
+          "M03": "Elabore duas direções com perspectivas de design e acessibilidade",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "UI/UX"
+            },
+            {
+              "role": "Acessibilidade"
+            }
+          ],
+          "M06": [
+            "Use a referência de clima fornecida, com ilustrações originais"
+          ],
+          "M07": "Duas direções com paleta, tipografia e aplicações",
+          "M08": [
+            "Conferir a entrega esperada: Duas direções com paleta, tipografia e aplicações."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Elabore duas direções com perspectivas de design e acessibilidade",
+          "Duas direções com paleta, tipografia e aplicações",
+          "Use a referência de clima fornecida, com ilustrações originais"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Experimente uma aplicação em uma cor"
+    ]
+  },
+  {
+    "id": "CRI-05",
+    "title": "Criar nomes para uma marca ou produto",
+    "category": "CRI",
+    "strategy": "Direta",
+    "tags": [
+      "criar",
+      "nomes",
+      "para",
+      "marca",
+      "produto"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um coletivo quer nomear uma série de encontros de astronomia",
+    "before": "Dê nomes",
+    "enhanced": "Sugira dez nomes fáceis de pronunciar em português para encontros informais. Entregue: Dez opções com justificativa breve e indicação de checagem futura.",
+    "fields": {
+      "M01": "Criar nomes para uma marca ou produto",
+      "M03": "Sugira dez nomes fáceis de pronunciar em português para encontros informais",
+      "M07": "Dez opções com justificativa breve e indicação de checagem futura"
+    },
+    "lesson": "Critérios de linguagem melhoram a seleção inicial",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar nomes para uma marca ou produto",
+          "M03": "Sugira dez nomes fáceis de pronunciar em português para encontros informais",
+          "M07": "Dez opções com justificativa breve e indicação de checagem futura"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Sugira dez nomes fáceis de pronunciar em português para encontros informais",
+          "Dez opções com justificativa breve e indicação de checagem futura"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Explore nomes de uma palavra"
+    ]
+  },
+  {
+    "id": "CRI-06",
+    "title": "Explorar alternativas de design",
+    "category": "CRI",
+    "strategy": "Estruturada",
+    "tags": [
+      "explorar",
+      "alternativas",
+      "design"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma equipe quer organizar melhor um catálogo de acervo",
+    "before": "Faça outro design",
+    "enhanced": "Uma equipe quer organizar melhor um catálogo de acervo. Proponha três alternativas de navegação para quem busca por tema ou data. Preserve as informações disponíveis e inclua navegação por teclado. Entregue: Esboços textuais e quadro de trade-offs.",
+    "fields": {
+      "M01": "Explorar alternativas de design",
+      "M02": {
+        "scenario": "Uma equipe quer organizar melhor um catálogo de acervo"
+      },
+      "M03": "Proponha três alternativas de navegação para quem busca por tema ou data",
+      "M04": "consultiva",
+      "M06": [
+        "Preserve as informações disponíveis e inclua navegação por teclado"
+      ],
+      "M07": "Esboços textuais e quadro de trade-offs",
+      "M08": [
+        "Conferir a entrega esperada: Esboços textuais e quadro de trade-offs."
+      ]
+    },
+    "lesson": "Alternativas ajudam a discutir consequências para fluxos diferentes",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Explorar alternativas de design",
+          "M02": {
+            "scenario": "Uma equipe quer organizar melhor um catálogo de acervo"
+          },
+          "M03": "Proponha três alternativas de navegação para quem busca por tema ou data",
+          "M04": "consultiva",
+          "M06": [
+            "Preserve as informações disponíveis e inclua navegação por teclado"
+          ],
+          "M07": "Esboços textuais e quadro de trade-offs",
+          "M08": [
+            "Conferir a entrega esperada: Esboços textuais e quadro de trade-offs."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Proponha três alternativas de navegação para quem busca por tema ou data",
+          "Esboços textuais e quadro de trade-offs",
+          "Preserve as informações disponíveis e inclua navegação por teclado"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Compare versões para tela estreita"
+    ]
+  },
+  {
+    "id": "CRI-07",
+    "title": "Desenvolver conceitos para um jogo",
+    "category": "CRI",
+    "strategy": "Colaborativa",
+    "tags": [
+      "desenvolver",
+      "conceitos",
+      "para",
+      "jogo"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um coletivo quer inventar um jogo cooperativo sobre jardins urbanos",
+    "before": "Crie um jogo",
+    "enhanced": "Um coletivo quer inventar um jogo cooperativo sobre jardins urbanos. Defina um conceito original com perspectivas de design e teste. Considere sessões de 15 minutos e materiais em papel. Entregue: Ciclo de jogo, regras básicas e hipótese para teste de mesa. Considere as perspectivas de Design de jogos, QA.",
+    "fields": {
+      "M01": "Desenvolver conceitos para um jogo",
+      "M02": {
+        "scenario": "Um coletivo quer inventar um jogo cooperativo sobre jardins urbanos"
+      },
+      "M03": "Defina um conceito original com perspectivas de design e teste",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Design de jogos"
+        },
+        {
+          "role": "QA"
+        }
+      ],
+      "M06": [
+        "Considere sessões de 15 minutos e materiais em papel"
+      ],
+      "M07": "Ciclo de jogo, regras básicas e hipótese para teste de mesa",
+      "M08": [
+        "Conferir a entrega esperada: Ciclo de jogo, regras básicas e hipótese para teste de mesa."
+      ]
+    },
+    "lesson": "Uma regra testável é mais útil que uma ideia genérica",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Desenvolver conceitos para um jogo",
+          "M02": {
+            "scenario": "Um coletivo quer inventar um jogo cooperativo sobre jardins urbanos"
+          },
+          "M03": "Defina um conceito original com perspectivas de design e teste",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Design de jogos"
+            },
+            {
+              "role": "QA"
+            }
+          ],
+          "M06": [
+            "Considere sessões de 15 minutos e materiais em papel"
+          ],
+          "M07": "Ciclo de jogo, regras básicas e hipótese para teste de mesa",
+          "M08": [
+            "Conferir a entrega esperada: Ciclo de jogo, regras básicas e hipótese para teste de mesa."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Defina um conceito original com perspectivas de design e teste",
+          "Ciclo de jogo, regras básicas e hipótese para teste de mesa",
+          "Considere sessões de 15 minutos e materiais em papel"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para duas pessoas"
+    ]
+  },
+  {
+    "id": "CRI-08",
+    "title": "Criar personagens e universos fictícios",
+    "category": "CRI",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "personagens",
+      "universos",
+      "fictícios"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma autora esboça um universo fictício em cidades flutuantes",
+    "before": "Crie meu universo",
+    "enhanced": "Uma autora esboça um universo fictício em cidades flutuantes. Desenvolva personagens com objetivos divergentes e regras coerentes de deslocamento. Respeite as regras de mundo já informadas e mantenha nomes originais. Entregue: Ficha de três personagens e mapa de relações.",
+    "fields": {
+      "M01": "Criar personagens e universos fictícios",
+      "M02": {
+        "scenario": "Uma autora esboça um universo fictício em cidades flutuantes"
+      },
+      "M03": "Desenvolva personagens com objetivos divergentes e regras coerentes de deslocamento",
+      "M04": "consultiva",
+      "M06": [
+        "Respeite as regras de mundo já informadas e mantenha nomes originais"
+      ],
+      "M07": "Ficha de três personagens e mapa de relações",
+      "M08": [
+        "Conferir a entrega esperada: Ficha de três personagens e mapa de relações."
+      ]
+    },
+    "lesson": "Restrições coerentes ajudam a sustentar conflitos narrativos",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar personagens e universos fictícios",
+          "M02": {
+            "scenario": "Uma autora esboça um universo fictício em cidades flutuantes"
+          },
+          "M03": "Desenvolva personagens com objetivos divergentes e regras coerentes de deslocamento",
+          "M04": "consultiva",
+          "M06": [
+            "Respeite as regras de mundo já informadas e mantenha nomes originais"
+          ],
+          "M07": "Ficha de três personagens e mapa de relações",
+          "M08": [
+            "Conferir a entrega esperada: Ficha de três personagens e mapa de relações."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Desenvolva personagens com objetivos divergentes e regras coerentes de deslocamento",
+          "Ficha de três personagens e mapa de relações",
+          "Respeite as regras de mundo já informadas e mantenha nomes originais"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Mude o ponto de vista para uma aprendiz"
+    ]
+  },
+  {
+    "id": "CRI-09",
+    "title": "Explorar ideias para uma composição musical",
+    "category": "CRI",
+    "strategy": "Estruturada",
+    "tags": [
+      "explorar",
+      "ideias",
+      "para",
+      "composição",
+      "musical"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma banda quer ideias para uma peça instrumental curta",
+    "before": "Me ajude a compor",
+    "enhanced": "Uma banda quer ideias para uma peça instrumental curta. Sugira três estruturas originais usando piano, baixo e percussão. Explore variação rítmica e trabalhe com duração de dois minutos. Entregue: Estruturas por seção com dinâmica e instrumentação.",
+    "fields": {
+      "M01": "Explorar ideias para uma composição musical",
+      "M02": {
+        "scenario": "Uma banda quer ideias para uma peça instrumental curta"
+      },
+      "M03": "Sugira três estruturas originais usando piano, baixo e percussão",
+      "M04": "consultiva",
+      "M06": [
+        "Explore variação rítmica e trabalhe com duração de dois minutos"
+      ],
+      "M07": "Estruturas por seção com dinâmica e instrumentação",
+      "M08": [
+        "Conferir a entrega esperada: Estruturas por seção com dinâmica e instrumentação."
+      ]
+    },
+    "lesson": "Definir recursos disponíveis torna a proposta utilizável",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Explorar ideias para uma composição musical",
+          "M02": {
+            "scenario": "Uma banda quer ideias para uma peça instrumental curta"
+          },
+          "M03": "Sugira três estruturas originais usando piano, baixo e percussão",
+          "M04": "consultiva",
+          "M06": [
+            "Explore variação rítmica e trabalhe com duração de dois minutos"
+          ],
+          "M07": "Estruturas por seção com dinâmica e instrumentação",
+          "M08": [
+            "Conferir a entrega esperada: Estruturas por seção com dinâmica e instrumentação."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Sugira três estruturas originais usando piano, baixo e percussão",
+          "Estruturas por seção com dinâmica e instrumentação",
+          "Explore variação rítmica e trabalhe com duração de dois minutos"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Explore uma versão acústica"
+    ]
+  },
+  {
+    "id": "CRI-10",
+    "title": "Criar um briefing para geração de imagens",
+    "category": "CRI",
+    "strategy": "Estruturada",
+    "tags": [
+      "criar",
+      "briefing",
+      "para",
+      "geração",
+      "imagens"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma editora precisa de imagem para uma matéria sobre bibliotecas móveis",
+    "before": "Faça um prompt de imagem",
+    "enhanced": "Uma editora precisa de imagem para uma matéria sobre bibliotecas móveis. Escreva um briefing para imagem editorial com cena, luz e composição. Reserve área livre para título e use marcas fictícias. Entregue: Briefing e duas variações de enquadramento.",
+    "fields": {
+      "M01": "Criar um briefing para geração de imagens",
+      "M02": {
+        "scenario": "Uma editora precisa de imagem para uma matéria sobre bibliotecas móveis"
+      },
+      "M03": "Escreva um briefing para imagem editorial com cena, luz e composição",
+      "M04": "consultiva",
+      "M06": [
+        "Reserve área livre para título e use marcas fictícias"
+      ],
+      "M07": "Briefing e duas variações de enquadramento",
+      "M08": [
+        "Conferir a entrega esperada: Briefing e duas variações de enquadramento."
+      ]
+    },
+    "lesson": "Composição precisa prever como a imagem será usada",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Criar um briefing para geração de imagens",
+          "M02": {
+            "scenario": "Uma editora precisa de imagem para uma matéria sobre bibliotecas móveis"
+          },
+          "M03": "Escreva um briefing para imagem editorial com cena, luz e composição",
+          "M04": "consultiva",
+          "M06": [
+            "Reserve área livre para título e use marcas fictícias"
+          ],
+          "M07": "Briefing e duas variações de enquadramento",
+          "M08": [
+            "Conferir a entrega esperada: Briefing e duas variações de enquadramento."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Escreva um briefing para imagem editorial com cena, luz e composição",
+          "Briefing e duas variações de enquadramento",
+          "Reserve área livre para título e use marcas fictícias"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte para uma capa vertical"
+    ]
+  },
+  {
+    "id": "CRI-11",
+    "title": "Transformar referências em uma proposta original",
+    "category": "CRI",
+    "strategy": "Estruturada",
+    "tags": [
+      "transformar",
+      "referências",
+      "proposta",
+      "original"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma arquiteta reuniu referências de abrigos com luz natural",
+    "before": "Copie o estilo dessas referências",
+    "enhanced": "Uma arquiteta reuniu referências de abrigos com luz natural. Extraia princípios de iluminação e circulação das referências fornecidas para propor uma solução original. Registre a origem das referências e preserve apenas princípios gerais. Entregue: Princípios extraídos, proposta original e decisões de adaptação.",
+    "fields": {
+      "M01": "Transformar referências em uma proposta original",
+      "M02": {
+        "scenario": "Uma arquiteta reuniu referências de abrigos com luz natural"
+      },
+      "M03": "Extraia princípios de iluminação e circulação das referências fornecidas para propor uma solução original",
+      "M04": "consultiva",
+      "M06": [
+        "Registre a origem das referências e preserve apenas princípios gerais"
+      ],
+      "M07": "Princípios extraídos, proposta original e decisões de adaptação",
+      "M08": [
+        "Conferir a entrega esperada: Princípios extraídos, proposta original e decisões de adaptação."
+      ]
+    },
+    "lesson": "Transformar princípios preserva autoria e amplia possibilidades",
+    "rules": [
+      "R01",
+      "R04",
+      "R07"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Transformar referências em uma proposta original",
+          "M02": {
+            "scenario": "Uma arquiteta reuniu referências de abrigos com luz natural"
+          },
+          "M03": "Extraia princípios de iluminação e circulação das referências fornecidas para propor uma solução original",
+          "M04": "consultiva",
+          "M06": [
+            "Registre a origem das referências e preserve apenas princípios gerais"
+          ],
+          "M07": "Princípios extraídos, proposta original e decisões de adaptação",
+          "M08": [
+            "Conferir a entrega esperada: Princípios extraídos, proposta original e decisões de adaptação."
+          ]
+        },
+        "emptyModules": [
+          "M05"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Extraia princípios de iluminação e circulação das referências fornecidas para propor uma solução original",
+          "Princípios extraídos, proposta original e decisões de adaptação",
+          "Registre a origem das referências e preserve apenas princípios gerais"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Troque referências visuais por materiais"
+    ]
+  },
+  {
+    "id": "CRI-12",
+    "title": "Explorar soluções inovadoras para um problema",
+    "category": "CRI",
+    "strategy": "Colaborativa",
+    "tags": [
+      "explorar",
+      "soluções",
+      "inovadoras",
+      "para",
+      "problema"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma escola quer diminuir filas no horário do almoço",
+    "before": "Invente uma solução",
+    "enhanced": "Uma escola quer diminuir filas no horário do almoço. Explore alternativas com perspectivas de operação e experiência dos alunos. Considere horários e equipe informados e proponha mudanças reversíveis. Entregue: Quatro alternativas com impacto esperado e piloto. Considere as perspectivas de Operações, Pesquisa.",
+    "fields": {
+      "M01": "Explorar soluções inovadoras para um problema",
+      "M02": {
+        "scenario": "Uma escola quer diminuir filas no horário do almoço"
+      },
+      "M03": "Explore alternativas com perspectivas de operação e experiência dos alunos",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Operações"
+        },
+        {
+          "role": "Pesquisa"
+        }
+      ],
+      "M06": [
+        "Considere horários e equipe informados e proponha mudanças reversíveis"
+      ],
+      "M07": "Quatro alternativas com impacto esperado e piloto",
+      "M08": [
+        "Conferir a entrega esperada: Quatro alternativas com impacto esperado e piloto."
+      ]
+    },
+    "lesson": "Restrições e experimentos ajudam a priorizar inovação",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Explorar soluções inovadoras para um problema",
+          "M02": {
+            "scenario": "Uma escola quer diminuir filas no horário do almoço"
+          },
+          "M03": "Explore alternativas com perspectivas de operação e experiência dos alunos",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Operações"
+            },
+            {
+              "role": "Pesquisa"
+            }
+          ],
+          "M06": [
+            "Considere horários e equipe informados e proponha mudanças reversíveis"
+          ],
+          "M07": "Quatro alternativas com impacto esperado e piloto",
+          "M08": [
+            "Conferir a entrega esperada: Quatro alternativas com impacto esperado e piloto."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Explore alternativas com perspectivas de operação e experiência dos alunos",
+          "Quatro alternativas com impacto esperado e piloto",
+          "Considere horários e equipe informados e proponha mudanças reversíveis"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte a uma fila de biblioteca"
+    ]
+  },
+  {
+    "id": "CRI-13",
+    "title": "Simular uma sessão de design thinking",
+    "category": "CRI",
+    "strategy": "Colaborativa",
+    "tags": [
+      "simular",
+      "sessão",
+      "design",
+      "thinking"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um centro cultural quer melhorar sua recepção",
+    "before": "Faça design thinking",
+    "enhanced": "Um centro cultural quer melhorar sua recepção. Planeje uma oficina com perspectivas de facilitação e experiência. Use as observações fornecidas e reserve revisão humana das conclusões. Entregue: Pauta, perguntas, ideação e teste de um protótipo. Considere as perspectivas de Facilitação, Pesquisa.",
+    "fields": {
+      "M01": "Simular uma sessão de design thinking",
+      "M02": {
+        "scenario": "Um centro cultural quer melhorar sua recepção"
+      },
+      "M03": "Planeje uma oficina com perspectivas de facilitação e experiência",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Facilitação"
+        },
+        {
+          "role": "Pesquisa"
+        }
+      ],
+      "M06": [
+        "Use as observações fornecidas e reserve revisão humana das conclusões"
+      ],
+      "M07": "Pauta, perguntas, ideação e teste de um protótipo",
+      "M08": [
+        "Conferir a entrega esperada: Pauta, perguntas, ideação e teste de um protótipo."
+      ]
+    },
+    "lesson": "Cada etapa precisa de uma entrada e resultado observável",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Simular uma sessão de design thinking",
+          "M02": {
+            "scenario": "Um centro cultural quer melhorar sua recepção"
+          },
+          "M03": "Planeje uma oficina com perspectivas de facilitação e experiência",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Facilitação"
+            },
+            {
+              "role": "Pesquisa"
+            }
+          ],
+          "M06": [
+            "Use as observações fornecidas e reserve revisão humana das conclusões"
+          ],
+          "M07": "Pauta, perguntas, ideação e teste de um protótipo",
+          "M08": [
+            "Conferir a entrega esperada: Pauta, perguntas, ideação e teste de um protótipo."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Planeje uma oficina com perspectivas de facilitação e experiência",
+          "Pauta, perguntas, ideação e teste de um protótipo",
+          "Use as observações fornecidas e reserve revisão humana das conclusões"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Adapte a uma oficina remota"
+    ]
+  },
+  {
+    "id": "CRI-14",
+    "title": "Receber críticas construtivas sobre uma ideia",
+    "category": "CRI",
+    "strategy": "Direta",
+    "tags": [
+      "receber",
+      "críticas",
+      "construtivas",
+      "sobre",
+      "ideia"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Uma pessoa quer melhorar a ideia de um zine sobre caminhadas",
+    "before": "Critique minha ideia",
+    "enhanced": "Avalie a proposta fornecida por clareza, público e viabilidade. Entregue: Dois pontos fortes, duas dúvidas e uma sugestão concreta.",
+    "fields": {
+      "M01": "Receber críticas construtivas sobre uma ideia",
+      "M03": "Avalie a proposta fornecida por clareza, público e viabilidade",
+      "M07": "Dois pontos fortes, duas dúvidas e uma sugestão concreta"
+    },
+    "lesson": "Critérios claros tornam a crítica mais acionável",
+    "rules": [],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Receber críticas construtivas sobre uma ideia",
+          "M03": "Avalie a proposta fornecida por clareza, público e viabilidade",
+          "M07": "Dois pontos fortes, duas dúvidas e uma sugestão concreta"
+        },
+        "emptyModules": [
+          "M02",
+          "M04",
+          "M05",
+          "M06",
+          "M08"
+        ]
+      },
+      "onExport": {
+        "includes": [
+          "Avalie a proposta fornecida por clareza, público e viabilidade",
+          "Dois pontos fortes, duas dúvidas e uma sugestão concreta"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Peça feedback da perspectiva de um leitor iniciante"
+    ]
+  },
+  {
+    "id": "CRI-15",
+    "title": "Desenvolver um projeto criativo multidisciplinar",
+    "category": "CRI",
+    "strategy": "Colaborativa",
+    "tags": [
+      "desenvolver",
+      "projeto",
+      "criativo",
+      "multidisciplinar"
+    ],
+    "scope": "mvp_aprovado",
+    "editorialOrigin": "redacao_do_handoff",
+    "scenario": "Um museu quer reunir áudio, texto e ilustração em uma visita",
+    "before": "Crie o projeto todo",
+    "enhanced": "Um museu quer reunir áudio, texto e ilustração em uma visita. Organize as perspectivas de roteiro, ilustração e áudio num plano de produção. Reserve validação do museu antes de publicar e preserve créditos. Entregue: Entregas por disciplina, dependências e critérios de montagem. Considere as perspectivas de Roteiro, Ilustração, Áudio.",
+    "fields": {
+      "M01": "Desenvolver um projeto criativo multidisciplinar",
+      "M02": {
+        "scenario": "Um museu quer reunir áudio, texto e ilustração em uma visita"
+      },
+      "M03": "Organize as perspectivas de roteiro, ilustração e áudio num plano de produção",
+      "M04": "consultiva",
+      "M05": [
+        {
+          "role": "Roteiro"
+        },
+        {
+          "role": "Ilustração"
+        },
+        {
+          "role": "Áudio"
+        }
+      ],
+      "M06": [
+        "Reserve validação do museu antes de publicar e preserve créditos"
+      ],
+      "M07": "Entregas por disciplina, dependências e critérios de montagem",
+      "M08": [
+        "Conferir a entrega esperada: Entregas por disciplina, dependências e critérios de montagem."
+      ]
+    },
+    "lesson": "A integração deve ser planejada junto das entregas individuais",
+    "rules": [
+      "R01",
+      "R04",
+      "R07",
+      "R03",
+      "R08"
+    ],
+    "acceptance": {
+      "onLoad": {
+        "equalsFields": {
+          "M01": "Desenvolver um projeto criativo multidisciplinar",
+          "M02": {
+            "scenario": "Um museu quer reunir áudio, texto e ilustração em uma visita"
+          },
+          "M03": "Organize as perspectivas de roteiro, ilustração e áudio num plano de produção",
+          "M04": "consultiva",
+          "M05": [
+            {
+              "role": "Roteiro"
+            },
+            {
+              "role": "Ilustração"
+            },
+            {
+              "role": "Áudio"
+            }
+          ],
+          "M06": [
+            "Reserve validação do museu antes de publicar e preserve créditos"
+          ],
+          "M07": "Entregas por disciplina, dependências e critérios de montagem",
+          "M08": [
+            "Conferir a entrega esperada: Entregas por disciplina, dependências e critérios de montagem."
+          ]
+        },
+        "emptyModules": []
+      },
+      "onExport": {
+        "includes": [
+          "Organize as perspectivas de roteiro, ilustração e áudio num plano de produção",
+          "Entregas por disciplina, dependências e critérios de montagem",
+          "Reserve validação do museu antes de publicar e preserve créditos"
+        ]
+      },
+      "review": "M09 acessível; carregar em cópia editável; preservar entrada de catálogo."
+    },
+    "variations": [
+      "Use uma versão sem áudio"
+    ]
+  }
+]
