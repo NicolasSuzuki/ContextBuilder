@@ -1,0 +1,53 @@
+name: Publish Context Builder
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate and package public assets
+        run: |
+          set -euo pipefail
+          catalog=docs/Context-Builder-v0.1.0/catalogo
+          mkdir -p "_site/$catalog" _site/src
+          cp index.html style.css sw.js _site/
+          cp src/*.js _site/src/
+          for file in sw.js src/*.js; do
+            node --check "$file"
+          done
+          for id in TEC EDU GES CON PES CRI; do
+            file="$catalog/$id.json"
+            node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' "$file"
+            cp "$file" "_site/$catalog/"
+          done
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
