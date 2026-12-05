@@ -17,11 +17,17 @@ const entryText = item => item.complement
   ? join(item.text, item.complementLabel ? item.complementLabel + ' ' + item.complement : item.complement)
   : item.text;
 
+export function quickIntentOptions(layer, request, intentId) {
+  const matches = matchIntent(layer, request);
+  const ideas = matches.length ? matches : (layer?.intents ?? []).slice(0, 5);
+  return {ideas, selected:layer?.intents.find(item => item.id === intentId)};
+}
+
 export function quickTask(draft, state) {
   const request = state.request.trim();
-  return state.task?.trim() || draft.modules['CB-M03']?.trim() ||
+  return state.task ?? (draft.modules['CB-M03']?.trim() ||
     (/^(monte|crie|liste|escreva|explique|planeje|compare|revise|resuma|analise|prepare|descreva)\b/iu.test(request)
-      ? request : 'Ajude-me com este pedido: ' + request);
+      ? request : 'Ajude-me com este pedido: ' + request));
 }
 
 export function projectQuick(draft, state) {
@@ -96,13 +102,17 @@ export function mountQuick(root, draft, {el, button, download}) {
     next.disabled = !state.request.trim();
     if (state.step === 0) {
       const matches = el('div');
+      const selection = el('div');
       const showMatches = () => {
-        const candidates = matchIntent(layer, state.request);
-        const ideas = candidates.length ? candidates : (layer?.intents ?? []).slice(0, 5);
-        const choices = [...ideas];
-        const selected = layer?.intents.find(item => item.id === state.intent);
-        if (selected && !choices.some(item => item.id === selected.id)) choices.unshift(selected);
-        matches.replaceChildren(...choices.map(item => {
+        const {ideas, selected} = quickIntentOptions(layer, state.request, state.intent);
+        selection.replaceChildren();
+        if (selected) selection.append(el('p', 'Intenção escolhida: ' + selected.title),
+          action('Remover intenção', () => {
+            state.intent = null;
+            showMatches();
+            input.focus();
+          }));
+        matches.replaceChildren(...ideas.map(item => {
           const control = action(item.title, () => {
             state.intent = state.intent === item.id ? null : item.id;
             if (!state.request.trim() && state.intent) {
@@ -124,7 +134,7 @@ export function mountQuick(root, draft, {el, button, download}) {
         showMatches();
       });
       input.setAttribute('aria-required', 'true');
-      panel.append(el('p', 'Ideias opcionais. Ao escolher com o campo vazio, você recebe um exemplo editável.'), matches);
+      panel.append(selection, el('p', 'Ideias opcionais. Ao escolher com o campo vazio, você recebe um exemplo editável.'), matches);
       showMatches();
     } else if (state.step < 4) {
       const stage = stages[state.step - 1];
@@ -185,6 +195,7 @@ export function mountQuick(root, draft, {el, button, download}) {
     } else {
       const output = el('textarea', undefined, {id:'quick-preview', rows:12, readOnly:true});
       const feedback = el('p', undefined, {role:'status'});
+      const taskStatus = el('p', undefined, {id:'quick-task-status', role:'status'});
       const notices = el('ul');
       let result;
       const copy = action('Copiar prompt', async () => {
@@ -204,15 +215,23 @@ export function mountQuick(root, draft, {el, button, download}) {
         result = ready ? evaluate(projectQuick(draft(), state)) : null;
         output.value = result?.text ?? '';
         copy.disabled = txt.disabled = md.disabled = !result || Boolean(result.missing.length);
+        taskStatus.textContent = result?.missing.includes('M03') ? 'Preencha a tarefa ou gere uma sugestão para copiar o prompt.' : '';
+        root.querySelector('#quick-task')?.setAttribute('aria-invalid', String(Boolean(taskStatus.textContent)));
         notices.replaceChildren(...(result?.notices ?? []).map(notice => el('li', notice.message)));
       };
       if (state.request.trim()) {
         panel.append(el('p', 'Pedido inicial: ' + state.request.trim()));
-        field(panel, 'quick-task', 'Tarefa derivada', quickTask(draft(), state), value => {
+        const task = field(panel, 'quick-task', 'Tarefa derivada', quickTask(draft(), state), value => {
           state.task = value;
           refresh();
         });
-        panel.append(el('p', 'O prompt usa a tarefa editada. Se ela ficar vazia, a sugestão volta a ser usada.'));
+        task.setAttribute('aria-describedby', taskStatus.id);
+        panel.append(action('Gerar sugestão novamente', () => {
+          delete state.task;
+          task.value = quickTask(draft(), state);
+          refresh();
+          task.focus();
+        }), taskStatus);
         const ask = el('input', undefined, {type:'checkbox', checked:Boolean(state.ask)});
         ask.addEventListener('change', () => { state.ask = ask.checked; refresh(); });
         const askLabel = el('label');
