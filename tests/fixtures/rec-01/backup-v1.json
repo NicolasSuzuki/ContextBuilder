@@ -1,0 +1,90 @@
+{
+  "format": "context-builder-backup",
+  "schemaVersion": 1,
+  "exportedAt": "2026-01-01T00:00:00.000Z",
+  "drafts": [
+    {
+      "version": 1,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "revision": 4,
+      "title": "Referência sintética",
+      "exampleId": "TEC-09",
+      "capabilities": {
+        "actionIntent": "desconhecida",
+        "agentSupport": "desconhecido",
+        "agentAuthorization": "ausente",
+        "validationAvailability": "desconhecida",
+        "collaborationRequested": false,
+        "approvedScope": "Somente material didático",
+        "currentFactsNeeded": false,
+        "sensitiveDataFlag": false
+      },
+      "excludedReferences": [
+        "excluida"
+      ],
+      "excludeValidation": true,
+      "fields": {
+        "M01": "Organizar uma oficina.\nPreservar as anotações.",
+        "M02": {
+          "scenario": "Equipe pequena.\nTrabalho local.",
+          "references": [
+            {
+              "id": "incluida",
+              "label": "Caderno",
+              "location": "Pasta local",
+              "required": true,
+              "kind": "documento",
+              "access": "fornecida"
+            },
+            {
+              "id": "excluida",
+              "label": "Rascunho anterior",
+              "required": false,
+              "kind": "outro",
+              "access": "desconhecida"
+            }
+          ]
+        },
+        "M03": "Revisar o roteiro.",
+        "M04": "supervisionada",
+        "M05": [
+          {
+            "role": "Revisão",
+            "catalogId": "revisor",
+            "responsibility": "Checar o roteiro"
+          },
+          {
+            "role": "Revisão"
+          }
+        ],
+        "M06": [
+          "Preservar as fontes."
+        ],
+        "M07": "Roteiro anotado.",
+        "M08": [
+          "Conferir cada seção."
+        ]
+      }
+    },
+    {
+      "version": 1,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "revision": 1,
+      "title": "Incompleto",
+      "fields": {
+        "M02": {
+          "scenario": "Ainda em elaboração."
+        }
+      }
+    }
+  ],
+  "preferences": {
+    "locale": "pt-BR",
+    "theme": "escuro",
+    "activeDraftId": "00000000-0000-4000-8000-000000000001"
+  }
+}

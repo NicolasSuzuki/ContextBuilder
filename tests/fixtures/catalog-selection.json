@@ -1,0 +1,362 @@
+{
+  "TEC-01": [
+    "Investigar e corrigir um bug",
+    "Estruturada"
+  ],
+  "TEC-02": [
+    "Compreender um código desconhecido",
+    "Direta"
+  ],
+  "TEC-03": [
+    "Desenvolver uma nova funcionalidade",
+    "Estruturada"
+  ],
+  "TEC-04": [
+    "Revisar código ou Pull Request",
+    "Estruturada"
+  ],
+  "TEC-05": [
+    "Refatorar código legado",
+    "Estruturada"
+  ],
+  "TEC-06": [
+    "Criar testes unitários e de integração",
+    "Estruturada"
+  ],
+  "TEC-07": [
+    "Gerar documentação técnica",
+    "Direta"
+  ],
+  "TEC-08": [
+    "Planejar a arquitetura de uma aplicação",
+    "Colaborativa"
+  ],
+  "TEC-09": [
+    "Modernizar a interface de um produto existente",
+    "Colaborativa"
+  ],
+  "TEC-10": [
+    "Transformar uma ideia em um MVP",
+    "Colaborativa"
+  ],
+  "TEC-11": [
+    "Investigar problemas de performance",
+    "Estruturada"
+  ],
+  "TEC-12": [
+    "Revisar segurança e privacidade de uma aplicação",
+    "Colaborativa"
+  ],
+  "TEC-13": [
+    "Comparar tecnologias, frameworks e bibliotecas",
+    "Estruturada"
+  ],
+  "TEC-14": [
+    "Realizar onboarding em um projeto existente",
+    "Estruturada"
+  ],
+  "TEC-15": [
+    "Coordenar agentes especializados no desenvolvimento",
+    "Colaborativa"
+  ],
+  "EDU-01": [
+    "Aprender um conceito desconhecido",
+    "Direta"
+  ],
+  "EDU-02": [
+    "Criar um plano de estudos personalizado",
+    "Estruturada"
+  ],
+  "EDU-03": [
+    "Gerar exercícios para praticar um assunto",
+    "Direta"
+  ],
+  "EDU-04": [
+    "Preparar-se para uma prova",
+    "Estruturada"
+  ],
+  "EDU-05": [
+    "Aprender um novo idioma",
+    "Estruturada"
+  ],
+  "EDU-06": [
+    "Resumir um material de estudo",
+    "Direta"
+  ],
+  "EDU-07": [
+    "Receber feedback sobre uma resposta",
+    "Direta"
+  ],
+  "EDU-08": [
+    "Simular uma entrevista técnica",
+    "Estruturada"
+  ],
+  "EDU-09": [
+    "Desenvolver um projeto prático para aprender",
+    "Colaborativa"
+  ],
+  "EDU-10": [
+    "Criar flashcards para revisão",
+    "Direta"
+  ],
+  "EDU-11": [
+    "Identificar lacunas no próprio conhecimento",
+    "Estruturada"
+  ],
+  "EDU-12": [
+    "Aprender por meio de perguntas socráticas",
+    "Direta"
+  ],
+  "EDU-13": [
+    "Preparar uma aula ou palestra",
+    "Colaborativa"
+  ],
+  "EDU-14": [
+    "Planejar um trabalho acadêmico",
+    "Colaborativa"
+  ],
+  "EDU-15": [
+    "Criar uma trilha de desenvolvimento profissional",
+    "Estruturada"
+  ],
+  "GES-01": [
+    "Planejar um projeto do zero",
+    "Colaborativa"
+  ],
+  "GES-02": [
+    "Organizar e priorizar tarefas",
+    "Estruturada"
+  ],
+  "GES-03": [
+    "Criar um backlog de produto",
+    "Estruturada"
+  ],
+  "GES-04": [
+    "Preparar a pauta de uma reunião",
+    "Direta"
+  ],
+  "GES-05": [
+    "Transformar anotações em ata de reunião",
+    "Direta"
+  ],
+  "GES-06": [
+    "Elaborar um relatório de progresso",
+    "Estruturada"
+  ],
+  "GES-07": [
+    "Definir objetivos e indicadores de sucesso",
+    "Estruturada"
+  ],
+  "GES-08": [
+    "Mapear riscos de um projeto",
+    "Colaborativa"
+  ],
+  "GES-09": [
+    "Documentar um processo operacional",
+    "Estruturada"
+  ],
+  "GES-10": [
+    "Planejar a distribuição de responsabilidades",
+    "Estruturada"
+  ],
+  "GES-11": [
+    "Criar um cronograma de entregas",
+    "Estruturada"
+  ],
+  "GES-12": [
+    "Preparar uma apresentação executiva",
+    "Colaborativa"
+  ],
+  "GES-13": [
+    "Organizar o planejamento semanal",
+    "Direta"
+  ],
+  "GES-14": [
+    "Conduzir uma retrospectiva de projeto",
+    "Estruturada"
+  ],
+  "GES-15": [
+    "Planejar a adoção de IA em uma equipe",
+    "Colaborativa"
+  ],
+  "CON-01": [
+    "Criar uma publicação para redes sociais",
+    "Direta"
+  ],
+  "CON-02": [
+    "Escrever um artigo para blog",
+    "Estruturada"
+  ],
+  "CON-03": [
+    "Criar um roteiro para vídeo",
+    "Estruturada"
+  ],
+  "CON-04": [
+    "Escrever um e-mail profissional",
+    "Direta"
+  ],
+  "CON-05": [
+    "Criar uma descrição de produto",
+    "Direta"
+  ],
+  "CON-06": [
+    "Desenvolver um calendário editorial",
+    "Estruturada"
+  ],
+  "CON-07": [
+    "Revisar e aprimorar um texto existente",
+    "Direta"
+  ],
+  "CON-08": [
+    "Adaptar um conteúdo para diferentes plataformas",
+    "Estruturada"
+  ],
+  "CON-09": [
+    "Criar textos para uma landing page",
+    "Colaborativa"
+  ],
+  "CON-10": [
+    "Definir o tom de voz de uma marca",
+    "Colaborativa"
+  ],
+  "CON-11": [
+    "Criar uma newsletter",
+    "Estruturada"
+  ],
+  "CON-12": [
+    "Documentar um projeto como estudo de caso",
+    "Estruturada"
+  ],
+  "CON-13": [
+    "Criar conteúdo educacional",
+    "Estruturada"
+  ],
+  "CON-14": [
+    "Planejar uma campanha de lançamento",
+    "Colaborativa"
+  ],
+  "CON-15": [
+    "Construir posicionamento profissional e portfólio",
+    "Colaborativa"
+  ],
+  "PES-01": [
+    "Pesquisar um tema desconhecido",
+    "Estruturada"
+  ],
+  "PES-02": [
+    "Comparar produtos ou serviços",
+    "Estruturada"
+  ],
+  "PES-03": [
+    "Realizar uma pesquisa de mercado",
+    "Colaborativa"
+  ],
+  "PES-04": [
+    "Analisar concorrentes de um produto",
+    "Colaborativa"
+  ],
+  "PES-05": [
+    "Interpretar dados de uma planilha",
+    "Estruturada"
+  ],
+  "PES-06": [
+    "Identificar tendências e padrões em dados",
+    "Estruturada"
+  ],
+  "PES-07": [
+    "Verificar afirmações e informações",
+    "Estruturada"
+  ],
+  "PES-08": [
+    "Comparar diferentes fontes de informação",
+    "Estruturada"
+  ],
+  "PES-09": [
+    "Analisar causas de um problema",
+    "Colaborativa"
+  ],
+  "PES-10": [
+    "Avaliar a viabilidade de uma ideia de negócio",
+    "Colaborativa"
+  ],
+  "PES-11": [
+    "Resumir os principais pontos de um relatório",
+    "Direta"
+  ],
+  "PES-12": [
+    "Construir uma matriz de decisão",
+    "Estruturada"
+  ],
+  "PES-13": [
+    "Avaliar resultados de uma pesquisa com usuários",
+    "Estruturada"
+  ],
+  "PES-14": [
+    "Planejar uma revisão bibliográfica",
+    "Colaborativa"
+  ],
+  "PES-15": [
+    "Organizar evidências para testar uma hipótese",
+    "Colaborativa"
+  ],
+  "CRI-01": [
+    "Realizar um brainstorming de ideias",
+    "Direta"
+  ],
+  "CRI-02": [
+    "Criar uma história ou narrativa",
+    "Estruturada"
+  ],
+  "CRI-03": [
+    "Idealizar novos produtos digitais",
+    "Colaborativa"
+  ],
+  "CRI-04": [
+    "Desenvolver uma identidade visual",
+    "Colaborativa"
+  ],
+  "CRI-05": [
+    "Criar nomes para uma marca ou produto",
+    "Direta"
+  ],
+  "CRI-06": [
+    "Explorar alternativas de design",
+    "Estruturada"
+  ],
+  "CRI-07": [
+    "Desenvolver conceitos para um jogo",
+    "Colaborativa"
+  ],
+  "CRI-08": [
+    "Criar personagens e universos fictícios",
+    "Estruturada"
+  ],
+  "CRI-09": [
+    "Explorar ideias para uma composição musical",
+    "Estruturada"
+  ],
+  "CRI-10": [
+    "Criar um briefing para geração de imagens",
+    "Estruturada"
+  ],
+  "CRI-11": [
+    "Transformar referências em uma proposta original",
+    "Estruturada"
+  ],
+  "CRI-12": [
+    "Explorar soluções inovadoras para um problema",
+    "Colaborativa"
+  ],
+  "CRI-13": [
+    "Simular uma sessão de design thinking",
+    "Colaborativa"
+  ],
+  "CRI-14": [
+    "Receber críticas construtivas sobre uma ideia",
+    "Direta"
+  ],
+  "CRI-15": [
+    "Desenvolver um projeto criativo multidisciplinar",
+    "Colaborativa"
+  ]
+}
