@@ -1,4 +1,4 @@
-const cacheName = 'context-builder-stepper-r2-v2';
+const cacheName = 'context-builder-hybrid-premium-v3';
 const files = ['./','index.html','style.css','src/app.js','src/model.js','src/engine.js','src/catalog.js','src/storage.js','src/workflow.js','src/review.js','src/variants.js','src/stepper.js',
   ...['TEC','EDU','GES','CON','PES','CRI'].map(id => 'docs/Context-Builder-v0.1.0/catalogo/'+id+'.json')];
 const urls = new Set(files.map(file => new URL(file,self.registration.scope).href));
@@ -11,6 +11,9 @@ self.addEventListener('activate',event => event.waitUntil((async () => {
   await self.clients.claim();
 })()));
 self.addEventListener('fetch',event => {
-  if (event.request.method !== 'GET' || !urls.has(event.request.url)) return;
-  event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(event.request)) ?? fetch(event.request)));
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  url.hash = '';
+  if (!urls.has(url.href)) return;
+  event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(url.href)) ?? fetch(event.request)));
 });

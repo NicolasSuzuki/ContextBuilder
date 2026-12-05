@@ -78,7 +78,59 @@ let dialogOpener;
 let currentPreview;
 let reviewRequest = 0;
 let localRecovery = [];
+let currentView = 'editor';
+let initialView = 'inicio';
 const status = text => { $('status').textContent = text; };
+const viewNames = {inicio:'Início',editor:'Editor',biblioteca:'Meus contextos',exemplos:'Exemplos'};
+const routeView = () => {
+  const route = location.hash.slice(2);
+  return location.hash.startsWith('#/') && Object.hasOwn(viewNames,route) ? route : undefined;
+};
+function showView(view,{focus = true,historyEntry = true} = {}) {
+  const wasDialog = $('dialog').open;
+  currentView = view;
+  if (historyEntry && routeView() !== view) history.pushState(null,'','#/'+view);
+  if (wasDialog) $('dialog').close();
+  $('landing').hidden = view !== 'inicio';
+  $('editor-screen').hidden = view !== 'editor';
+  $('collection-screen').hidden = view !== 'biblioteca' && view !== 'exemplos';
+  $('collection-content').replaceChildren();
+  if (view === 'biblioteca' || view === 'exemplos') {
+    $('collection-title').textContent = viewNames[view];
+  }
+  for (const link of document.querySelectorAll('header [data-view]')) {
+    if (link.dataset.view === view) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  const heading = view === 'inicio' ? $('landing-title') : view === 'editor' ?
+    (activeStep === reviewStep ? $('review-title') : $('heading-'+activeStep)) : $('collection-title');
+  if (view === 'editor') showActiveStep();
+  else document.querySelector('.skip').href = '#'+heading.id;
+  if (focus) requestAnimationFrame(() => { if (currentView === view) heading?.focus(); });
+  if (view === 'biblioteca') void draftsDialog();
+  if (view === 'exemplos') void openExamples(false);
+}
+for (const link of document.querySelectorAll('[data-view]')) {
+  link.addEventListener('click',event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.dataset.view !== currentView) showView(link.dataset.view);
+  });
+}
+window.addEventListener('hashchange',() => {
+  const next = routeView() ?? (location.hash ? null : initialView);
+  if (next && next !== currentView) showView(next,{historyEntry:false});
+});
+function applyTheme() {
+  document.documentElement.dataset.theme = prefs.theme;
+  $('app-theme').value = prefs.theme;
+}
+$('app-theme').addEventListener('change',async () => {
+  prefs = {...prefs,theme:$('app-theme').value};
+  applyTheme();
+  try { if (repository) await enqueue(() => repository.select(prefs)); }
+  catch { status('O tema foi aplicado nesta sessão. Falha ao salvar preferência.'); }
+});
 async function rememberStep(id,step) {
   try { await repository?.writeStep(id,step); } catch { /* Navigation remains usable. */ }
 }
@@ -194,7 +246,8 @@ function renderEditor(focusId) {
   $('title').value = draft.title;
   $('origin').textContent = draft.exampleId ? 'Cópia editável do exemplo '+draft.exampleId+
     (draft.exampleRevision ? ' · revisão provisória supervisionada.' : '.') :
-    'Monte e revise um contexto para usar na ferramenta de IA de sua escolha.';
+    '';
+  $('origin').hidden = !draft.exampleId;
   const set = (key,value) => edit(d => { d.modules[key] = value; });
   const setDetail = (key,value) => edit(d => {
     (d.details ??= {})[key] = value;
@@ -265,7 +318,7 @@ function renderEditor(focusId) {
     requestAnimationFrame(() => $(section)?.focus());
   }
   const forms = {
-    'CB-M01': () => [field('Finalidade',f['CB-M01'],value => set('CB-M01',value),{...area,placeholder:'O que você quer alcançar?'}),
+    'CB-M01': () => [field('Objetivo · Obrigatório',f['CB-M01'],value => set('CB-M01',value),{...area,placeholder:'Ex.: preparar um plano de testes'}),
       field('Categoria (opcional)',details.category,value => setDetail('category',value || undefined),
         {choices:[['','Sem categoria'],...Object.entries(categories)]}),
       button('Ver exemplos relacionados',() => openExamples(true))],
@@ -275,7 +328,7 @@ function renderEditor(focusId) {
       field('Complementos',context.complements,value => setContext('complements',value),area)),
       disclosure('Texto livre',Boolean(context.free),field('Contexto livre',context.free,value => setContext('free',value),area)),
       el('p','Inclua somente informações sensíveis que sejam necessárias para a tarefa.')],
-    'CB-M03': () => [field('Ação solicitada',f['CB-M03'],value => set('CB-M03',value),{...area,placeholder:'O que a IA deve fazer?'}),
+    'CB-M03': () => [field('Tarefa · Obrigatório',f['CB-M03'],value => set('CB-M03',value),{...area,placeholder:'Ex.: liste os riscos e proponha como verificá-los'}),
       field('Subtarefas (uma por linha)',details.subtasks?.join('\n'),value => setDetail('subtasks',value.split('\n')),area),
       button('Ver exemplos de tarefas',() => openExamples(true,draft.modules['CB-M03']))],
     'CB-M04': () => [addGroup('Referência',refs,(r,i) => {
@@ -366,7 +419,7 @@ function renderEditor(focusId) {
     const help = el('details',undefined,{className:'step-help'});
     help.append(el('summary','Ajuda e exemplo'),el('p',example));
     section.setAttribute('aria-labelledby',heading.id);
-    section.append(heading,el('p',question),help,...forms[id]());
+    section.append(heading,el('p',question),...forms[id](),help);
     return section;
   }));
   showActiveStep();
@@ -381,6 +434,7 @@ $('review-title').after(el('p',steps.at(-1).question));
 const stepPicker = el('details',undefined,{className:'step-picker',open:true});
 const pickerLabel = el('summary');
 const essentialCount = el('p',undefined,{id:'essential-count',role:'status'});
+const essentialDetails = el('ul',undefined,{className:'essential-details'});
 const stageList = el('ol',undefined,{className:'stage-list'});
 const stageButtons = new Map(steps.map((step,index) => {
   const action = button('',() => {
@@ -398,7 +452,7 @@ const stageButtons = new Map(steps.map((step,index) => {
 }));
 stepPicker.append(pickerLabel,stageList);
 $('modules').setAttribute('aria-label','Etapas do contexto');
-$('modules').replaceChildren(el('h2','Etapas'),essentialCount,stepPicker);
+$('modules').replaceChildren(el('h2','Etapas'),essentialCount,essentialDetails,stepPicker);
 const previousStep = button('Anterior',() => goToStep(steps[stepIndex()-1]?.id));
 const nextStep = button('Próximo',() => goToStep(steps[stepIndex()+1]?.id));
 const skipStep = button('Pular',() => {
@@ -408,7 +462,8 @@ const skipStep = button('Pular',() => {
 const backFromReview = button('Anterior',() => goToStep(steps.at(-2).id));
 const stepActions = el('nav',undefined,{className:'step-actions'});
 stepActions.setAttribute('aria-label','Navegação entre etapas');
-stepActions.append(previousStep,skipStep,nextStep);
+const jumpReview = button('Ir à revisão',() => goToStep(reviewStep));
+stepActions.append(previousStep,skipStep,nextStep,jumpReview);
 $('editor').append(stepActions);
 $('review').append(backFromReview);
 const pendingLinks = el('div',undefined,{className:'step-actions'});
@@ -470,6 +525,12 @@ function renderStepStatus(missing) {
   const count = 2-missing.length;
   const essentials = 'Essenciais: '+count+' de 2';
   if (essentialCount.textContent !== essentials) essentialCount.textContent = essentials;
+  for (const [index,step] of [steps[0],steps[2]].entries()) {
+    const item = essentialDetails.children[index] ?? essentialDetails.appendChild(el('li'));
+    const pending = missing.includes(step.panel);
+    item.textContent = step.label+(pending ? ' pendente' : index === 1 ? ' concluída' : ' concluído');
+    item.classList.toggle('is-pending',pending);
+  }
   pickerLabel.textContent = 'Etapa '+(stepIndex()+1)+' de 9 · '+steps[stepIndex()].label;
   for (const state of stepStates(draft,missing,[...skippedSteps])) {
     const {action,index} = stageButtons.get(state.id);
@@ -484,7 +545,10 @@ function renderStepStatus(missing) {
   }
   pendingLinks.replaceChildren(...missing.map(id => {
     const step = id === 'M01' ? steps[0] : steps[2];
-    return button('Preencher '+step.label,() => goToStep(step.id));
+    const item = el('div');
+    item.append(el('p',id === 'M01' ? 'Diga o que você quer alcançar.' : 'Diga o que a IA deve fazer.'),
+      button('Preencher '+step.label,() => goToStep(step.id)));
+    return item;
   }));
 }
 const previewField = $('preview');
@@ -522,8 +586,16 @@ const manualClipboardFallback = el('p','Baixe MD ou TXT para preservar o texto l
 const jsonButton = button('Exportar contexto em JSON',exclusive(async () => {
   writeContextBackup(availableDrafts(await saved()).get(draft.id));
 }));
-previewLabel.before(explanation,editSections,createCopyControls,choiceField,copyState,manualInfo,manualClipboardFallback);
-$('review').querySelector('.actions').append(jsonButton);
+const reviewActions = $('review').querySelector('.actions');
+const reviewTools = el('div',undefined,{className:'review-tools'});
+const reviewOutput = el('div',undefined,{className:'review-output'});
+const reviewBody = el('div',undefined,{className:'review-body'});
+reviewActions.before(reviewBody);
+reviewOutput.append(previewLabel,previewField);
+reviewTools.append(explanation,editSections,createCopyControls,$('notices'),$('suggestions'));
+reviewBody.append(reviewOutput,reviewTools);
+reviewBody.before(choiceField,copyState,manualInfo,manualClipboardFallback,reviewActions);
+reviewActions.append(jsonButton);
 previewField.addEventListener('input',() => {
   if (reviewSelection(draft) !== 'manual') return;
   edit(d => {
@@ -566,7 +638,9 @@ function renderReview() {
     copyState.hidden = false;
   });
   const pending = result.missing.map(id => id === 'M01' ? 'Objetivo' : 'Tarefa').join(' e ');
-  $('readiness').textContent = pending ? 'Preencha '+pending+' para copiar ou baixar Markdown/TXT.' : 'Versão selecionada pronta para copiar ou baixar.';
+  $('readiness').textContent = pending ? (result.missing.length === 2 ?
+    'Complete os campos abaixo para copiar ou baixar seu prompt.' :
+    'Preencha '+pending+' para copiar ou baixar seu prompt.') : 'Seu prompt está pronto para copiar ou baixar.';
   $('copy').textContent = manual ? 'Copiar texto da cópia livre' : 'Copiar Markdown';
   for (const id of ['copy','markdown','plain']) $(id).disabled = Boolean(result.missing.length);
   const notices = result.notices.filter(n => !dismissed.has(n.id+':'+n.target));
@@ -627,6 +701,7 @@ async function activate(next,persist = false,alreadyKept = false) {
   if (!repository) status('Armazenamento indisponível. Exporte um backup nesta sessão.');
   renderEditor();
   renderReview();
+  if (currentView !== 'editor') showView('editor',{focus:false});
   $('dialog').close();
   requestAnimationFrame(() => (activeStep === reviewStep ? $('review-title') : $('heading-'+activeStep))?.focus());
 }
@@ -636,10 +711,12 @@ function exclusive(action) {
     if (busy) return;
     busy = true;
     document.querySelector('main').inert = true;
+    document.querySelector('#collection-content .surface-error')?.remove();
     try { await action(...args); }
     catch (error) {
       status('A operação falhou. O rascunho aberto foi preservado.');
       if ($('dialog').open) $('dialog-body').prepend(el('p',error.message,{role:'alert'}));
+      else if (!$('collection-screen').hidden) $('collection-content').prepend(el('p',error.message,{role:'alert',className:'surface-error'}));
     } finally {
       document.querySelector('main').inert = false;
       busy = false;
@@ -648,6 +725,7 @@ function exclusive(action) {
 }
 const createNew = exclusive(() => activate(newV2Draft(),true));
 $('new').onclick = createNew;
+$('start-context').onclick = createNew;
 $('title').addEventListener('input',event => {
   const value = event.target.value;
   if (byteSize(value) <= 102400) edit(d => { d.title = value; });
@@ -692,9 +770,16 @@ let catalog;
 async function openExamples(related = false, keywords = draft.modules['CB-M01'] ?? '') {
   const pane = el('div');
   pane.append(el('p','Carregando exemplos…',{role:'status'}));
-  showDialog('Catálogo de exemplos',pane);
+  const inline = !related && currentView === 'exemplos';
+  if (inline) $('collection-content').replaceChildren(pane);
+  else showDialog('Catálogo de exemplos',pane);
   try { catalog ??= await loadCatalog(); }
-  catch { pane.replaceChildren(el('p','Catálogo indisponível. Feche e tente novamente.',{role:'alert'})); return; }
+  catch {
+    pane.replaceChildren(el('p','Catálogo indisponível.',{role:'alert'}),
+      ...(inline ? [button('Tentar novamente',() => openExamples(false))] : []));
+    return;
+  }
+  if (!pane.isConnected) return;
   let query = '', category = related ? draft.details?.category ?? '' : '', strategy = '';
   let showingSuggestions = related;
   const filters = el('div',undefined,{className:'filters'});
@@ -705,7 +790,8 @@ async function openExamples(related = false, keywords = draft.modules['CB-M01'] 
     amount.textContent = matches.length+' exemplos';
     results.replaceChildren(...matches.map(example => {
       const open = button(example.title,() => detail(example));
-      open.append(el('small',example.id+' · '+example.strategy));
+      open.append(el('small',categories[example.category]+' · '+example.strategy+' · '+example.id));
+      if (inline) open.append(el('small',example.scenario));
       const item = el('li'); item.append(open); return item;
     }));
     if (!matches.length) results.append(el('li',showingSuggestions ?
@@ -740,9 +826,8 @@ async function openExamples(related = false, keywords = draft.modules['CB-M01'] 
   });
   pane.replaceChildren(filters,reset,amount,results);
   filter();
-  if ($('dialog').open) filters.querySelector('input').focus();
+  if (!inline && $('dialog').open) filters.querySelector('input').focus();
 }
-$('examples').onclick = () => openExamples();
 async function saved() {
   let stored = [];
   if (repository) {
@@ -787,9 +872,15 @@ function writeContextBackup(current,suffix = '') {
 }
 async function draftsDialog() {
   const pane = el('div');
-  showDialog('Rascunhos locais',pane);
+  const inline = currentView === 'biblioteca';
+  if (inline) {
+    if ($('dialog').open) $('dialog').close();
+    $('collection-content').replaceChildren(pane);
+  } else showDialog('Rascunhos locais',pane);
   const stored = await saved();
-  const all = [...availableDrafts(stored).values()];
+  if (!pane.isConnected) return;
+  const all = [...availableDrafts(stored).values()].filter(item =>
+    !inline || item.id !== draft.id || dirty || expected !== undefined);
   const file = el('input',undefined,{type:'file',accept:'.json,application/json',id:'backup-input',disabled:!repository});
   file.addEventListener('change',exclusive(async () => {
     if (!file.files.length || !repository) return;
@@ -806,7 +897,7 @@ async function draftsDialog() {
       file.value = '';
     }
     prefs = imported.preferences;
-    document.documentElement.dataset.theme = prefs.theme;
+    applyTheme();
     const records = await saved();
     const next = records.find(item => item.id === prefs.activeDraftId);
     if (next) {
@@ -822,18 +913,23 @@ async function draftsDialog() {
   pane.append(el('p','Os rascunhos ficam neste navegador. Use backup para transferir ou recuperar dados.'),
     button('Novo contexto',createNew),button('Exportar backup',exclusive(async () => {
       writeBackup(await saved()); status('Download do backup solicitado.');
-    })),el('label','Importar backup',{htmlFor:'backup-input'}),file,
-    field('Tema',prefs.theme,async theme => {
-      prefs = {...prefs,theme};
-      document.documentElement.dataset.theme = theme;
-      try { if (repository) await enqueue(() => repository.select(prefs)); }
-      catch { status('O tema foi aplicado nesta sessão. Falha ao salvar preferência.'); }
-    },{choices:choices(['sistema','claro','escuro'])}));
+    })),el('label','Importar backup',{htmlFor:'backup-input'}),file);
   const list = el('ul',undefined,{className:'results'});
+  const empty = inline ? el('p', all.length ? 'Nenhum contexto corresponde à busca.' : 'Você ainda não tem contextos salvos.',
+    {role:'status',hidden:all.length > 0}) : undefined;
+  if (inline) pane.append(field('Buscar contextos','',query => {
+    const term = query.trim().toLocaleLowerCase('pt-BR');
+    for (const item of list.children) {
+      if (item.dataset.title !== undefined) item.hidden = !item.dataset.title.includes(term);
+    }
+    empty.hidden = [...list.children].some(item => !item.hidden);
+  }));
   for (const item of all.sort((a,b) => b.updatedAt.localeCompare(a.updatedAt))) {
     const li = el('li');
     li.dataset.draftId = item.id;
-    const open = button(item.title || 'Sem título',exclusive(() => item.id === draft.id ? $('dialog').close() :
+    li.dataset.title = (item.title || 'Sem título').toLocaleLowerCase('pt-BR');
+    const open = button(item.title || 'Sem título',exclusive(() => item.id === draft.id ?
+      (inline ? showView('editor') : $('dialog').close()) :
       activate(item,localRecovery.some(local => local.id === item.id))));
     open.append(el('small',new Date(item.updatedAt).toLocaleString('pt-BR')));
     const persisted = stored.find(savedDraft => savedDraft.id === item.id);
@@ -865,8 +961,8 @@ async function draftsDialog() {
     list.append(li);
   }
   pane.append(list);
+  if (empty) pane.append(empty);
 }
-$('drafts').onclick = draftsDialog;
 
 renderEditor();
 renderReview();
@@ -885,7 +981,7 @@ async function connectStorage() {
     status('Rascunho recuperado.');
   } else status(previous ? 'Rascunho incompatível. O original está em Rascunhos para exportação.' :
     'Editor pronto. Os rascunhos são salvos neste navegador.');
-  document.documentElement.dataset.theme = prefs.theme;
+  applyTheme();
   renderEditor();
   renderReview();
 }
@@ -912,6 +1008,9 @@ try {
 finally {
   document.body.inert = false;
 }
+applyTheme();
+initialView = expected !== undefined ? 'editor' : 'inicio';
+showView(routeView() ?? initialView,{focus:false,historyEntry:false});
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(() => {
     status('Editor disponível. O cache para recarga offline não pôde ser preparado.');

@@ -7,16 +7,47 @@
 <link rel="stylesheet" href="style.css"><script type="module" src="src/app.js"></script>
 </head>
 <body>
-<a class="skip" href="#editor">Ir para o editor</a>
-<header><div class="brand"><span class="mark" aria-hidden="true">{ }</span> Context Builder</div><nav aria-label="Área de trabalho"><button id="drafts">Rascunhos</button><button id="examples">Exemplos</button></nav></header>
+<a class="skip" href="#landing-title">Ir para o conteúdo principal</a>
+<header class="app-shell">
+  <a class="brand" href="#/inicio" data-view="inicio"><span class="mark" aria-hidden="true">{ }</span> Context Builder</a>
+  <nav aria-label="Navegação principal">
+    <a id="resume" href="#/editor" data-view="editor">Editor</a>
+    <a id="drafts" href="#/biblioteca" data-view="biblioteca">Meus contextos</a>
+    <a id="examples" href="#/exemplos" data-view="exemplos">Exemplos</a>
+  </nav>
+  <label class="theme-control" for="app-theme">Tema
+    <select id="app-theme"><option value="sistema">Sistema</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select>
+  </label>
+</header>
 <main>
-<div class="heading"><div><h1>Editor de contexto</h1><p id="origin">Monte e revise um contexto para usar na ferramenta de IA de sua escolha.</p></div><button id="new">Novo contexto</button></div>
 <p id="status" role="status" aria-live="polite">Abrindo armazenamento local…</p>
+<section id="landing" class="landing" aria-labelledby="landing-title" hidden>
+  <div class="hero">
+    <div class="hero-copy">
+      <h1 id="landing-title" tabindex="-1">Crie um prompt para usar com IA</h1>
+      <p>Um prompt é o pedido que você faz à IA. Comece com o que quer alcançar e o que a IA deve fazer.</p>
+      <div class="actions">
+        <button id="start-context" class="primary">Criar contexto</button>
+        <a class="button-link" href="#/exemplos" data-view="exemplos">Explorar exemplos</a>
+      </div>
+      <p class="landing-note">Seus contextos ficam neste navegador.</p>
+    </div>
+    <div class="prompt-example" aria-label="Exemplo de prompt">
+      <h2>Um exemplo</h2>
+      <dl>
+        <dt>Objetivo · Essencial</dt><dd>Preparar a revisão da próxima entrega.</dd>
+        <dt>Tarefa · Essencial</dt><dd>Liste os cenários de teste e os critérios de aceite.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<div id="editor-screen">
+<div class="heading"><div><h1>Crie um prompt para usar com IA</h1><p class="intro">Um prompt é o pedido que você faz à IA. Escreva seu objetivo e a tarefa. Depois, copie o prompt.</p></div><button id="new">Novo contexto</button></div>
 <div class="mobile-nav"><a href="#editor">Editar</a><a href="#review">Revisar</a></div>
 <div class="workspace">
 <nav id="modules" class="panel modules" aria-label="Módulos"><h2>Módulos</h2></nav>
 <section id="editor" class="panel editor" tabindex="-1">
-<label for="title">Título do rascunho</label><input id="title" placeholder="Sem título">
+<div class="draft-meta"><div><label for="title">Título do rascunho</label><input id="title" placeholder="Sem título"></div><p id="origin" hidden></p></div>
 <div id="fields"></div>
 </section>
 <aside id="review" class="panel review" tabindex="-1" aria-labelledby="review-title">
@@ -26,6 +57,11 @@
 <div id="notices"></div><div id="suggestions"></div>
 </aside>
 </div>
+</div>
+<section id="collection-screen" class="collection-screen" aria-labelledby="collection-title" hidden>
+  <h1 id="collection-title" tabindex="-1"></h1>
+  <div id="collection-content"></div>
+</section>
 </main>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close">Fechar</button></div><div id="dialog-body"></div></dialog>
 </body></html>
