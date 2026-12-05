@@ -1,0 +1,542 @@
+{
+  "TEC-01": {
+    "kind": "D",
+    "input": "Passos, esperado e log anonimizado",
+    "limit": "Aguardar aprovação para editar",
+    "zipWarning": false
+  },
+  "TEC-02": {
+    "kind": "D",
+    "input": "Trecho de código",
+    "limit": "Usar código autorizado",
+    "zipWarning": true
+  },
+  "TEC-03": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Produzir proposta; solicitar autorização antes de alterar sistemas ou código",
+    "zipWarning": false
+  },
+  "TEC-04": {
+    "kind": "D",
+    "input": "Diff e objetivo da revisão",
+    "limit": "Usar PR autorizado",
+    "zipWarning": true
+  },
+  "TEC-05": {
+    "kind": "D",
+    "input": "Código e comportamento esperado",
+    "limit": "Preservar comportamento e pedir aprovação para editar",
+    "zipWarning": false
+  },
+  "TEC-06": {
+    "kind": "A",
+    "input": "Contrato do serviço e casos esperados",
+    "limit": "Não alterar o serviço sem autorização",
+    "zipWarning": false
+  },
+  "TEC-07": {
+    "kind": "D",
+    "input": "Recursos e fluxos reais",
+    "limit": "Usar documentação autorizada",
+    "zipWarning": false
+  },
+  "TEC-08": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Produzir proposta; solicitar autorização antes de alterar sistemas ou código",
+    "zipWarning": false
+  },
+  "TEC-09": {
+    "kind": "D",
+    "input": "Telas ou descrição autorizada e referência opcional",
+    "limit": "Preservar identidade e restrição autoral ao desativar Spotify",
+    "zipWarning": false
+  },
+  "TEC-10": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Produzir proposta; solicitar autorização antes de alterar sistemas ou código",
+    "zipWarning": false
+  },
+  "TEC-11": {
+    "kind": "D",
+    "input": "Reprodução, ambiente e métricas",
+    "limit": "Medir com autorização e não inventar benchmarks",
+    "zipWarning": false
+  },
+  "TEC-12": {
+    "kind": "D",
+    "input": "Descrição do sistema e escopo autorizado",
+    "limit": "Limitar a revisão defensiva ao escopo autorizado",
+    "zipWarning": false
+  },
+  "TEC-13": {
+    "kind": "A",
+    "input": "Critérios e versões para decisão concreta",
+    "limit": "Distinguir comparação conceitual de dados atuais",
+    "zipWarning": false
+  },
+  "TEC-14": {
+    "kind": "D",
+    "input": "Documentação ou arquivos autorizados",
+    "limit": "Respeitar acesso ao repositório",
+    "zipWarning": true
+  },
+  "TEC-15": {
+    "kind": "D",
+    "input": "Escopo, tarefas, dependências e suporte",
+    "limit": "Delegação só com autorização explícita, suporte confirmado e escopo. Aprovação prévia para arquitetura, dependências e regras de negócio",
+    "zipWarning": false
+  },
+  "EDU-01": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-02": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-03": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-04": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-05": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-06": {
+    "kind": "D",
+    "input": "Texto de estudo",
+    "limit": "Usar material compartilhável",
+    "zipWarning": true
+  },
+  "EDU-07": {
+    "kind": "D",
+    "input": "Enunciado e resposta",
+    "limit": "Preservar privacidade do aluno",
+    "zipWarning": true
+  },
+  "EDU-08": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-09": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-10": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-11": {
+    "kind": "A",
+    "input": "Respostas do aluno para diagnóstico",
+    "limit": "Começar com exercício diagnóstico se faltarem respostas",
+    "zipWarning": false
+  },
+  "EDU-12": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-13": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-14": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "EDU-15": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar conteúdo compartilhável e preservar dados do aluno",
+    "zipWarning": false
+  },
+  "GES-01": {
+    "kind": "A",
+    "input": "Destino, datas e orçamento para roteiro concreto",
+    "limit": "Planejar sem reservar",
+    "zipWarning": false
+  },
+  "GES-02": {
+    "kind": "D",
+    "input": "Lista de tarefas, prazos e impacto",
+    "limit": "Propor prioridades sem reatribuir tarefas",
+    "zipWarning": false
+  },
+  "GES-03": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Propor sem assumir compromissos nem executar mudanças",
+    "zipWarning": false
+  },
+  "GES-04": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Propor sem assumir compromissos nem executar mudanças",
+    "zipWarning": false
+  },
+  "GES-05": {
+    "kind": "D",
+    "input": "Anotações da reunião",
+    "limit": "Anonimizar informações reservadas",
+    "zipWarning": true
+  },
+  "GES-06": {
+    "kind": "D",
+    "input": "Período, entregas, status e bloqueios",
+    "limit": "Separar fatos de estimativas",
+    "zipWarning": false
+  },
+  "GES-07": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Propor sem assumir compromissos nem executar mudanças",
+    "zipWarning": false
+  },
+  "GES-08": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Propor sem assumir compromissos nem executar mudanças",
+    "zipWarning": false
+  },
+  "GES-09": {
+    "kind": "D",
+    "input": "Etapas, responsáveis e exceções reais",
+    "limit": "Usar processo autorizado",
+    "zipWarning": false
+  },
+  "GES-10": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Propor sem assumir compromissos nem executar mudanças",
+    "zipWarning": false
+  },
+  "GES-11": {
+    "kind": "A",
+    "input": "Escopo, prazo e capacidade para cronograma concreto",
+    "limit": "Não assumir compromisso de entrega",
+    "zipWarning": false
+  },
+  "GES-12": {
+    "kind": "D",
+    "input": "Resultados e métricas do piloto",
+    "limit": "Não inventar indicadores",
+    "zipWarning": false
+  },
+  "GES-13": {
+    "kind": "A",
+    "input": "Compromissos e restrições para agenda concreta",
+    "limit": "Não acessar calendário sem permissão",
+    "zipWarning": false
+  },
+  "GES-14": {
+    "kind": "D",
+    "input": "Período e fatos observados",
+    "limit": "Anonimizar relatos e separar observações de opiniões",
+    "zipWarning": false
+  },
+  "GES-15": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Propor sem assumir compromissos nem executar mudanças",
+    "zipWarning": false
+  },
+  "CON-01": {
+    "kind": "A",
+    "input": "Nome, público e fatos do lançamento para versão final",
+    "limit": "Redigir sem publicar",
+    "zipWarning": false
+  },
+  "CON-02": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Redigir sem publicar ou enviar; usar materiais autorizados",
+    "zipWarning": false
+  },
+  "CON-03": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Redigir sem publicar ou enviar; usar materiais autorizados",
+    "zipWarning": false
+  },
+  "CON-04": {
+    "kind": "A",
+    "input": "Objetivo e fatos para mensagem personalizada",
+    "limit": "Redigir sem enviar",
+    "zipWarning": false
+  },
+  "CON-05": {
+    "kind": "A",
+    "input": "Características confirmadas para anúncio final",
+    "limit": "Não inventar propriedades",
+    "zipWarning": false
+  },
+  "CON-06": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Redigir sem publicar ou enviar; usar materiais autorizados",
+    "zipWarning": false
+  },
+  "CON-07": {
+    "kind": "D",
+    "input": "Texto original",
+    "limit": "Usar texto autorizado",
+    "zipWarning": true
+  },
+  "CON-08": {
+    "kind": "D",
+    "input": "Conteúdo original e destino",
+    "limit": "Confirmar direito de adaptar",
+    "zipWarning": true
+  },
+  "CON-09": {
+    "kind": "A",
+    "input": "Proposta e recursos confirmados para versão final",
+    "limit": "Não inventar benefícios ou provas",
+    "zipWarning": false
+  },
+  "CON-10": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Redigir sem publicar ou enviar; usar materiais autorizados",
+    "zipWarning": false
+  },
+  "CON-11": {
+    "kind": "D",
+    "input": "Novidades verificadas",
+    "limit": "Redigir sem enviar e não inventar fatos",
+    "zipWarning": false
+  },
+  "CON-12": {
+    "kind": "A",
+    "input": "Contexto, processo e resultados para estudo real",
+    "limit": "Usar fatos autorizados e identificados",
+    "zipWarning": false
+  },
+  "CON-13": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Redigir sem publicar ou enviar; usar materiais autorizados",
+    "zipWarning": false
+  },
+  "CON-14": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Redigir sem publicar ou enviar; usar materiais autorizados",
+    "zipWarning": false
+  },
+  "CON-15": {
+    "kind": "D",
+    "input": "Experiências e realizações concretas",
+    "limit": "Não inventar credenciais",
+    "zipWarning": false
+  },
+  "PES-01": {
+    "kind": "A",
+    "input": "Fontes verificáveis para pesquisa factual",
+    "limit": "Informar fontes e limites",
+    "zipWarning": false
+  },
+  "PES-02": {
+    "kind": "A",
+    "input": "Orçamento, mercado e dados recentes para recomendação",
+    "limit": "Checar preços e disponibilidade antes de recomendar",
+    "zipWarning": false
+  },
+  "PES-03": {
+    "kind": "A",
+    "input": "Recorte geográfico, período e fontes para levantamento",
+    "limit": "Distinguir plano de pesquisa de achados",
+    "zipWarning": false
+  },
+  "PES-04": {
+    "kind": "A",
+    "input": "Mercado e fontes para análise concreta",
+    "limit": "Usar dados públicos verificáveis",
+    "zipWarning": false
+  },
+  "PES-05": {
+    "kind": "D",
+    "input": "Tabela de vendas com período e unidades",
+    "limit": "Usar dados autorizados e anonimizados",
+    "zipWarning": true
+  },
+  "PES-06": {
+    "kind": "D",
+    "input": "Série histórica com unidade e periodicidade",
+    "limit": "Não inventar observações",
+    "zipWarning": true
+  },
+  "PES-07": {
+    "kind": "D",
+    "input": "Afirmação exata e fontes verificáveis",
+    "limit": "Separar evidência de hipótese",
+    "zipWarning": true
+  },
+  "PES-08": {
+    "kind": "D",
+    "input": "Fontes ou trechos identificados",
+    "limit": "Identificar autoria e limites",
+    "zipWarning": true
+  },
+  "PES-09": {
+    "kind": "D",
+    "input": "Cronologia, marcos e evidências",
+    "limit": "Distinguir hipóteses de causas confirmadas",
+    "zipWarning": false
+  },
+  "PES-10": {
+    "kind": "A",
+    "input": "Custos, público e restrições para parecer concreto",
+    "limit": "Declarar premissas",
+    "zipWarning": false
+  },
+  "PES-11": {
+    "kind": "D",
+    "input": "Texto do relatório",
+    "limit": "Usar relatório autorizado",
+    "zipWarning": true
+  },
+  "PES-12": {
+    "kind": "A",
+    "input": "Alternativas, critérios e pesos para decisão real",
+    "limit": "Separar pesos ilustrativos dos aprovados",
+    "zipWarning": false
+  },
+  "PES-13": {
+    "kind": "D",
+    "input": "Relatos anonimizados",
+    "limit": "Usar apenas relatos autorizados",
+    "zipWarning": true
+  },
+  "PES-14": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Separar premissas de evidências verificadas",
+    "zipWarning": false
+  },
+  "PES-15": {
+    "kind": "A",
+    "input": "Métrica e desenho do teste; dados para concluir",
+    "limit": "Propor teste sem executá-lo; usar dados autorizados",
+    "zipWarning": false
+  },
+  "CRI-01": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-02": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-03": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-04": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-05": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-06": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-07": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-08": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-09": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-10": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-11": {
+    "kind": "D",
+    "input": "Referências visuais",
+    "limit": "Usar referências autorizadas e respeitar autoria",
+    "zipWarning": true
+  },
+  "CRI-12": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  },
+  "CRI-13": {
+    "kind": "A",
+    "input": "Contexto e observações para sessão real",
+    "limit": "Usar registros autorizados",
+    "zipWarning": false
+  },
+  "CRI-14": {
+    "kind": "D",
+    "input": "Descrição, público e proposta para avaliar a ideia",
+    "limit": "Preservar material reservado",
+    "zipWarning": false
+  },
+  "CRI-15": {
+    "kind": "S",
+    "input": "Nenhum para uma primeira proposta ilustrativa",
+    "limit": "Usar material autorizado e respeitar autoria",
+    "zipWarning": false
+  }
+}
