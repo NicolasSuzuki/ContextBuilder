@@ -3,6 +3,7 @@ const pageSize = 5;
 const ordinal = (a, b) => a < b ? -1 : Number(a > b);
 const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const hasEnoughOptions = items => new Set(items.map(item => normalize(item.text)).filter(Boolean)).size >= pageSize;
 
 export function validateLayer(layer, originals) {
   const invalid = () => { throw new Error('Catálogo complementar inválido.'); };
@@ -26,6 +27,11 @@ export function validateLayer(layer, originals) {
     if (id !== item.id || !stages.includes(item.stage) || typeof item.text !== 'string' ||
         typeof item.group !== 'string' || !Array.isArray(item.tags) ||
         !item.tags.every(tag => typeof tag === 'string') || (!item.shared && !ids.has(item.intent))) invalid();
+  }
+  const suggestions = Object.values(layer.suggestions);
+  for (const stage of stages) {
+    if (!hasEnoughOptions(suggestions.filter(item => item.shared && item.stage === stage)) ||
+        layer.intents.some(intent => !hasEnoughOptions(intent.suggestions[stage].map(id => layer.suggestions[id])))) invalid();
   }
   for (const rule of layer.conflicts) {
     if (!Array.isArray(rule.ids) || new Set(rule.ids).size < 2 || typeof rule.message !== 'string' ||
@@ -71,7 +77,7 @@ export function recommend(layer, intentId, stage, selected = []) {
   const seen = new Set(), groups = new Set(), first = [], rest = [];
   for (const {item} of ranked) {
     const text = normalize(item.text);
-    if (seen.has(text)) continue;
+    if (!text || seen.has(text)) continue;
     seen.add(text);
     if (first.length < pageSize && !groups.has(item.group)) {
       groups.add(item.group);

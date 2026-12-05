@@ -52,6 +52,26 @@ test('uses earlier snapshot tags, fills diversity slots and deduplicates editori
   assert.deepEqual(tags, ['budget','budget']);
 });
 
+test('rejects editorial sets with fewer than five distinct options', () => {
+  for (const mutation of ['empty', 'duplicateText', 'shared']) {
+    const incomplete = structuredClone(layer);
+    const intent = incomplete.intents.find(item => item.id === 'EDU-05');
+    if (mutation === 'empty') intent.suggestions.result = [];
+    if (mutation === 'duplicateText') {
+      for (const id of intent.suggestions.result) incomplete.suggestions[id].text = 'Uma opção repetida';
+    }
+    if (mutation === 'shared') {
+      for (const item of Object.values(incomplete.suggestions)) {
+        if (item.shared && item.stage === 'result') item.text = 'Uma opção compartilhada';
+      }
+    }
+    const prepared = prepareAdaptiveCatalog(originals, incomplete);
+    assert.equal(prepared.originals, originals, mutation);
+    assert.equal(prepared.layer, null, mutation);
+    assert.deepEqual(recommend(prepared.layer, 'EDU-05', 'result'), []);
+  }
+});
+
 test('preserves literal edited snapshots independently of catalog and warnings', () => {
   const rule = layer.conflicts[0];
   const snapshots = rule.ids.map((id, key) => createSnapshot(layer.suggestions[id], {
