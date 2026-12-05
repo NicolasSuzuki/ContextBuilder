@@ -148,10 +148,12 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
 .hero h1{font-size:clamp(2rem,4.8vw,3.8rem);line-height:1.08;margin-bottom:16px;max-width:16ch}
 .hero-copy>p{font-size:1.125rem;max-width:52ch;margin-bottom:24px}
 .hero-copy>.landing-note{font-size:.875rem;margin-top:16px}
-.prompt-example{border:1px solid var(--line);border-radius:24px;background:var(--selected);padding:24px;color:var(--selected-text)}
-.prompt-example dl{margin:0}
-.prompt-example dt{font-weight:750;margin-top:16px;font-size:.875rem}
-.prompt-example dd{margin:4px 0 0;color:var(--text)}
+.landing-guide{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--selected);padding:clamp(16px,4vw,28px);color:var(--selected-text)}
+.landing-guide ol{margin:0;padding-inline-start:1.35rem}
+.landing-guide li+li{margin-block-start:8px}
+.landing-actions{gap:10px 12px}
+.landing-actions :is(a,button){min-height:44px;max-width:100%;white-space:normal;text-align:center}
+.landing-examples{display:inline-flex;align-items:center}
 .button-link{padding:7px 11px;border:1px solid var(--field-border);border-radius:8px;display:inline-flex;align-items:center;min-height:40px;text-decoration:none}
 .collection-screen{padding:24px 0}
 .collection-screen h1{margin-bottom:20px}
@@ -175,6 +177,12 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
   .stepper .step-live{padding-inline:0}
 }
 @media(prefers-reduced-motion:reduce){.stepper,.stepper *{scroll-behavior:auto}}
+@media(max-width:520px){
+  .landing-actions{align-items:stretch;flex-direction:column}
+  .landing-actions a{justify-content:center}
+  .app-shell nav a{min-height:44px}
+  .app-shell .theme-control select{min-height:44px}
+}
 .quick-screen{max-width:740px;margin:16px auto;padding:clamp(12px,4vw,28px)}
 .quick-screen nav,.quick-screen #quick-content>div:not(.actions){display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
 .quick-screen button{max-width:100%;white-space:normal;overflow-wrap:anywhere}

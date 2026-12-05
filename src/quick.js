@@ -300,7 +300,8 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
         panel.append(askLabel);
       } else panel.append(el('p', 'Preencha o pedido inicial para copiar o prompt.'));
       for (const warning of explicitConflicts(layer, state.selected)) panel.append(el('p', warning.message));
-      panel.append(copyVersion, staleWarning, copy, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback,
+      const pasteHint = el('p','Depois de copiar, cole o prompt manualmente no ChatGPT, Gemini, Claude, Codex ou na ferramenta que você usa.');
+      panel.append(copyVersion, staleWarning, copy, pasteHint, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback,
         projectionError, txt, md, action('Exportar contexto em JSON', backup));
       refresh();
     }
