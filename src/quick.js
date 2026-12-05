@@ -1,6 +1,7 @@
 import {createSnapshot, explicitConflicts, matchIntent, page, prepareAdaptiveCatalog, recommend} from './adaptive.js';
 import {loadCatalog} from './catalog.js';
-import {evaluate} from './engine.js';
+import {currentRulesVersion, evaluate} from './engine.js';
+import {manualCopyIsStale, outputFor, reviewSelection} from './review.js';
 import {quickBase, quickExperience} from './quickstate.js';
 
 const catalogUrl = new URL('../docs/Context-Builder-v0.1.0/catalogo/adaptive.json', import.meta.url);
@@ -49,6 +50,18 @@ export function projectQuick(draft, state) {
     projected.workflow.preferences = [...(projected.workflow.preferences ?? []), ...limits.split('\n')];
   }
   return projected;
+}
+
+export function quickReview(draft, state) {
+  const projected = projectQuick(draft, state);
+  const generated = evaluate(projected);
+  return {
+    ...generated,
+    text:outputFor(projected, generated, 'text'),
+    markdown:outputFor(projected, generated, 'markdown'),
+    selection:reviewSelection(projected),
+    stale:manualCopyIsStale(projected, currentRulesVersion)
+  };
 }
 
 export function mountQuick(root, draft, {el, button, download, save, backup}) {
@@ -217,12 +230,20 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
       const taskStatus = el('p', undefined, {id:'quick-task-status', role:'status'});
       const notices = el('ul');
       const projectionError = el('p', undefined, {role:'status'});
+      const copyVersion = el('p');
+      const staleWarning = el('p', undefined, {role:'status'});
       let result;
       const copy = action('Copiar prompt', async () => {
+        const reviewed = result;
         try {
-          await navigator.clipboard.writeText(result.text);
+          await navigator.clipboard.writeText(reviewed.text);
           feedback.textContent = 'Prompt copiado.';
         } catch {
+          if (reviewed.selection === 'manual') {
+            feedback.textContent = 'A cópia automática falhou. Baixe TXT ou Markdown para preservar o texto literal.';
+            txt.focus();
+            return;
+          }
           output.focus();
           output.select();
           feedback.textContent = 'Use o atalho de copiar para copiar o texto selecionado.';
@@ -233,12 +254,25 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
       const refresh = () => {
         const ready = Boolean(state.request.trim());
         result = null;
+        copyVersion.textContent = '';
+        staleWarning.textContent = '';
         projectionError.textContent = '';
         if (ready && !diverged) {
-          try { result = evaluate(projectQuick(draft(), state)); }
+          try { result = quickReview(draft(), state); }
           catch { projectionError.textContent = 'O pedido excede os limites da prévia. Reduza o texto ou exporte o contexto em JSON.'; }
         }
         output.value = result?.text ?? '';
+        if (result?.selection === 'manual') {
+          copyVersion.textContent = 'Cópia livre selecionada. TXT e Markdown preservam o texto digitado.';
+        }
+        if (result) {
+          const reviewed = result;
+          void reviewed.stale.then(stale => {
+            if (stale && reviewed === result) staleWarning.textContent = 'A base do prompt mudou. A cópia livre foi preservada.';
+          }).catch(() => {
+            if (reviewed === result) staleWarning.textContent = 'Não foi possível conferir a base da cópia livre.';
+          });
+        }
         copy.disabled = txt.disabled = md.disabled = !result || Boolean(result.missing.length);
         taskStatus.textContent = result?.missing.includes('M03') ? 'Preencha a tarefa ou gere uma sugestão para copiar o prompt.' : '';
         root.querySelector('#quick-task')?.setAttribute('aria-invalid', String(Boolean(taskStatus.textContent)));
@@ -265,7 +299,7 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
         panel.append(askLabel);
       } else panel.append(el('p', 'Preencha o pedido inicial para copiar o prompt.'));
       for (const warning of explicitConflicts(layer, state.selected)) panel.append(el('p', warning.message));
-      panel.append(copy, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback,
+      panel.append(copyVersion, staleWarning, copy, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback,
         projectionError, txt, md, action('Exportar contexto em JSON', backup));
       refresh();
     }

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {evaluate} from '../src/engine.js';
+import {currentRulesVersion, evaluate} from '../src/engine.js';
 import {newV2Draft, prepareBackupImport} from '../src/model.js';
-import {projectQuick, quickIntentOptions, quickTask} from '../src/quick.js';
+import {projectQuick, quickIntentOptions, quickReview, quickTask} from '../src/quick.js';
+import {createManualCopy, manualCopyIsStale} from '../src/review.js';
 import {quickBase, quickExperience} from '../src/quickstate.js';
 import {exportV2Backup} from '../src/storage.js';
 
@@ -68,4 +69,26 @@ test('restores an orphaned snapshot by Draft and rejects invalid extension versi
   const invalid = JSON.parse(backup);
   invalid.drafts[0].quickExperience.version = 2;
   assert.throws(() => prepareBackupImport(JSON.stringify(invalid)));
+});
+
+test('preserves selected manual bytes and checks staleness against quick composition', async () => {
+  const draft = newV2Draft();
+  draft.modules['CB-M01'] = 'Objetivo detalhado';
+  draft.modules['CB-M03'] = 'Liste etapas.';
+  const literal = '# Manual\r\n\r\nTexto com espaços  \r\n';
+  draft.modules['CB-M09'] = await createManualCopy(draft, {markdown:literal}, 'markdown', currentRulesVersion);
+  draft.reviewSelection = 'manual';
+  const original = quickExperience(draft);
+  assert.equal(await quickReview(draft, original).stale, false);
+  for (const state of [{...original,request:'Outro pedido'}, {...original,free:{context:'Escolha alterada'}}]) {
+    assert.equal(await manualCopyIsStale(draft,currentRulesVersion),false);
+    const result = quickReview(draft,state);
+    assert.equal(await result.stale,true);
+    assert.equal(result.selection,'manual');
+    assert.equal(result.text,literal);
+    assert.equal(result.markdown,literal);
+    assert.deepEqual(result.missing,[]);
+    assert.notEqual(quickReview({...draft,reviewSelection:'generated'},state).text,literal);
+  }
+  assert.deepEqual(quickReview(draft,{...original,task:''}).missing,['M03']);
 });
