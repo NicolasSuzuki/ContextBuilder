@@ -49,7 +49,7 @@
   },
   "TEC-09": {
     "kind": "D",
-    "input": "Telas ou descrição autorizada e referência opcional",
+    "input": "Telas ou descrição autorizada",
     "limit": "Preservar identidade e restrição autoral ao desativar Spotify",
     "zipWarning": false
   },

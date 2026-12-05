@@ -42,6 +42,13 @@ test('uses the TEC-09 historical constraints and TEC-15 supervised revision', ()
   const withoutReference = prepareExampleOutput(find('TEC-09'),editorial,{includeOptionalReferences:false});
   const tec15 = prepareExampleOutput(find('TEC-15'),editorial);
   const restriction = find('TEC-09').fields.M06[0];
+  for (const result of [tec09, withoutReference]) {
+    assert.equal(result.requirements.notice,'Antes da execução, forneça: Telas ou descrição autorizada.');
+    for (const format of ['text','markdown']) {
+      assert.match(result[format],/^Insumos: Telas ou descrição autorizada\.$/m);
+      assert.doesNotMatch(result[format],/^Insumos:.*referência opcional/im);
+    }
+  }
   for (const format of ['text','markdown']) {
     assert.match(tec09[format],/Spotify/i);
     assert.ok(tec09[format].includes(restriction));
