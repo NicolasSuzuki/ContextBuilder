@@ -5,7 +5,7 @@ const types = { html:'text/html', css:'text/css', js:'text/javascript', json:'ap
 createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   const file = path === '/' ? '/index.html' : path;
-  if (!/^\/(?:index\.html|style\.css|sw\.js|src\/[a-z]+\.js|docs\/Context-Builder-v0\.1\.0\/catalogo\/[A-Z]{3}\.json)$/.test(file)) {
+  if (!/^\/(?:index\.html|style\.css|sw\.js|src\/[a-z]+\.js|docs\/Context-Builder-v0\.1\.0\/catalogo\/(?:[A-Z]{3}|adaptive)\.json)$/.test(file)) {
     res.writeHead(404).end(); return;
   }
   try {

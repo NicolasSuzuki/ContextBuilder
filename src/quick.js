@@ -1,0 +1,253 @@
+import {createSnapshot, explicitConflicts, matchIntent, page, prepareAdaptiveCatalog, recommend} from './adaptive.js';
+import {loadCatalog} from './catalog.js';
+import {evaluate} from './engine.js';
+
+const catalogUrl = new URL('../docs/Context-Builder-v0.1.0/catalogo/adaptive.json', import.meta.url);
+const steps = [
+  ['Pedido', 'Diga o que você quer fazer.', 'Inclua o assunto e os detalhes que já conhece.'],
+  ['Situação', 'Dê contexto para orientar a resposta.', 'Conte para quem é o pedido ou o que já aconteceu.'],
+  ['Resultado', 'Indique o que espera receber.', 'Descreva o formato, o nível de detalhe ou como avaliar a resposta.'],
+  ['Cuidados', 'Indique preferências para orientar a resposta.', 'Informe o tom desejado ou o que prefere evitar.'],
+  ['Revisão', 'Confira o pedido antes de copiar.', 'Ajuste a tarefa se quiser mudar o que a IA deve fazer.']
+];
+const stages = ['context', 'result', 'limits'];
+const join = (...values) => values.filter(value => value?.trim()).join('\n');
+const append = (base, addition) => addition ? join(base, addition) : base;
+const entryText = item => item.complement
+  ? join(item.text, item.complementLabel ? item.complementLabel + ' ' + item.complement : item.complement)
+  : item.text;
+
+export function quickTask(draft, state) {
+  const request = state.request.trim();
+  return state.task?.trim() || draft.modules['CB-M03']?.trim() ||
+    (/^(monte|crie|liste|escreva|explique|planeje|compare|revise|resuma|analise|prepare|descreva)\b/iu.test(request)
+      ? request : 'Ajude-me com este pedido: ' + request);
+}
+
+export function projectQuick(draft, state) {
+  const projected = structuredClone(draft);
+  const modules = projected.modules;
+  const textFor = stage => join(...state.selected.filter(item => item.stage === stage).map(entryText), state.free[stage]);
+  modules['CB-M01'] = state.request.trim();
+  modules['CB-M03'] = state.request.trim() ? quickTask(draft, state) : '';
+  modules['CB-M02'] = append(modules['CB-M02'], textFor('context'));
+  const result = textFor('result');
+  if (result) {
+    const previous = modules['CB-M08'] ?? {};
+    modules['CB-M08'] = {...previous, result:append(previous.result, result)};
+  }
+  const limits = join(textFor('limits'), state.ask ? 'Se faltarem informações essenciais, faça perguntas antes de prosseguir.' : '');
+  if (limits) {
+    projected.workflow ??= {};
+    projected.workflow.preferences = [...(projected.workflow.preferences ?? []), ...limits.split('\n')];
+  }
+  return projected;
+}
+
+export function mountQuick(root, draft, {el, button, download}) {
+  const sessions = new Map();
+  let current;
+  let layer = null;
+  let catalogRequest;
+  let catalogUnavailable = false;
+  let nextKey = 0;
+  const heading = root.querySelector('h1');
+  const panel = root.querySelector('#quick-content');
+  const nav = root.querySelector('#quick-steps');
+  const field = (parent, id, label, value, change, rows = 3) => {
+    const input = el('textarea', undefined, {id, rows});
+    input.value = value;
+    input.addEventListener('input', () => change(input.value));
+    parent.append(el('label', label, {htmlFor:id}), input);
+    return input;
+  };
+  const move = step => {
+    current.step = step;
+    current.pages = 1;
+    render();
+    heading.focus();
+  };
+  const action = (label, run, primary = false) => {
+    const control = button(label, run);
+    if (primary) control.classList.add('primary');
+    return control;
+  };
+  function render() {
+    const state = current;
+    const [title, purpose, hint] = steps[state.step];
+    heading.textContent = title;
+    nav.replaceChildren(...steps.map(([name], index) => {
+      const control = action(name, () => move(index));
+      if (index === state.step) control.setAttribute('aria-current', 'step');
+      return control;
+    }));
+    panel.replaceChildren();
+    for (const [label, content] of [['Pra que serve?', purpose], ['O que colocar?', hint]]) {
+      const detail = el('details');
+      detail.append(el('summary', label), el('p', content));
+      panel.append(detail);
+    }
+    if (catalogUnavailable && state.step < 4) panel.append(el('p', 'Sugestões indisponíveis. Você pode continuar escrevendo.', {role:'status'}));
+    const controls = el('div', undefined, {className:'actions'});
+    if (state.step > 0) controls.append(action('Voltar', () => move(state.step - 1)));
+    const review = action('Ir para revisão', () => move(4));
+    review.disabled = !state.request.trim();
+    const next = action('Próximo', () => move(state.step + 1), true);
+    next.disabled = !state.request.trim();
+    if (state.step === 0) {
+      const matches = el('div');
+      const showMatches = () => {
+        const candidates = matchIntent(layer, state.request);
+        const ideas = candidates.length ? candidates : (layer?.intents ?? []).slice(0, 5);
+        const choices = [...ideas];
+        const selected = layer?.intents.find(item => item.id === state.intent);
+        if (selected && !choices.some(item => item.id === selected.id)) choices.unshift(selected);
+        matches.replaceChildren(...choices.map(item => {
+          const control = action(item.title, () => {
+            state.intent = state.intent === item.id ? null : item.id;
+            if (!state.request.trim() && state.intent) {
+              state.request = item.sampleSubject;
+              input.value = state.request;
+              next.disabled = review.disabled = !state.request.trim();
+            }
+            showMatches();
+            [...matches.querySelectorAll('button')].find(button => button.dataset.intent === item.id)?.focus();
+          });
+          control.dataset.intent = item.id;
+          control.setAttribute('aria-pressed', String(state.intent === item.id));
+          return control;
+        }));
+      };
+      const input = field(panel, 'quick-request', 'O que você quer pedir à IA? (obrigatório)', state.request, value => {
+        state.request = value;
+        next.disabled = review.disabled = !value.trim();
+        showMatches();
+      });
+      input.setAttribute('aria-required', 'true');
+      panel.append(el('p', 'Ideias opcionais. Ao escolher com o campo vazio, você recebe um exemplo editável.'), matches);
+      showMatches();
+    } else if (state.step < 4) {
+      const stage = stages[state.step - 1];
+      const all = recommend(layer, state.intent, stage, state.selected);
+      const choices = el('div');
+      const selected = el('div');
+      const showSelected = () => {
+        selected.replaceChildren();
+        for (const item of state.selected.filter(item => item.stage === stage)) {
+          const group = el('fieldset');
+          group.append(el('legend', 'Escolha ' + item.key));
+          field(group, 'quick-choice-' + item.key, 'Texto da escolha', item.text, value => { item.text = value; });
+          field(group, 'quick-complement-' + item.key, item.complementLabel || 'Complemento', item.complement,
+            value => { item.complement = value; }, 2);
+          group.append(action('Remover escolha', () => {
+            state.selected = state.selected.filter(choice => choice.key !== item.key);
+            showChoices();
+            showSelected();
+            (choices.querySelector('button') ?? heading).focus();
+          }));
+          selected.append(group);
+        }
+      };
+      const showChoices = () => {
+        choices.replaceChildren();
+        for (let index = 0; index < state.pages; index++) {
+          for (const item of page(all, index)) {
+            const chosen = state.selected.some(choice => choice.suggestionId === item.id);
+            const control = action(item.text, () => {
+              if (chosen) {
+                const saved = state.selected.find(choice => choice.suggestionId === item.id);
+                root.querySelector('#quick-choice-' + saved.key)?.focus();
+                return;
+              }
+              const snapshot = createSnapshot(item, {key:++nextKey, layerVersion:layer.version});
+              state.selected.push(snapshot);
+              showSelected();
+              control.setAttribute('aria-pressed', 'true');
+              showChoices();
+              root.querySelector('#quick-choice-' + snapshot.key)?.focus();
+            });
+            control.setAttribute('aria-pressed', String(chosen));
+            choices.append(control);
+          }
+        }
+        if (state.pages * 5 < all.length) choices.append(action('Ver mais sugestões', () => {
+          const firstNew = choices.children.length - 1;
+          state.pages++;
+          showChoices();
+          choices.children[firstNew]?.focus();
+        }));
+      };
+      panel.append(choices, selected);
+      showChoices();
+      showSelected();
+      field(panel, 'quick-free', 'Escreva com suas palavras (opcional)', state.free[stage] ?? '', value => { state.free[stage] = value; });
+      controls.append(action('Pular', () => move(state.step + 1)));
+    } else {
+      const output = el('textarea', undefined, {id:'quick-preview', rows:12, readOnly:true});
+      const feedback = el('p', undefined, {role:'status'});
+      const notices = el('ul');
+      let result;
+      const copy = action('Copiar prompt', async () => {
+        try {
+          await navigator.clipboard.writeText(result.text);
+          feedback.textContent = 'Prompt copiado.';
+        } catch {
+          output.focus();
+          output.select();
+          feedback.textContent = 'Use o atalho de copiar para copiar o texto selecionado.';
+        }
+      }, true);
+      const txt = action('Baixar TXT', () => download(result.text, 'prompt.txt', 'text/plain'));
+      const md = action('Baixar Markdown', () => download(result.markdown, 'prompt.md', 'text/markdown'));
+      const refresh = () => {
+        const ready = Boolean(state.request.trim());
+        result = ready ? evaluate(projectQuick(draft(), state)) : null;
+        output.value = result?.text ?? '';
+        copy.disabled = txt.disabled = md.disabled = !result || Boolean(result.missing.length);
+        notices.replaceChildren(...(result?.notices ?? []).map(notice => el('li', notice.message)));
+      };
+      if (state.request.trim()) {
+        panel.append(el('p', 'Pedido inicial: ' + state.request.trim()));
+        field(panel, 'quick-task', 'Tarefa derivada', quickTask(draft(), state), value => {
+          state.task = value;
+          refresh();
+        });
+        panel.append(el('p', 'O prompt usa a tarefa editada. Se ela ficar vazia, a sugestão volta a ser usada.'));
+        const ask = el('input', undefined, {type:'checkbox', checked:Boolean(state.ask)});
+        ask.addEventListener('change', () => { state.ask = ask.checked; refresh(); });
+        const askLabel = el('label');
+        askLabel.append(ask, ' Permitir perguntas quando faltarem informações essenciais');
+        panel.append(askLabel);
+      } else panel.append(el('p', 'Preencha o pedido inicial para copiar o prompt.'));
+      for (const warning of explicitConflicts(layer, state.selected)) panel.append(el('p', warning.message));
+      panel.append(copy, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback, txt, md);
+      refresh();
+    }
+    if (state.step < 4) controls.append(next, review);
+    panel.append(controls);
+  }
+
+  return {
+    recover(previous, next) {
+      if (!sessions.has(previous)) return;
+      sessions.set(next, sessions.get(previous));
+      sessions.delete(previous);
+    },
+    open() {
+      const context = draft();
+      if (!sessions.has(context.id)) sessions.set(context.id, {request:context.modules['CB-M01'] ?? '',
+        intent:null, selected:[], free:{}, step:0, pages:1});
+      current = sessions.get(context.id);
+      render();
+      catalogRequest ??= Promise.all([loadCatalog(), fetch(catalogUrl).then(response => {
+        if (!response.ok) throw new Error('Catálogo complementar indisponível.');
+        return response.json();
+      })]).then(([originals, data]) => { layer = prepareAdaptiveCatalog(originals, data).layer; })
+        .catch(() => {}).then(() => {
+          catalogUnavailable = !layer;
+          if (!root.hidden && !root.contains(document.activeElement)) render();
+          else if (!root.hidden && document.activeElement === heading) render();
+        });
+    }
+  };
+}

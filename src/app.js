@@ -1,4 +1,5 @@
 import { draftModes,routineDecisions,kinds,access,defaults,options,preferences,newV2Draft,draftValid,toV2,byteSize,libraryBackupLimit,workStrategies } from './model.js';
+import {mountQuick} from './quick.js';
 import { currentRulesVersion,evaluate } from './engine.js';
 import { categories,loadCatalog,searchCatalog,suggestExamples } from './catalog.js';
 import { needsStorageUpgrade,openRepository,exportBackup,exportV2Backup } from './storage.js';
@@ -81,7 +82,8 @@ let localRecovery = [];
 let currentView = 'editor';
 let initialView = 'inicio';
 const status = text => { $('status').textContent = text; };
-const viewNames = {inicio:'Início',editor:'Editor',biblioteca:'Meus contextos',exemplos:'Exemplos'};
+const viewNames = {inicio:'Início',rapida:'Criação rápida',editor:'Editor',biblioteca:'Meus contextos',exemplos:'Exemplos'};
+const quick = mountQuick($('quick-screen'), () => draft, {el, button, download});
 const routeView = () => {
   const route = location.hash.slice(2);
   return location.hash.startsWith('#/') && Object.hasOwn(viewNames,route) ? route : undefined;
@@ -92,6 +94,8 @@ function showView(view,{focus = true,historyEntry = true} = {}) {
   if (historyEntry && routeView() !== view) history.pushState(null,'','#/'+view);
   if (wasDialog) $('dialog').close();
   $('landing').hidden = view !== 'inicio';
+  $('quick-screen').hidden = view !== 'rapida';
+  if (view === 'rapida') quick.open();
   $('editor-screen').hidden = view !== 'editor';
   $('collection-screen').hidden = view !== 'biblioteca' && view !== 'exemplos';
   $('collection-content').replaceChildren();
@@ -102,7 +106,7 @@ function showView(view,{focus = true,historyEntry = true} = {}) {
     if (link.dataset.view === view) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  const heading = view === 'inicio' ? $('landing-title') : view === 'editor' ?
+  const heading = view === 'inicio' ? $('landing-title') : view === 'rapida' ? $('quick-title') : view === 'editor' ?
     (activeStep === reviewStep ? $('review-title') : $('heading-'+activeStep)) : $('collection-title');
   if (view === 'editor') showActiveStep();
   else document.querySelector('.skip').href = '#'+heading.id;
@@ -175,6 +179,7 @@ function flush() {
       prefs = {...prefs,activeDraftId:stored.id};
       if (draft.revision === snapshot.revision) dirty = false;
       if (conflict) {
+        quick.recover(snapshot.id,stored.id);
         draft.id = stored.id;
         stepContext.id = stored.id;
         if (draft.title === snapshot.title) {
@@ -683,7 +688,7 @@ async function keepBeforeSwitch() {
   }
   return false;
 }
-async function activate(next,persist = false,alreadyKept = false) {
+async function activate(next,persist = false,alreadyKept = false,destination = 'editor') {
   const converted = toV2(next);
   if (!alreadyKept && !(await keepBeforeSwitch())) return;
   draft = converted;
@@ -701,9 +706,9 @@ async function activate(next,persist = false,alreadyKept = false) {
   if (!repository) status('Armazenamento indisponível. Exporte um backup nesta sessão.');
   renderEditor();
   renderReview();
-  if (currentView !== 'editor') showView('editor',{focus:false});
+  if (currentView !== destination) showView(destination,{focus:destination === 'rapida'});
   $('dialog').close();
-  requestAnimationFrame(() => (activeStep === reviewStep ? $('review-title') : $('heading-'+activeStep))?.focus());
+  if (destination === 'editor') requestAnimationFrame(() => (activeStep === reviewStep ? $('review-title') : $('heading-'+activeStep))?.focus());
 }
 let busy = false;
 function exclusive(action) {
@@ -725,7 +730,7 @@ function exclusive(action) {
 }
 const createNew = exclusive(() => activate(newV2Draft(),true));
 $('new').onclick = createNew;
-$('start-context').onclick = createNew;
+$('start-context').onclick = exclusive(() => activate(newV2Draft(),true,false,'rapida'));
 $('title').addEventListener('input',event => {
   const value = event.target.value;
   if (byteSize(value) <= 102400) edit(d => { d.title = value; });

@@ -11,6 +11,7 @@
 <header class="app-shell">
   <a class="brand" href="#/inicio" data-view="inicio"><span class="mark" aria-hidden="true">{ }</span> Context Builder</a>
   <nav aria-label="Navegação principal">
+    <a href="#/rapida" data-view="rapida">Criação rápida</a>
     <a id="resume" href="#/editor" data-view="editor">Editor</a>
     <a id="drafts" href="#/biblioteca" data-view="biblioteca">Meus contextos</a>
     <a id="examples" href="#/exemplos" data-view="exemplos">Exemplos</a>
@@ -40,6 +41,11 @@
       </dl>
     </div>
   </div>
+</section>
+<section id="quick-screen" class="panel quick-screen" aria-labelledby="quick-title" hidden>
+  <h1 id="quick-title" tabindex="-1">Pedido</h1>
+  <nav id="quick-steps" aria-label="Etapas da criação rápida"></nav>
+  <div id="quick-content"></div>
 </section>
 <div id="editor-screen">
 <div class="heading"><div><h1>Crie um prompt para usar com IA</h1><p class="intro">Um prompt é o pedido que você faz à IA. Escreva seu objetivo e a tarefa. Depois, copie o prompt.</p></div><button id="new">Novo contexto</button></div>

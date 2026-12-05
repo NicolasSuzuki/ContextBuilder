@@ -175,3 +175,10 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
   .stepper .step-live{padding-inline:0}
 }
 @media(prefers-reduced-motion:reduce){.stepper,.stepper *{scroll-behavior:auto}}
+.quick-screen{max-width:740px;margin:16px auto;padding:clamp(12px,4vw,28px)}
+.quick-screen nav,.quick-screen #quick-content>div:not(.actions){display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+.quick-screen button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.quick-screen [aria-current=step],.quick-screen [aria-pressed=true]{background:var(--selected);color:var(--selected-text)}
+.quick-screen textarea{width:100%;border-color:var(--field-border);font-size:1rem}
+.quick-screen details{margin-block:8px}
+.quick-screen fieldset{min-width:0;width:100%;padding:12px;border:1px solid var(--line)}
