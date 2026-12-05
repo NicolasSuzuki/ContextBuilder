@@ -1,3 +1,5 @@
+import {quickExperienceValid} from './quickstate.js';
+
 export const versions = Object.freeze({ schemaVersion:1, rulesVersion:1, catalogVersion:'0.1.0' });
 export const titles = ['Objetivo','Contextualização','Tarefa','Autonomia','Especialistas','Restrições','Resultado esperado','Validação'];
 export const modes = ['consultiva','colaborativa','supervisionada'];
@@ -120,6 +122,7 @@ function modulesValid(m) {
 export function draftValid(d) {
   if (d?.version !== draftVersion) return legacyDraftValid(d);
   return positiveInteger(d.revision) && uuid(d.id) && utc(d.createdAt) && utc(d.updatedAt) && string(d.title) &&
+    optional(d.quickExperience,quickExperienceValid) &&
     optional(d.capabilities,capabilitiesValid) && optional(d.exampleId,string) && optional(d.exampleRevision,string) && modulesValid(d.modules) &&
     optional(d.workflow,workflowValid) &&
     optional(d.policy,policy => allowed(policy,Object.keys(policyOptions)) &&

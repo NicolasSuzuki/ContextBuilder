@@ -83,7 +83,11 @@ let currentView = 'editor';
 let initialView = 'inicio';
 const status = text => { $('status').textContent = text; };
 const viewNames = {inicio:'Início',rapida:'Criação rápida',editor:'Editor',biblioteca:'Meus contextos',exemplos:'Exemplos'};
-const quick = mountQuick($('quick-screen'), () => draft, {el, button, download});
+const quick = mountQuick($('quick-screen'), () => draft, {
+  el, button, download,
+  save: ({step, pages, ...experience}) => edit(current => { current.quickExperience = structuredClone(experience); }),
+  backup: () => jsonButton.click()
+});
 const routeView = () => {
   const route = location.hash.slice(2);
   return location.hash.startsWith('#/') && Object.hasOwn(viewNames,route) ? route : undefined;

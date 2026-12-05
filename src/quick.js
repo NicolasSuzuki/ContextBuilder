@@ -1,6 +1,7 @@
 import {createSnapshot, explicitConflicts, matchIntent, page, prepareAdaptiveCatalog, recommend} from './adaptive.js';
 import {loadCatalog} from './catalog.js';
 import {evaluate} from './engine.js';
+import {quickBase, quickExperience} from './quickstate.js';
 
 const catalogUrl = new URL('../docs/Context-Builder-v0.1.0/catalogo/adaptive.json', import.meta.url);
 const steps = [
@@ -50,25 +51,25 @@ export function projectQuick(draft, state) {
   return projected;
 }
 
-export function mountQuick(root, draft, {el, button, download}) {
-  const sessions = new Map();
+export function mountQuick(root, draft, {el, button, download, save, backup}) {
   let current;
+  const positions = new Map();
   let layer = null;
   let catalogRequest;
   let catalogUnavailable = false;
-  let nextKey = 0;
   const heading = root.querySelector('h1');
   const panel = root.querySelector('#quick-content');
   const nav = root.querySelector('#quick-steps');
   const field = (parent, id, label, value, change, rows = 3) => {
     const input = el('textarea', undefined, {id, rows});
     input.value = value;
-    input.addEventListener('input', () => change(input.value));
+    input.addEventListener('input', () => { change(input.value); save(current); });
     parent.append(el('label', label, {htmlFor:id}), input);
     return input;
   };
   const move = step => {
     current.step = step;
+    positions.set(draft().id, step);
     current.pages = 1;
     render();
     heading.focus();
@@ -88,6 +89,17 @@ export function mountQuick(root, draft, {el, button, download}) {
       return control;
     }));
     panel.replaceChildren();
+    const diverged = state.base !== quickBase(draft());
+    if (diverged) {
+      panel.append(el('p', 'A edição detalhada mudou. As escolhas foram preservadas. Confira os dados atuais antes de reaplicar as escolhas à prévia.', {role:'status'}),
+        el('a', 'Conferir no editor detalhado', {href:'#/editor'}),
+        action('Reaplicar escolhas à prévia', () => {
+          state.base = quickBase(draft());
+          save(state);
+          render();
+          heading.focus();
+        }));
+    }
     for (const [label, content] of [['Pra que serve?', purpose], ['O que colocar?', hint]]) {
       const detail = el('details');
       detail.append(el('summary', label), el('p', content));
@@ -109,6 +121,7 @@ export function mountQuick(root, draft, {el, button, download}) {
         if (selected) selection.append(el('p', 'Intenção escolhida: ' + selected.title),
           action('Remover intenção', () => {
             state.intent = null;
+            save(state);
             showMatches();
             input.focus();
           }));
@@ -120,6 +133,7 @@ export function mountQuick(root, draft, {el, button, download}) {
               input.value = state.request;
               next.disabled = review.disabled = !state.request.trim();
             }
+            save(state);
             showMatches();
             [...matches.querySelectorAll('button')].find(button => button.dataset.intent === item.id)?.focus();
           });
@@ -145,12 +159,16 @@ export function mountQuick(root, draft, {el, button, download}) {
         selected.replaceChildren();
         for (const item of state.selected.filter(item => item.stage === stage)) {
           const group = el('fieldset');
-          group.append(el('legend', 'Escolha ' + item.key));
+          group.append(el('legend', 'Escolha selecionada'));
+          if (layer && !Object.hasOwn(layer.suggestions,item.suggestionId)) {
+            group.append(el('p','Esta sugestão saiu do catálogo. Seu texto e complemento continuam editáveis.'));
+          }
           field(group, 'quick-choice-' + item.key, 'Texto da escolha', item.text, value => { item.text = value; });
           field(group, 'quick-complement-' + item.key, item.complementLabel || 'Complemento', item.complement,
             value => { item.complement = value; }, 2);
           group.append(action('Remover escolha', () => {
             state.selected = state.selected.filter(choice => choice.key !== item.key);
+            save(state);
             showChoices();
             showSelected();
             (choices.querySelector('button') ?? heading).focus();
@@ -169,8 +187,9 @@ export function mountQuick(root, draft, {el, button, download}) {
                 root.querySelector('#quick-choice-' + saved.key)?.focus();
                 return;
               }
-              const snapshot = createSnapshot(item, {key:++nextKey, layerVersion:layer.version});
+              const snapshot = createSnapshot(item, {key:crypto.randomUUID(), layerVersion:layer.version});
               state.selected.push(snapshot);
+              save(state);
               showSelected();
               control.setAttribute('aria-pressed', 'true');
               showChoices();
@@ -197,6 +216,7 @@ export function mountQuick(root, draft, {el, button, download}) {
       const feedback = el('p', undefined, {role:'status'});
       const taskStatus = el('p', undefined, {id:'quick-task-status', role:'status'});
       const notices = el('ul');
+      const projectionError = el('p', undefined, {role:'status'});
       let result;
       const copy = action('Copiar prompt', async () => {
         try {
@@ -212,7 +232,12 @@ export function mountQuick(root, draft, {el, button, download}) {
       const md = action('Baixar Markdown', () => download(result.markdown, 'prompt.md', 'text/markdown'));
       const refresh = () => {
         const ready = Boolean(state.request.trim());
-        result = ready ? evaluate(projectQuick(draft(), state)) : null;
+        result = null;
+        projectionError.textContent = '';
+        if (ready && !diverged) {
+          try { result = evaluate(projectQuick(draft(), state)); }
+          catch { projectionError.textContent = 'O pedido excede os limites da prévia. Reduza o texto ou exporte o contexto em JSON.'; }
+        }
         output.value = result?.text ?? '';
         copy.disabled = txt.disabled = md.disabled = !result || Boolean(result.missing.length);
         taskStatus.textContent = result?.missing.includes('M03') ? 'Preencha a tarefa ou gere uma sugestão para copiar o prompt.' : '';
@@ -228,18 +253,20 @@ export function mountQuick(root, draft, {el, button, download}) {
         task.setAttribute('aria-describedby', taskStatus.id);
         panel.append(action('Gerar sugestão novamente', () => {
           delete state.task;
+          save(state);
           task.value = quickTask(draft(), state);
           refresh();
           task.focus();
         }), taskStatus);
         const ask = el('input', undefined, {type:'checkbox', checked:Boolean(state.ask)});
-        ask.addEventListener('change', () => { state.ask = ask.checked; refresh(); });
+        ask.addEventListener('change', () => { state.ask = ask.checked; save(state); refresh(); });
         const askLabel = el('label');
         askLabel.append(ask, ' Permitir perguntas quando faltarem informações essenciais');
         panel.append(askLabel);
       } else panel.append(el('p', 'Preencha o pedido inicial para copiar o prompt.'));
       for (const warning of explicitConflicts(layer, state.selected)) panel.append(el('p', warning.message));
-      panel.append(copy, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback, txt, md);
+      panel.append(copy, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback,
+        projectionError, txt, md, action('Exportar contexto em JSON', backup));
       refresh();
     }
     if (state.step < 4) controls.append(next, review);
@@ -248,15 +275,13 @@ export function mountQuick(root, draft, {el, button, download}) {
 
   return {
     recover(previous, next) {
-      if (!sessions.has(previous)) return;
-      sessions.set(next, sessions.get(previous));
-      sessions.delete(previous);
+      if (!positions.has(previous)) return;
+      positions.set(next, positions.get(previous));
+      positions.delete(previous);
     },
     open() {
       const context = draft();
-      if (!sessions.has(context.id)) sessions.set(context.id, {request:context.modules['CB-M01'] ?? '',
-        intent:null, selected:[], free:{}, step:0, pages:1});
-      current = sessions.get(context.id);
+      current = {...quickExperience(context), step:positions.get(context.id) ?? 0, pages:1};
       render();
       catalogRequest ??= Promise.all([loadCatalog(), fetch(catalogUrl).then(response => {
         if (!response.ok) throw new Error('Catálogo complementar indisponível.');

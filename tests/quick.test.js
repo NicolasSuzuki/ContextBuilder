@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {evaluate} from '../src/engine.js';
-import {newV2Draft} from '../src/model.js';
+import {newV2Draft, prepareBackupImport} from '../src/model.js';
 import {projectQuick, quickIntentOptions, quickTask} from '../src/quick.js';
+import {quickBase, quickExperience} from '../src/quickstate.js';
+import {exportV2Backup} from '../src/storage.js';
 
 test('keeps an active intention separate when it falls outside the five ideas', () => {
   const intents = Array.from({length:6}, (_, index) => ({id:String(index), keywords:[index < 5 ? 'inglês' : 'viagem']}));
@@ -47,4 +49,23 @@ test('projects optional content while keeping references, constraints, authoriza
   assert.match(evaluate(projected).text, /Escolha editada\nHorário 15 minutos à noite/);
   assert.match(evaluate(projected).text, /Prefiro concisão/);
   assert.match(evaluate(projected).text, /faça perguntas/);
+});
+
+test('restores an orphaned snapshot by Draft and rejects invalid extension versions atomically', () => {
+  const draft = newV2Draft(), other = newV2Draft();
+  draft.quickExperience = {...quickExperience(draft), request:'Pedido sintético', task:'',
+    selected:[{key:'test',stage:'context',suggestionId:'retired',layerVersion:'prior',
+      text:'  texto editado\r\n',complement:'extra  ',tags:['contexto']}]};
+  const prefs = {locale:'pt-BR',theme:'sistema',activeDraftId:draft.id};
+  const backup = exportV2Backup([draft,other],prefs,'library');
+  const [restored, separate] = prepareBackupImport(backup).drafts;
+  assert.deepEqual(quickExperience(restored),draft.quickExperience);
+  assert.equal(separate.quickExperience,undefined);
+  assert.equal(quickBase(restored),restored.quickExperience.base);
+  restored.modules['CB-M02'] = 'Alteração do editor anterior';
+  assert.notEqual(quickBase(restored),restored.quickExperience.base);
+  assert.equal(restored.quickExperience.selected[0].text,'  texto editado\r\n');
+  const invalid = JSON.parse(backup);
+  invalid.drafts[0].quickExperience.version = 2;
+  assert.throws(() => prepareBackupImport(JSON.stringify(invalid)));
 });

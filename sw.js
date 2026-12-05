@@ -1,6 +1,6 @@
-const cacheName = 'context-builder-adaptive-f03-v2';
+const cacheName = 'context-builder-adaptive-f04';
 const files = ['./','index.html','style.css','src/app.js','src/model.js','src/engine.js','src/catalog.js','src/storage.js','src/workflow.js','src/review.js','src/variants.js','src/stepper.js',
-  'src/adaptive.js','src/quick.js',
+  'src/adaptive.js','src/quick.js','src/quickstate.js',
   ...['TEC','EDU','GES','CON','PES','CRI','adaptive'].map(id => 'docs/Context-Builder-v0.1.0/catalogo/'+id+'.json')];
 const urls = new Set(files.map(file => new URL(file,self.registration.scope).href));
 // An updated worker waits for existing editor tabs to close.
