@@ -1,5 +1,6 @@
 import { draftModes,routineDecisions,kinds,access,defaults,options,preferences,newV2Draft,draftValid,toV2,byteSize,libraryBackupLimit,workStrategies } from './model.js';
 import {mountQuick} from './quick.js';
+import {exampleCopyRequirements, loadExampleEditorial, prepareExampleOutput, startAdaptiveExample} from './exampleoutput.js';
 import { currentRulesVersion,evaluate } from './engine.js';
 import { categories,loadCatalog,searchCatalog,suggestExamples } from './catalog.js';
 import { needsStorageUpgrade,openRepository,exportBackup,exportV2Backup } from './storage.js';
@@ -775,7 +776,12 @@ $('plain').onclick = () => {
   if (!currentPreview.missing.length) download(outputFor(draft,currentPreview,'text'),'contexto.txt','text/plain');
 };
 
-let catalog;
+let catalog, editorial;
+const provenance = {
+  contexto_recuperado_campos_complementados:'Contexto histórico recuperado, com campos complementados.',
+  reconstrucao_provisoria:'Reconstrução editorial provisória.',
+  redacao_do_handoff:'Redação do handoff editorial.'
+};
 async function openExamples(related = false, keywords = draft.modules['CB-M01'] ?? '') {
   const pane = el('div');
   pane.append(el('p','Carregando exemplos…',{role:'status'}));
@@ -811,16 +817,59 @@ async function openExamples(related = false, keywords = draft.modules['CB-M01'] 
     const detailPane = el('div',undefined,{className:'detail'});
     const back = button('Voltar aos resultados',() => { pane.replaceChildren(filters,reset,amount,results); filters.querySelector('input').focus(); });
     detailPane.append(el('h3',example.title),el('p',example.id+' · '+categories[example.category]+' · '+example.strategy));
-    if (example.editorialOrigin === 'reconstrucao_provisoria') detailPane.append(el('p','Reconstrução editorial provisória.'));
+    if (provenance[example.editorialOrigin]) detailPane.append(el('p',provenance[example.editorialOrigin]));
     if (example.revision) detailPane.append(el('p','Revisão provisória supervisionada.'));
     if (revisedExample) detailPane.append(el('p','Ficha histórica v0.1.0.'));
+    detailPane.append(el('p','Exemplo ilustrativo. Confira o cenário e substitua os dados por informações que você pode usar.'));
+    const explanation = el('details');
+    explanation.append(el('summary','Entender como foi construído'));
     for (const [caption,value] of [['Cenário',example.scenario],['Antes',example.before],['Contexto aprimorado',example.enhanced],
-      ['Aprendizado',example.lesson],['Variações',example.variations.join('\n')]]) detailPane.append(el('h3',caption),el('p',value));
+      ['Aprendizado',example.lesson],['Variações',example.variations.join('\n')]]) explanation.append(el('h3',caption),el('p',value));
+    const requirement = el('p','Verificando pré-requisitos…');
+    const feedback = el('p',undefined,{role:'status'});
+    const fallback = el('textarea',undefined,{hidden:true,readOnly:true,rows:8,ariaLabel:'Texto do prompt para cópia manual'});
+    let copyExample;
+    const copy = button('Copiar prompt',async () => {
+      if (!copyExample) return;
+      const output = prepareExampleOutput(revisedExample ?? example,copyExample);
+      if (output.missing.length) {
+        feedback.textContent = 'Complete Objetivo e Tarefa no editor para copiar este exemplo.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(output.text);
+        fallback.hidden = true;
+        feedback.textContent = 'Prompt copiado.';
+      } catch {
+        fallback.hidden = false;
+        fallback.value = output.text;
+        fallback.focus();
+        fallback.select();
+        feedback.textContent = 'A cópia automática falhou. Use o atalho de copiar para copiar o texto selecionado.';
+      }
+    });
+    copy.classList.add('primary');
+    copy.disabled = true;
+    const actions = el('div',undefined,{className:'actions'});
+    const startAdaptive = button('Iniciar jornada adaptativa',exclusive(() =>
+      activate(startAdaptiveExample(revisedExample ?? example,copyExample),true,false,'rapida')));
+    startAdaptive.disabled = true;
+    actions.append(copy,button('Personalizar',exclusive(() => activate(newV2Draft(example),true))),startAdaptive);
+    if (revisedExample) detailPane.append(el('p','Copiar e iniciar a jornada adaptativa usam a revisão provisória supervisionada. Personalizar abre esta ficha histórica.'));
+    detailPane.append(requirement,actions,feedback,fallback,explanation);
     const previous = example.historical ? button('Ver ficha histórica',() => detail(example.historical,example)) :
       revisedExample ? button('Ver revisão provisória',() => detail(revisedExample)) : undefined;
-    pane.replaceChildren(back,detailPane,...(previous ? [previous] : []),
-      button('Carregar cópia',exclusive(() => activate(newV2Draft(example),true))));
+    pane.replaceChildren(back,detailPane,...(previous ? [previous] : []));
     back.focus();
+    editorial ??= loadExampleEditorial().catch(error => { editorial = undefined; throw error; });
+    void editorial.then(data => {
+      const guidance = exampleCopyRequirements(data,example.id);
+      requirement.textContent = guidance.notice + ' Limite editorial: ' + guidance.limit + (/[.!?]$/.test(guidance.limit) ? '' : '.');
+      copyExample = data;
+      copy.disabled = startAdaptive.disabled = false;
+    }).catch(() => {
+      requirement.textContent = 'Pré-requisitos indisponíveis. Você ainda pode personalizar o exemplo.';
+    });
   }
   filters.append(field('Buscar',query,value => { showingSuggestions = false; query = value; filter(); }),
     field('Categoria',category,value => { showingSuggestions = false; category = value; filter(); },{choices:[['','Todas'],...Object.entries(categories)]}),

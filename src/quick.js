@@ -102,6 +102,7 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
       return control;
     }));
     panel.replaceChildren();
+    if (draft().exampleId) panel.append(el('p','Contexto iniciado a partir de um exemplo ilustrativo. Revise os dados antes de usar o prompt.'));
     const diverged = state.base !== quickBase(draft());
     if (diverged) {
       panel.append(el('p', 'A edição detalhada mudou. As escolhas foram preservadas. Confira os dados atuais antes de reaplicar as escolhas à prévia.', {role:'status'}),
