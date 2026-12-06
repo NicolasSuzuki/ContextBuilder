@@ -125,11 +125,11 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
           heading.focus();
         }));
     }
-    for (const [label, content] of [['Pra que serve?', purpose], ['O que colocar?', hint]]) {
+    const help = [['Pra que serve?', purpose], ['O que colocar?', hint]].map(([label, content]) => {
       const detail = el('details');
       detail.append(el('summary', label), el('p', content));
-      panel.append(detail);
-    }
+      return detail;
+    });
     if (catalogUnavailable && state.step < 4) panel.append(el('p', 'Sugestões indisponíveis. Você pode continuar escrevendo.', {role:'status'}));
     const controls = el('div', undefined, {className:'actions'});
     if (state.step > 0) controls.append(action('Voltar', () => move(state.step - 1)));
@@ -308,13 +308,13 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
         panel.append(askLabel);
       } else panel.append(el('p', 'Preencha o pedido inicial para copiar o prompt.'));
       for (const warning of explicitConflicts(layer, state.selected)) panel.append(el('p', warning.message));
-      const pasteHint = el('p','Depois de copiar, cole o prompt manualmente no ChatGPT, Gemini, Claude, Codex ou na ferramenta que você usa.');
+      const pasteHint = el('p','Cole o prompt no ChatGPT, Gemini, Claude, Codex ou na ferramenta que você usa. Confira o pedido antes de enviar.');
       panel.append(copyVersion, staleWarning, copy, pasteHint, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback,
         projectionError, txt, md, action('Exportar contexto em JSON', backup));
       refresh();
     }
     if (state.step < 4) controls.append(next, review);
-    panel.append(controls);
+    panel.append(...help,controls);
   }
 
   return {

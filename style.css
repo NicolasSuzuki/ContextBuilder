@@ -152,9 +152,6 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
 .prompt-example dl{margin:0}
 .prompt-example dt{font-weight:750;margin-top:16px;font-size:.875rem}
 .prompt-example dd{margin:4px 0 0;color:var(--text)}
-.landing-guide{min-width:0;margin:0 16px 24px;padding:16px 0;border-top:1px solid var(--line)}
-.landing-guide ol{margin:0;padding-inline-start:1.35rem}
-.landing-guide li+li{margin-block-start:8px}
 .landing-actions{gap:10px 12px}
 .landing-actions :is(a,button){min-height:44px;max-width:100%;white-space:normal;text-align:center}
 .landing-examples{display:inline-flex;align-items:center}
@@ -201,4 +198,7 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
 .quick-screen textarea{width:100%;border-color:var(--field-border);font-size:1rem}
 .quick-screen details{margin-block:8px}
 .quick-screen fieldset{min-width:0;width:100%;padding:12px;border:1px solid var(--line)}
-@media(max-width:520px){.landing-guide{margin-inline:0}}
+@media(max-width:520px){
+  .app-shell nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collection-screen .detail{padding:16px}
+}
