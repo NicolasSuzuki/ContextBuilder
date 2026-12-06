@@ -187,6 +187,10 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
 .quick-screen nav,.quick-screen #quick-content>div:not(.actions){display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
 .quick-screen button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .quick-screen [aria-current=step],.quick-screen [aria-pressed=true]{background:var(--selected);color:var(--selected-text)}
+.quick-screen .quick-choice{min-width:0;min-height:44px;border:2px solid var(--field-border)}
+.quick-screen .quick-choice:hover{text-decoration:underline}
+.quick-screen .quick-choice[aria-pressed=true]{border-color:var(--action);background:var(--selected)}
+.quick-screen .quick-choice-indicator{font-weight:750}
 .quick-screen textarea{width:100%;border-color:var(--field-border);font-size:1rem}
 .quick-screen details{margin-block:8px}
 .quick-screen fieldset{min-width:0;width:100%;padding:12px;border:1px solid var(--line)}

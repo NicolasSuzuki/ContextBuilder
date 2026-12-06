@@ -92,6 +92,17 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
     if (primary) control.classList.add('primary');
     return control;
   };
+  const choiceButton = (label, selected, run) => {
+    const control = action(label, run);
+    control.classList.add('quick-choice');
+    control.setAttribute('aria-pressed', String(selected));
+    if (selected) {
+      const indicator = el('span', ' · Selecionada', {className:'quick-choice-indicator'});
+      indicator.setAttribute('aria-hidden', 'true');
+      control.append(indicator);
+    }
+    return control;
+  };
   function render() {
     const state = current;
     const [title, purpose, hint] = steps[state.step];
@@ -140,7 +151,7 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
             input.focus();
           }));
         matches.replaceChildren(...ideas.map(item => {
-          const control = action(item.title, () => {
+          const control = choiceButton(item.title, state.intent === item.id, () => {
             state.intent = state.intent === item.id ? null : item.id;
             if (!state.request.trim() && state.intent) {
               state.request = item.sampleSubject;
@@ -152,7 +163,6 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
             [...matches.querySelectorAll('button')].find(button => button.dataset.intent === item.id)?.focus();
           });
           control.dataset.intent = item.id;
-          control.setAttribute('aria-pressed', String(state.intent === item.id));
           return control;
         }));
       };
@@ -195,7 +205,7 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
         for (let index = 0; index < state.pages; index++) {
           for (const item of page(all, index)) {
             const chosen = state.selected.some(choice => choice.suggestionId === item.id);
-            const control = action(item.text, () => {
+            const control = choiceButton(item.text, chosen, () => {
               if (chosen) {
                 const saved = state.selected.find(choice => choice.suggestionId === item.id);
                 root.querySelector('#quick-choice-' + saved.key)?.focus();
@@ -205,11 +215,9 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
               state.selected.push(snapshot);
               save(state);
               showSelected();
-              control.setAttribute('aria-pressed', 'true');
               showChoices();
               root.querySelector('#quick-choice-' + snapshot.key)?.focus();
             });
-            control.setAttribute('aria-pressed', String(chosen));
             choices.append(control);
           }
         }
