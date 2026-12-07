@@ -825,13 +825,13 @@ async function openExamples(related = false, keywords = draft.modules['CB-M01'] 
     explanation.append(el('summary','Entender como foi construído'));
     for (const [caption,value] of [['Cenário',example.scenario],['Antes',example.before],['Contexto aprimorado',example.enhanced],
       ['Aprendizado',example.lesson],['Variações',example.variations.join('\n')]]) explanation.append(el('h3',caption),el('p',value));
-    const requirement = el('p','Verificando pré-requisitos…');
+    const requirement = el('p','Verificando pré-requisitos…',{className:'catalog-requirement'});
     const feedback = el('p',undefined,{role:'status'});
     const fallback = el('textarea',undefined,{hidden:true,readOnly:true,rows:8,ariaLabel:'Texto do prompt para cópia manual'});
-    let copyExample;
+    let copyExample, preparedOutput;
     const copy = button('Copiar prompt',async () => {
-      if (!copyExample) return;
-      const output = prepareExampleOutput(revisedExample ?? example,copyExample);
+      const output = preparedOutput;
+      if (!output) return;
       if (output.missing.length) {
         feedback.textContent = 'Complete Objetivo e Tarefa no editor para copiar este exemplo.';
         return;
@@ -850,13 +850,17 @@ async function openExamples(related = false, keywords = draft.modules['CB-M01'] 
     });
     copy.classList.add('primary');
     copy.disabled = true;
-    const actions = el('div',undefined,{className:'actions'});
+    const actions = el('div',undefined,{className:'actions catalog-actions'});
     const startAdaptive = button('Iniciar jornada adaptativa',exclusive(() =>
       activate(startAdaptiveExample(revisedExample ?? example,copyExample),true,false,'rapida')));
     startAdaptive.disabled = true;
     actions.append(copy,button('Personalizar',exclusive(() => activate(newV2Draft(example),true))),startAdaptive);
-    if (revisedExample) detailPane.append(el('p','Copiar e iniciar a jornada adaptativa usam a revisão provisória supervisionada. Personalizar abre esta ficha histórica.'));
-    detailPane.append(requirement,actions,feedback,fallback,explanation);
+    if (revisedExample) detailPane.append(el('p','Personalizar abre esta ficha histórica. Copiar prompt e Iniciar jornada adaptativa usam a revisão provisória supervisionada.',
+      {className:'catalog-variant-note'}));
+    const sample = el('details',undefined,{hidden:true});
+    const sampleText = el('pre');
+    sample.append(el('summary','Ver o texto que será copiado'),sampleText);
+    detailPane.append(requirement,actions,feedback,fallback,sample,explanation);
     const previous = example.historical ? button('Ver ficha histórica',() => detail(example.historical,example)) :
       revisedExample ? button('Ver revisão provisória',() => detail(revisedExample)) : undefined;
     pane.replaceChildren(back,detailPane,...(previous ? [previous] : []));
@@ -864,8 +868,11 @@ async function openExamples(related = false, keywords = draft.modules['CB-M01'] 
     editorial ??= loadExampleEditorial().catch(error => { editorial = undefined; throw error; });
     void editorial.then(data => {
       const guidance = exampleCopyRequirements(data,example.id);
+      preparedOutput = prepareExampleOutput(revisedExample ?? example,data);
       requirement.textContent = guidance.notice + ' Limite editorial: ' + guidance.limit + (/[.!?]$/.test(guidance.limit) ? '' : '.');
       copyExample = data;
+      sampleText.textContent = preparedOutput.text;
+      sample.hidden = false;
       copy.disabled = startAdaptive.disabled = false;
     }).catch(() => {
       requirement.textContent = 'Pré-requisitos indisponíveis. Você ainda pode personalizar o exemplo.';

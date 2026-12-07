@@ -131,15 +131,14 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
       return detail;
     });
     if (catalogUnavailable && state.step < 4) panel.append(el('p', 'Sugestões indisponíveis. Você pode continuar escrevendo.', {role:'status'}));
-    const controls = el('div', undefined, {className:'actions'});
-    if (state.step > 0) controls.append(action('Voltar', () => move(state.step - 1)));
-    const review = action('Ir para revisão', () => move(4));
+    const controls = el('div', undefined, {className:'actions quick-actions'});
+    const review = action('Revisar prompt', () => move(4), true);
     review.disabled = !state.request.trim();
-    const next = action('Próximo', () => move(state.step + 1), true);
+    const next = action('Adicionar detalhes', () => move(state.step + 1));
     next.disabled = !state.request.trim();
     if (state.step === 0) {
-      const matches = el('div');
-      const selection = el('div');
+      const matches = el('div', undefined, {className:'quick-choices'});
+      const selection = el('div', undefined, {className:'quick-selection'});
       const showMatches = () => {
         const {ideas, selected} = quickIntentOptions(layer, state.request, state.intent);
         selection.replaceChildren();
@@ -172,13 +171,21 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
         showMatches();
       });
       input.setAttribute('aria-required', 'true');
-      panel.append(selection, el('p', 'Ideias opcionais. Ao escolher com o campo vazio, você recebe um exemplo editável.'), matches);
+      controls.append(review, next);
+      const ideas = el('section', undefined, {className:'quick-ideas',ariaLabel:'Ideias opcionais'});
+      ideas.append(el('h2','Ideias opcionais'),
+        el('p','Escolha uma ideia para orientar as sugestões. Se o pedido estiver vazio, você recebe um exemplo editável.'), selection, matches);
+      panel.append(controls,ideas);
       showMatches();
     } else if (state.step < 4) {
       const stage = stages[state.step - 1];
       const all = recommend(layer, state.intent, stage, state.selected);
-      const choices = el('div');
-      const selected = el('div');
+      const choices = el('div', undefined, {className:'quick-choices'});
+      const selected = el('div', undefined, {className:'quick-selections'});
+      const updateAdvance = () => {
+        const filled = Boolean(state.free[stage]?.trim()) || state.selected.some(item => item.stage === stage);
+        next.textContent = state.step === 3 ? (filled ? 'Revisar prompt' : 'Pular para revisão') : (filled ? 'Avançar' : 'Pular');
+      };
       const showSelected = () => {
         selected.replaceChildren();
         for (const item of state.selected.filter(item => item.stage === stage)) {
@@ -193,6 +200,7 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
           group.append(action('Remover escolha', () => {
             state.selected = state.selected.filter(choice => choice.key !== item.key);
             save(state);
+            updateAdvance();
             showChoices();
             showSelected();
             (choices.querySelector('button') ?? heading).focus();
@@ -214,6 +222,7 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
               const snapshot = createSnapshot(item, {key:crypto.randomUUID(), layerVersion:layer.version});
               state.selected.push(snapshot);
               save(state);
+              updateAdvance();
               showSelected();
               showChoices();
               root.querySelector('#quick-choice-' + snapshot.key)?.focus();
@@ -231,8 +240,15 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
       panel.append(choices, selected);
       showChoices();
       showSelected();
-      field(panel, 'quick-free', 'Escreva com suas palavras (opcional)', state.free[stage] ?? '', value => { state.free[stage] = value; });
-      controls.append(action('Pular', () => move(state.step + 1)));
+      field(panel, 'quick-free', 'Escreva com suas palavras (opcional)', state.free[stage] ?? '', value => {
+        state.free[stage] = value;
+        updateAdvance();
+      });
+      updateAdvance();
+      next.disabled = false;
+      if (state.step === 3) next.classList.add('primary');
+      else controls.append(review);
+      controls.append(next,action('Voltar', () => move(state.step - 1)));
     } else {
       const output = el('textarea', undefined, {id:'quick-preview', rows:12, readOnly:true});
       const feedback = el('p', undefined, {role:'status'});
@@ -306,15 +322,18 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
         const askLabel = el('label');
         askLabel.append(ask, ' Permitir perguntas quando faltarem informações essenciais');
         panel.append(askLabel);
-      } else panel.append(el('p', 'Preencha o pedido inicial para copiar o prompt.'));
+      } else panel.append(el('p', 'Preencha o pedido inicial para copiar o prompt.'),
+        action('Preencher pedido', () => { move(0); root.querySelector('#quick-request')?.focus(); }));
       for (const warning of explicitConflicts(layer, state.selected)) panel.append(el('p', warning.message));
       const pasteHint = el('p','Cole o prompt no ChatGPT, Gemini, Claude, Codex ou na ferramenta que você usa. Confira o pedido antes de enviar.');
-      panel.append(copyVersion, staleWarning, copy, pasteHint, el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices, feedback,
-        projectionError, txt, md, action('Exportar contexto em JSON', backup));
+      const exports = el('div',undefined,{className:'actions quick-actions'});
+      exports.append(copy, action('Adicionar detalhes', () => move(1)), txt, md, action('Exportar contexto em JSON', backup));
+      panel.append(copyVersion, staleWarning, projectionError, exports, pasteHint, feedback,
+        el('label', 'Prévia do prompt', {htmlFor:output.id}), output, notices);
       refresh();
     }
-    if (state.step < 4) controls.append(next, review);
-    panel.append(...help,controls);
+    panel.append(...help);
+    if (controls.childElementCount && !controls.isConnected) panel.append(controls);
   }
 
   return {

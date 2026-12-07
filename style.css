@@ -164,6 +164,10 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
 .collection-screen .results small{margin-top:5px}
 .collection-screen .results li>button:first-child{font-weight:700}
 .collection-screen .detail{padding:24px;border-radius:14px}
+.detail .catalog-requirement,.detail .catalog-variant-note{padding:10px 12px;border-inline-start:3px solid var(--action);background:var(--soft)}
+.detail .catalog-actions{margin-block:14px}
+.detail summary{margin-block:8px}
+.detail pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 .stepper #status,.app-shell a,.theme-control{overflow-wrap:anywhere}
 :where(.app-shell,.stepper) :where(a,button,input,textarea,select,summary):focus-visible{outline:3px solid var(--action);outline-offset:3px}
 @media(max-width:900px){
@@ -184,11 +188,16 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
   .app-shell nav a{min-height:44px}
   .app-shell .theme-control select{min-height:44px}
 }
-.quick-screen{max-width:740px;margin:16px auto;padding:clamp(12px,4vw,28px)}
-.quick-heading{margin-bottom:20px;padding:clamp(12px,3vw,20px);border-radius:16px;background:var(--selected);color:var(--selected-text)}
+.quick-screen{max-width:760px;margin:16px auto;padding:clamp(12px,4vw,28px)}
+.quick-heading{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .quick-screen .quick-heading nav{margin-bottom:0}
+.quick-heading button{font-size:.875rem;padding-inline:8px}
 .quick-heading button[aria-current=step]{border-color:var(--action);font-weight:750}
-.quick-screen nav,.quick-screen #quick-content>div:not(.actions){display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+.quick-screen nav,.quick-choices,.quick-selection{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+.quick-selection:empty,.quick-choices:empty{display:none}
+.quick-actions{margin-block:12px}
+.quick-ideas{margin-block:20px 12px;padding-block-start:16px;border-top:1px solid var(--line)}
+.quick-screen #quick-preview{background:var(--soft)}
 .quick-screen button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .quick-screen [aria-current=step],.quick-screen [aria-pressed=true]{background:var(--selected);color:var(--selected-text)}
 .quick-screen .quick-choice{min-width:0;min-height:44px;border:2px solid var(--field-border)}
@@ -201,4 +210,5 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
 @media(max-width:520px){
   .app-shell nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .collection-screen .detail{padding:16px}
+  .quick-actions,.detail .catalog-actions{align-items:stretch;flex-direction:column}
 }
