@@ -1,4 +1,4 @@
-const cacheName = 'context-builder-quick-ds-rework-v2';
+const cacheName = 'context-builder-quick-ds-rework-v3';
 const files = ['./','index.html','style.css','src/app.js','src/model.js','src/engine.js','src/catalog.js','src/storage.js','src/workflow.js','src/review.js','src/variants.js','src/stepper.js',
   'src/adaptive.js','src/quick.js','src/quickstate.js','src/exampleoutput.js',
   ...['TEC','EDU','GES','CON','PES','CRI','adaptive','editorial'].map(id => 'docs/Context-Builder-v0.1.0/catalogo/'+id+'.json')];

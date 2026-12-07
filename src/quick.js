@@ -391,9 +391,11 @@ export function mountQuick(root, draft, {el, button, download, save:saveDraft, b
         delete feedback.dataset.copied;
         try {
           await navigator.clipboard.writeText(reviewed.text);
+          if (reviewed !== result) return;
           feedback.dataset.copied = 'true';
           feedback.textContent = 'Prompt copiado.';
         } catch {
+          if (reviewed !== result) return;
           if (reviewed.selection === 'manual') {
             feedback.textContent = 'A cópia automática falhou. Baixe TXT ou Markdown para preservar o texto literal.';
             txt.focus();
@@ -415,8 +417,10 @@ export function mountQuick(root, draft, {el, button, download, save:saveDraft, b
       const formatActions = el('div',undefined,{className:'actions'});
       formats.append(el('summary','Opções de exportação e backup'),formatActions);
       const backupOnly = el('div',undefined,{className:'actions'});
+      const pasteHint = el('p','Abra sua ferramenta de IA, cole o prompt em uma conversa e envie quando estiver pronto.');
       const refresh = () => {
         const ready = Boolean(state.request.trim());
+        const previous = result;
         result = null;
         copyVersion.textContent = '';
         staleWarning.textContent = '';
@@ -439,7 +443,12 @@ export function mountQuick(root, draft, {el, button, download, save:saveDraft, b
           });
         }
         copy.disabled = txt.disabled = md.disabled = !result || Boolean(result.missing.length);
+        if (copy.disabled || previous?.text !== result?.text || previous?.selection !== result?.selection) {
+          feedback.textContent = '';
+          delete feedback.dataset.copied;
+        }
         copy.hidden = copy.disabled;
+        pasteHint.hidden = copy.disabled;
         formats.hidden = copy.disabled;
         (copy.disabled ? backupOnly : formatActions).append(json);
         heading.textContent = copy.disabled ? 'O que falta para copiar seu prompt?' : 'Seu prompt está pronto!';
@@ -490,7 +499,6 @@ export function mountQuick(root, draft, {el, button, download, save:saveDraft, b
         warning.append(el('h2','Estas escolhas podem entrar em conflito'), reasons);
         panel.append(warning);
       }
-      const pasteHint = el('p','Abra sua ferramenta de IA, cole o prompt em uma conversa e envie quando estiver pronto.');
       const exports = el('div',undefined,{className:'actions quick-actions'});
       copy.classList.add('quick-copy-main');
       header.append(copy);
