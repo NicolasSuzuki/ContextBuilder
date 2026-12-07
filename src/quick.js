@@ -72,15 +72,32 @@ export function quickReview(draft, state) {
   };
 }
 
-export function mountQuick(root, draft, {el, button, download, save, backup}) {
+export function mountQuick(root, draft, {el, button, download, save:saveDraft, backup}) {
   let current;
+  let beforeMove = () => true;
+  let refreshSupport = () => {};
+  const save = state => { saveDraft(state); refreshSupport(); };
   const positions = new Map();
   let layer = null;
   let catalogRequest;
   let catalogUnavailable = false;
   const heading = root.querySelector('h1');
+  const header = heading.parentElement;
   const panel = root.querySelector('#quick-content');
   const nav = root.querySelector('#quick-steps');
+  const disclosure = root.querySelector('.quick-step-disclosure');
+  const stepSummary = root.querySelector('#quick-step-summary');
+  const compact = matchMedia('(max-width:760px)');
+  const setDisclosure = () => { disclosure.open = !compact.matches; };
+  compact.addEventListener('change',setDisclosure);
+  setDisclosure();
+  disclosure.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compact.matches && disclosure.open) {
+      event.preventDefault();
+      disclosure.open = false;
+      stepSummary.focus();
+    }
+  });
   const field = (parent, id, label, value, change, rows = 3, autosave = true) => {
     const input = el('textarea', undefined, {id, rows});
     input.value = value;
@@ -89,6 +106,8 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
     return input;
   };
   const move = step => {
+    if (!beforeMove()) return;
+    if (compact.matches) disclosure.open = false;
     current.step = step;
     positions.set(draft().id, step);
     current.pages = 1;
@@ -113,7 +132,11 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
   };
   function render() {
     const state = current;
+    beforeMove = () => true;
+    refreshSupport = () => {};
+    header.querySelector('.quick-copy-main')?.remove();
     const [, purpose, hint] = steps[state.step];
+    stepSummary.textContent = 'Etapa ' + (state.step+1) + ' de ' + steps.length + ' · ' + steps[state.step][0];
     heading.textContent = state.step === 1 && state.intent?.startsWith('TEC-')
       ? 'O que a IA precisa saber sobre seu projeto?' : questions[state.step];
     nav.replaceChildren(...steps.map(([name], index) => {
@@ -191,8 +214,8 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
       input.placeholder = 'Ex.: Quero corrigir um erro no login da minha aplicação.';
       input.setAttribute('aria-required', 'true');
       controls.append(review, next);
-      const ideas = el('section', undefined, {className:'quick-ideas',ariaLabel:'Ideias opcionais'});
-      ideas.append(el('h2','Ideias opcionais'),
+      const ideas = el('details', undefined, {className:'quick-ideas'});
+      ideas.append(el('summary','Explorar ideias opcionais'),
         el('p','Escolha uma ideia para orientar as sugestões. Se o pedido estiver vazio, você recebe um exemplo editável.'), selection, matches,
         el('a','Ver mais possibilidades no catálogo',{href:'#/exemplos'}));
       panel.append(controls,ideas);
@@ -202,11 +225,29 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
       const all = recommend(layer, state.intent, stage, state.selected);
       const choices = el('div', undefined, {className:'quick-choices'});
       const selected = el('section', undefined, {className:'quick-selections',ariaLabel:'Suas escolhas'});
+      const choiceStatus = el('p',undefined,{role:'status',className:'quick-choice-status'});
+      let closeActive;
+      const canSwitch = () => {
+        if (!closeActive?.dirty()) return true;
+        choiceStatus.textContent = 'Salve ou cancele a edição aberta antes de continuar.';
+        closeActive.focus();
+        return false;
+      };
+      beforeMove = canSwitch;
+      const claimEditor = (close, dirty = () => false, focus = () => {}) => {
+        if (!canSwitch()) return false;
+        closeActive?.close();
+        choiceStatus.textContent = '';
+        closeActive = {close,dirty,focus};
+        return true;
+      };
       const updateAdvance = () => {
         const filled = Boolean(state.free[stage]?.trim()) || state.selected.some(item => item.stage === stage);
         next.textContent = state.step === 3 ? (filled ? 'Revisar prompt' : 'Pular para revisão') : (filled ? 'Avançar' : 'Pular');
       };
       const showSelected = () => {
+        closeActive?.close();
+        closeActive = undefined;
         const items = state.selected.filter(item => item.stage === stage);
         selected.replaceChildren(...(items.length ? [el('h2','Suas escolhas')] : []));
         for (const [index,item] of items.entries()) {
@@ -220,9 +261,14 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
             let proposed = item.text;
             const editor = el('div',undefined,{className:'quick-inline-editor'});
             const input = field(editor, 'quick-choice-' + item.key, 'Texto da escolha', proposed, value => { proposed = value; },2,false);
-            const finish = () => {
+            const close = () => {
               editor.remove();
               display.hidden = tools.hidden = false;
+            };
+            const finish = () => {
+              closeActive = undefined;
+              choiceStatus.textContent = '';
+              close();
               editChoice.focus();
             };
             editor.append(action('Salvar alteração', () => {
@@ -231,12 +277,14 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
               save(state);
               finish();
             }), action('Cancelar', finish));
+            if (!claimEditor(close, () => proposed !== item.text, () => input.focus())) return;
             display.hidden = tools.hidden = true;
             group.insertBefore(editor,complement);
             input.focus();
           });
           editChoice.dataset.choiceKey = item.key;
           tools.append(editChoice,action('Remover', () => {
+            if (!canSwitch()) return;
             state.selected = state.selected.filter(choice => choice.key !== item.key);
             save(state);
             updateAdvance();
@@ -245,28 +293,34 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
             (choices.querySelector('button') ?? heading).focus();
           }));
           const complement = el('details',undefined,{className:'quick-complement'});
-          const summary = el('summary',item.complement ? 'Complemento preenchido' : 'Adicionar complemento');
+          const summary = el('summary',item.complement ? 'Alterar complemento' : 'Adicionar complemento');
+          const complementValue = el('p',item.complement,{className:'quick-complement-value',hidden:!item.complement});
           complement.append(summary);
+          summary.addEventListener('click',event => {
+            if (complement.open) return;
+            if (!claimEditor(() => { complement.open = false; })) event.preventDefault();
+          });
           const label = (item.complementLabel ||
             (item.suggestionId === 'TEC-01-context-2' ? 'Qual mensagem aparece nos logs?' : 'Complemento')) + ' (opcional)';
           field(complement, 'quick-complement-' + item.key, label, item.complement,
-            value => { item.complement = value; summary.textContent = value ? 'Complemento preenchido' : 'Adicionar complemento'; }, 2);
+            value => {
+              item.complement = value;
+              summary.textContent = value ? 'Alterar complemento' : 'Adicionar complemento';
+              complementValue.textContent = value;
+              complementValue.hidden = !value;
+            }, 2);
           group.prepend(display,tools);
-          group.append(complement);
+          group.append(complementValue,complement);
           selected.append(group);
         }
       };
       const showChoices = () => {
         choices.replaceChildren();
+        const unselected = all.filter(item => !state.selected.some(choice => choice.stage === stage && choice.suggestionId === item.id));
         for (let index = 0; index < state.pages; index++) {
-          for (const item of page(all, index)) {
-            const chosen = state.selected.some(choice => choice.suggestionId === item.id);
-            const control = choiceButton(item.text, chosen, () => {
-              if (chosen) {
-                const saved = state.selected.find(choice => choice.suggestionId === item.id);
-                [...selected.querySelectorAll('button[data-choice-key]')].find(button => button.dataset.choiceKey === saved.key)?.focus();
-                return;
-              }
+          for (const item of page(unselected, index)) {
+            const control = choiceButton(item.text, false, () => {
+              if (!canSwitch()) return;
               const snapshot = createSnapshot(item, {key:crypto.randomUUID(), layerVersion:layer.version});
               state.selected.push(snapshot);
               save(state);
@@ -278,29 +332,51 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
             choices.append(control);
           }
         }
-        if (state.pages * 5 < all.length) choices.append(action('Ver mais sugestões', () => {
+        if (state.pages * 5 < unselected.length) choices.append(action('Ver mais sugestões', () => {
           const firstNew = choices.children.length - 1;
           state.pages++;
           showChoices();
           choices.children[firstNew]?.focus();
         }));
       };
-      panel.append(choices, selected);
+      const writing = el('div',undefined,{className:'quick-situation'});
+      const suggestions = el('section',undefined,{className:'quick-suggestions',ariaLabel:'Sugestões disponíveis'});
+      suggestions.append(el('h2','Sugestões'),choices);
+      const support = el('aside',undefined,{className:'quick-support'});
+      support.append(selected);
+      const draftPreview = el('details',undefined,{className:'quick-preview'});
+      const draftText = el('pre');
+      draftPreview.append(el('summary','Prévia do prompt'),draftText);
+      refreshSupport = () => {
+        if (!draftPreview.open) return;
+        try {
+          const projection = projectQuick(draft(),state);
+          const result = evaluate(projection);
+          draftText.textContent = result.missing.length ? 'Complete o pedido para ver a prévia.' : outputFor(projection,result,'text');
+        } catch { draftText.textContent = 'Não foi possível preparar a prévia. Confira seu texto na revisão.'; }
+      };
+      draftPreview.addEventListener('toggle',refreshSupport);
+      if (state.request.trim() && !diverged) support.append(draftPreview);
+      writing.append(suggestions,support);
+      panel.append(controls,choiceStatus,writing);
       showChoices();
       showSelected();
-      field(panel, 'quick-free', 'Escreva com suas palavras (opcional)', state.free[stage] ?? '', value => {
+      const free = el('details',undefined,{open:Boolean(state.free[stage]?.trim())});
+      free.append(el('summary','Adicionar outra informação'));
+      field(free, 'quick-free', 'Escreva com suas palavras (opcional)', state.free[stage] ?? '', value => {
         state.free[stage] = value;
         updateAdvance();
       });
+      panel.append(free);
       updateAdvance();
       next.disabled = false;
       if (state.step === 3) next.classList.add('primary');
       else controls.append(review);
       controls.append(next,action('Voltar', () => move(state.step - 1)));
     } else {
-      const output = el('textarea', undefined, {id:'quick-preview', rows:12, readOnly:true});
-      const preview = el('details',undefined,{className:'quick-preview'});
-      preview.append(el('summary','Ver prévia do prompt'),el('label','Texto do prompt',{htmlFor:output.id}),output);
+      const output = el('pre', undefined, {id:'quick-preview',tabIndex:0,ariaLabel:'Texto do prompt'});
+      const preview = el('section',undefined,{className:'quick-preview',ariaLabel:'Prévia do prompt'});
+      preview.append(output);
       const feedback = el('p', undefined, {role:'status',className:'quick-feedback'});
       const taskStatus = el('p', undefined, {id:'quick-task-status', role:'status'});
       const notices = el('ul');
@@ -321,14 +397,22 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
             txt.focus();
             return;
           }
-          preview.open = true;
           output.focus();
-          output.select();
+          const range = document.createRange();
+          range.selectNodeContents(output);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
           feedback.textContent = 'Use o atalho de copiar para copiar o texto selecionado.';
         }
       }, true);
       const txt = action('Baixar TXT', () => download(result.text, 'prompt.txt', 'text/plain'));
       const md = action('Baixar Markdown', () => download(result.markdown, 'prompt.md', 'text/markdown'));
+      const json = action('Exportar contexto em JSON', backup);
+      const formats = el('details',undefined,{className:'quick-formats'});
+      const formatActions = el('div',undefined,{className:'actions'});
+      formats.append(el('summary','Opções de exportação e backup'),formatActions);
+      const backupOnly = el('div',undefined,{className:'actions'});
       const refresh = () => {
         const ready = Boolean(state.request.trim());
         result = null;
@@ -339,7 +423,8 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
           try { result = quickReview(draft(), state); }
           catch { projectionError.textContent = 'O pedido excede os limites da prévia. Reduza o texto ou exporte o contexto em JSON.'; }
         }
-        output.value = result?.text ?? '';
+        output.textContent = result?.text ?? '';
+        preview.hidden = !result?.text;
         if (result?.selection === 'manual') {
           copyVersion.textContent = 'Cópia livre selecionada. TXT e Markdown preservam o texto digitado.';
         }
@@ -352,19 +437,31 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
           });
         }
         copy.disabled = txt.disabled = md.disabled = !result || Boolean(result.missing.length);
+        copy.hidden = copy.disabled;
+        formats.hidden = copy.disabled;
+        (copy.disabled ? backupOnly : formatActions).append(json);
         heading.textContent = copy.disabled ? 'O que falta para copiar seu prompt?' : 'Seu prompt está pronto!';
         taskStatus.textContent = result?.missing.includes('M03') ? 'Preencha a tarefa ou gere uma sugestão para copiar o prompt.' : '';
-        root.querySelector('#quick-task')?.setAttribute('aria-invalid', String(Boolean(taskStatus.textContent)));
+        const taskInput = root.querySelector('#quick-task');
+        taskInput?.setAttribute('aria-invalid', String(Boolean(taskStatus.textContent)));
+        fixTask.hidden = !taskStatus.textContent;
+        if (taskStatus.textContent) taskBlock.open = true;
         notices.replaceChildren(...(result?.notices ?? []).map(notice => el('li', notice.message)));
       };
+      const taskBlock = el('details',undefined,{className:'quick-task-block'});
+      taskBlock.append(el('summary','Editar tarefa e opções'));
+      const fixTask = action('Escrever tarefa', () => {
+        taskBlock.open = true;
+        root.querySelector('#quick-task')?.focus();
+      },true);
       if (state.request.trim()) {
-        panel.append(el('p', 'Pedido inicial: ' + state.request.trim()));
-        const task = field(panel, 'quick-task', 'Tarefa derivada', quickTask(draft(), state), value => {
+        taskBlock.append(el('p', 'Pedido inicial: ' + state.request.trim()));
+        const task = field(taskBlock, 'quick-task', 'Tarefa derivada', quickTask(draft(), state), value => {
           state.task = value;
           refresh();
         });
         task.setAttribute('aria-describedby', taskStatus.id);
-        panel.append(action('Gerar sugestão novamente', () => {
+        taskBlock.append(action('Gerar sugestão novamente', () => {
           delete state.task;
           save(state);
           task.value = quickTask(draft(), state);
@@ -375,9 +472,9 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
         ask.addEventListener('change', () => { state.ask = ask.checked; save(state); refresh(); });
         const askLabel = el('label');
         askLabel.append(ask, ' Permitir perguntas quando faltarem informações essenciais');
-        panel.append(askLabel);
+        taskBlock.append(askLabel);
       } else panel.append(el('p', 'Preencha o pedido inicial para copiar o prompt.'),
-        action('Preencher pedido', () => { move(0); root.querySelector('#quick-request')?.focus(); }));
+        action('Preencher pedido', () => { move(0); root.querySelector('#quick-request')?.focus(); },true));
       const conflicts = explicitConflicts(layer, state.selected);
       if (conflicts.length) {
         const warning = el('div',undefined,{className:'quick-conflicts'});
@@ -388,9 +485,12 @@ export function mountQuick(root, draft, {el, button, download, save, backup}) {
       }
       const pasteHint = el('p','Abra sua ferramenta de IA, cole o prompt em uma conversa e envie quando estiver pronto.');
       const exports = el('div',undefined,{className:'actions quick-actions'});
-      exports.append(copy, action('Adicionar detalhes', () => move(1)), txt, md, action('Exportar contexto em JSON', backup));
-      panel.append(copyVersion, staleWarning, projectionError, exports, pasteHint, feedback,
-        preview, notices);
+      copy.classList.add('quick-copy-main');
+      header.append(copy);
+      exports.append(action('Adicionar detalhes', () => move(1)));
+      formatActions.append(txt,md);
+      panel.append(copyVersion, staleWarning, projectionError, taskStatus, fixTask, backupOnly, pasteHint, feedback,
+        preview, taskBlock, exports, formats, notices);
       refresh();
     }
     panel.append(...help);

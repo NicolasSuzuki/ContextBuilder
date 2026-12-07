@@ -89,6 +89,14 @@ const quick = mountQuick($('quick-screen'), () => draft, {
   save: ({step, pages, ...experience}) => edit(current => { current.quickExperience = structuredClone(experience); }),
   backup: () => jsonButton.click()
 });
+const quickMenu = $('quick-menu');
+quickMenu.addEventListener('click', () => quickMenu.setAttribute('aria-expanded',
+  String(quickMenu.getAttribute('aria-expanded') !== 'true')));
+quickMenu.closest('header').addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || quickMenu.getAttribute('aria-expanded') !== 'true') return;
+  quickMenu.setAttribute('aria-expanded','false');
+  quickMenu.focus();
+});
 const routeView = () => {
   const route = location.hash.slice(2);
   return location.hash.startsWith('#/') && Object.hasOwn(viewNames,route) ? route : undefined;
@@ -100,6 +108,7 @@ function showView(view,{focus = true,historyEntry = true} = {}) {
   if (wasDialog) $('dialog').close();
   $('landing').hidden = view !== 'inicio';
   $('quick-screen').hidden = view !== 'rapida';
+  quickMenu.setAttribute('aria-expanded','false');
   if (view === 'rapida') quick.open();
   $('editor-screen').hidden = view !== 'editor';
   $('collection-screen').hidden = view !== 'biblioteca' && view !== 'exemplos';

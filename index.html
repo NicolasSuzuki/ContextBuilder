@@ -10,7 +10,8 @@
 <a class="skip" href="#landing-title">Ir para o conteúdo principal</a>
 <header class="app-shell">
   <a class="brand" href="#/inicio" data-view="inicio"><span class="mark" aria-hidden="true">{ }</span> Context Builder</a>
-  <nav aria-label="Navegação principal">
+  <button id="quick-menu" type="button" aria-expanded="false" aria-controls="app-navigation">Menu</button>
+  <nav id="app-navigation" aria-label="Navegação principal">
     <a href="#/rapida" data-view="rapida">Criação rápida</a>
     <a id="resume" href="#/editor" data-view="editor">Editor detalhado</a>
     <a id="drafts" href="#/biblioteca" data-view="biblioteca">Meus contextos</a>
@@ -44,7 +45,10 @@
   </div>
 </section>
 <section id="quick-screen" class="panel quick-screen" aria-labelledby="quick-title" hidden>
-  <nav id="quick-steps" aria-label="Etapas da criação rápida"></nav>
+  <details class="quick-step-disclosure">
+    <summary id="quick-step-summary">Etapa 1 de 5 · Sua ideia</summary>
+    <nav id="quick-steps" aria-label="Etapas da criação rápida"></nav>
+  </details>
   <div class="quick-stage">
     <div class="quick-heading">
       <h1 id="quick-title" tabindex="-1">O que você quer fazer com IA?</h1>
