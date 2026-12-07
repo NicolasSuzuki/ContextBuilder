@@ -15,13 +15,15 @@ const fromProject = file => new URL('../' + file, import.meta.url);
 const handlers = new Map();
 let precache;
 runInNewContext(await readFile(fromProject('sw.js'),'utf8'), {
-  URL,
+  URL, Request,
   self:{registration:{scope:'https://example.invalid/ContextBuilder/'},addEventListener:(event, handler) => handlers.set(event, handler)},
   caches:{open:async () => ({addAll:files => { precache = Array.from(files); }})}
 });
 await new Promise((resolve, reject) => handlers.get('install')({waitUntil:promise => promise.then(resolve,reject)}));
-assert.deepEqual(precache.filter(file => file !== './').sort(),assets.filter(file => file !== 'sw.js').sort());
-assert.equal(precache.filter(file => file === './').length,1);
+const scope = 'https://example.invalid/ContextBuilder/';
+assert.ok(precache.every(request => request.cache === 'reload'));
+assert.deepEqual(precache.map(request => request.url).sort(),
+  ['./',...assets.filter(file => file !== 'sw.js')].map(file => new URL(file,scope).href).sort());
 
 const contents = await Promise.all(assets.map(async file => {
   const source = fromProject(file);
