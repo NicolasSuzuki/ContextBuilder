@@ -370,9 +370,11 @@ export function mountQuick(root, draft, {el, button, download, save:saveDraft, b
       panel.append(free);
       updateAdvance();
       next.disabled = false;
-      if (state.step === 3) next.classList.add('primary');
-      else controls.append(review);
-      controls.append(next,action('Voltar', () => move(state.step - 1)));
+      next.classList.add('primary');
+      review.classList.remove('primary');
+      controls.append(next);
+      if (state.step < 3) controls.append(review);
+      controls.append(action('Voltar', () => move(state.step - 1)));
     } else {
       const output = el('pre', undefined, {id:'quick-preview',tabIndex:0,ariaLabel:'Texto do prompt'});
       const preview = el('section',undefined,{className:'quick-preview',ariaLabel:'Prévia do prompt'});
@@ -444,12 +446,17 @@ export function mountQuick(root, draft, {el, button, download, save:saveDraft, b
         taskStatus.textContent = result?.missing.includes('M03') ? 'Preencha a tarefa ou gere uma sugestão para copiar o prompt.' : '';
         const taskInput = root.querySelector('#quick-task');
         taskInput?.setAttribute('aria-invalid', String(Boolean(taskStatus.textContent)));
+        const taskText = taskInput?.value.trim().replace(/\s+/g,' ') ?? '';
+        taskExcerpt.textContent = taskText.length > 100 ? taskText.slice(0,100) + '…' : taskText;
         fixTask.hidden = !taskStatus.textContent;
         if (taskStatus.textContent) taskBlock.open = true;
         notices.replaceChildren(...(result?.notices ?? []).map(notice => el('li', notice.message)));
       };
       const taskBlock = el('details',undefined,{className:'quick-task-block'});
-      taskBlock.append(el('summary','Editar tarefa e opções'));
+      const taskSummary = el('summary','Editar tarefa e opções');
+      const taskExcerpt = el('small',undefined,{className:'quick-task-excerpt'});
+      taskSummary.append(taskExcerpt);
+      taskBlock.append(taskSummary);
       const fixTask = action('Escrever tarefa', () => {
         taskBlock.open = true;
         root.querySelector('#quick-task')?.focus();

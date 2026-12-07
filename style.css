@@ -228,6 +228,7 @@ main:has(>#editor-screen:not([hidden]))>#status{margin-bottom:8px}
 .quick-screen summary{cursor:pointer;padding-block:8px}
 .quick-screen .quick-preview{padding:16px;background:var(--surface);border-radius:12px;margin-block:12px}
 .quick-task-block,.quick-formats{border-block-start:1px solid var(--line)}
+.quick-task-excerpt{display:block;margin-inline-start:16px;color:var(--muted);font-weight:400}
 .quick-choice-status:empty,.quick-selections:empty{display:none}
 .quick-complement-value{grid-column:1/-1;margin:0;font-size:.875rem;white-space:pre-wrap}
 .quick-screen .quick-conflicts{padding:10px 12px;background:var(--pending-bg);color:var(--pending);border-radius:12px}
